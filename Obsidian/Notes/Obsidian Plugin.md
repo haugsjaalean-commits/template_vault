@@ -1,13 +1,13 @@
 ---
 tags:
-  - component
+  - class
 symbol: lucide:puzzle
 is a:
 characteristics:
 class views:
 component fields:
 type of:
-  - "[[Programming]]"
+  - "[[Code]]"
 views:
 created: 2026-08-19 17:36
 ext links:

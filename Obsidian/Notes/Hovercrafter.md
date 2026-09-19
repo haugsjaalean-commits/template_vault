@@ -1,13 +1,12 @@
 ---
 is a:
   - "[[Goal]]"
+  - "[[Video Game]]"
 characteristics:
 class views:
 component fields:
 type of:
 views:
-goal subject:
-  - "[[Video Game]]"
 created: 2026-09-05 14:13
 ext links:
 related:
@@ -16,16 +15,22 @@ rating:
 evolution: Charmander
 garden:
 life stage: current
+done: false
+urgency:
+what to do:
 checkpoint: seen
+tested:
+dimensions:
+genre:
 dead: false
 category:
 subject:
 active priority:
 difficulty:
 payoff:
-activity: active
+activity: sleeping
 goal type:
-  - "[[Effort]]"
+  - "[[Project]]"
 ---
 
 #todo Link to the drawing.

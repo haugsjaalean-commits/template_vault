@@ -12,6 +12,7 @@ characteristics:
 class views:
 component fields:
 type of:
+  - "[[Entity]]"
 views:
 created: 2026-08-15 12:42
 ext links:

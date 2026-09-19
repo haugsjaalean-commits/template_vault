@@ -1,13 +1,13 @@
 ---
 tags:
-  - component
+  - class
 symbol: lucide:bug
 is a:
 characteristics:
 class views:
 component fields:
 type of:
-  - "[[Programming]]"
+  - "[[Code]]"
 views:
 created: 2026-08-27 10:09
 ext links:

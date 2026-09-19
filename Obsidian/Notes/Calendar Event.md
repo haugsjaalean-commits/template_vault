@@ -1,11 +1,12 @@
 ---
 tags:
-  - component
+  - class
 symbol: lucide:calendar-year
 is a:
 characteristics:
   - "[[∘ date]]"
   - "[[∘ date meaning]]"
+  - "[[∘ date and time]]"
 class views:
 component fields:
 type of:

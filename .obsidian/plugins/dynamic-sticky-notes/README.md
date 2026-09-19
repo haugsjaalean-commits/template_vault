@@ -20,8 +20,8 @@ file you were in. You decided nothing.
 ## The direction of the link
 
 There is **no `notepad:` key on your notes**, and this plugin never writes into
-the file you are reading. A sticky note carries `file:` naming what it is stuck
-to — nothing, one file, or several — and every question the panel asks is
+the file you are reading. A sticky note carries `attached to:` naming what it
+is stuck to — nothing, one file, or several — and every question the panel asks is
 answered off that one property. This is his own correction of his first design:
 
 > I previously said that I thought that each file should have a field through
@@ -109,7 +109,7 @@ reading of that sentence. **Six** conditions have to hold at once:
 
 1. it is a sticky note by the class test;
 2. its body, once the frontmatter is off, is entirely whitespace;
-3. its `file:` property resolves to nothing — unless the switch below says otherwise;
+3. its `attached to:` property resolves to nothing — unless the switch below says otherwise;
 4. nothing in the vault links to it (`metadataCache.resolvedLinks`);
 5. it is not open in a pane, nor in the panel, nor pinned;
 6. it has not been touched in the last ten seconds — which is what stops a sweep
@@ -118,7 +118,7 @@ reading of that sentence. **Six** conditions have to hold at once:
 **One of the six is a switch**, and it is the only setting here that ships
 **off**: *Collect them even when they are stuck to a file*. His sentence is
 ambiguous in a way that matters — "not linked to by any other note" is about
-links coming *in*, and a sticky note's `file:` is a link going *out* — so the
+links coming *in*, and a sticky note's `attached to:` is a link going *out* — so the
 literal rule collects an empty attached note while the design ("a sticky note is
 stuck to something") says being attached is being wanted. Both readings are
 defensible, which is when the answer is his; the default is the one that deletes
@@ -225,13 +225,27 @@ which is why your own base says `!file.inFolder("Obsidian/Templates")`.
 
 `oof-objects` is never called and need not be installed. `is a` is a convention
 in the notes, not state in a plugin — the rule the OOF Declared Order extraction
-settled. All four names (`is a`, `Sticky Note`, `file`, `color`) are settings.
+settled. All four names (`is a`, `Sticky Note`, `attached to`, `color`) are settings.
+
+**And that independence has a price, which is worth knowing before it bills
+you.** Renaming one of those characteristics is something OOF Class Manager
+does properly — the class note, the template, the base and every instance move
+together — and this plugin hears none of it, because a plugin that read OOF's
+settings would be depending on OOF. So a rename leaves the four fields under
+*The schema* saying the old word, and the failure is quiet in a specific way:
+the panel asks every sticky note for a key none of them has, decides nothing is
+stuck to anything, and then a note it creates comes out carrying **both** keys —
+the empty new one poured by the template, the populated old one written by this
+plugin. That last part reads as *the template did not change*, and the template
+is the one thing that did.
+
+Renaming one here is two places, not one. The tests assert the two agree.
 
 ---
 
 ## Tests
 
-`claude_vault/tools/dsn-tests/run.js` — 56 assertions over the real `main.js`
+`claude_vault/tools/dsn-tests/run.js` — 70 assertions over the real `main.js`
 with `obsidian` stubbed:
 
 ```
@@ -243,6 +257,12 @@ its honest half — the same note *is* found once it leaves the templates folder
 target resolution, `stickiesFor` ordering, the walking-into-a-file plan in six
 shapes, and what "contains no text" means. `getFrontMatterInfo` is
 reimplemented rather than faked, because the empty-body test is *about* it.
+
+One section reads your real files rather than a fixture: the shipped defaults
+are checked against the frontmatter of the template that ships beside them, so
+the plugin and the vault cannot quietly disagree about what a sticky note's
+properties are called. It is deliberately brittle — rename the characteristic
+again and the red assertion is the reminder that this plugin has to be told.
 
 ### The blank panel, and the name that caused it
 

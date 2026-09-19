@@ -1,13 +1,12 @@
 ---
 is a:
   - "[[Sub Goal]]"
+  - "[[Code]]"
 characteristics:
 class views:
 component fields:
 type of:
 views:
-goal subject:
-  - "[[Obsidian Plugin]]"
 created: 2026-08-25 10:26
 ext links:
 related:
@@ -20,6 +19,7 @@ done: false
 urgency:
 what to do:
 checkpoint: seen
+tested:
 dead: false
 category:
 subject:

@@ -1,0 +1,21 @@
+{
+  "enabled": true,
+  "label": "dots",
+  "appearance": "plain",
+  "colourByLevel": true,
+  "editing": true,
+  "reading": true,
+  "levels": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "gap": 2,
+  "size": 20,
+  "opacity": 75,
+  "placement": "indent",
+  "align": "right"
+}

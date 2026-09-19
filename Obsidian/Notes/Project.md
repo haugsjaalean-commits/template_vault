@@ -1,6 +1,7 @@
 ---
 tags:
   - component
+  - class
 symbol: lucide:mountain
 is a:
 characteristics:

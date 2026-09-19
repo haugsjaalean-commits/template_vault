@@ -1,6 +1,6 @@
 ---
 is a:
-  - "[[Cours]]"
+  - "[[Class]]"
 characteristics:
 class views:
 component fields:
@@ -14,7 +14,9 @@ rating:
 evolution: Charmander
 garden:
 life stage: current
-session: "[[Session automne 26]]"
+matière:
+semester: "[[Session automne 26]]"
+syllabus: "[[badminton plan de cours]]"
 teacher: "[[Bruno-Pierre Vincent]]"
 ---
 

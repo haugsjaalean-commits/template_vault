@@ -1,9 +1,10 @@
 ---
 tags:
-  - component
+  - class
 symbol: lucide:palette
 is a:
 characteristics:
+  - "[[∘ style]]"
 class views:
 component fields:
 type of:

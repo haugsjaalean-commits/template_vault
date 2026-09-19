@@ -19,11 +19,13 @@ originator:
   - "[[Aranet Home]]"
 ---
 
-
+## Versions
+### Curent version being sold
 
 
 ![[Pasted image 20260830184239.png]]
 
 
+### My version 
 
-
+![[Pasted image 20260917065744.png]]

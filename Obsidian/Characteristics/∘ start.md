@@ -6,6 +6,7 @@ property type: text
 is base characteristic: false
 possible values:
   - "[[Calendar Event]]"
+accepts none: true
 ---
 
 | Location  | Starting value | None replacement | Value must contain | Value must be |

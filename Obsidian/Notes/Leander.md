@@ -25,9 +25,12 @@ domain:
 masetery:
 medium:
   - digital
-  - classic
   - 3D
   - Photos
+  - pen and ink
+  - pencil
+  - markers
+  - photos
 visual domain:
   - industrial design
   - characters

@@ -6,7 +6,6 @@ class views:
 component fields:
 type of:
 views:
-done: false
 created: 2026-09-06 08:59
 ext links:
 related:
@@ -15,8 +14,6 @@ rating:
 evolution: Charmander
 garden:
 life stage: current
-creator:
-domain:
 ---
 
 

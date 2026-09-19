@@ -6,11 +6,11 @@ is a:
 characteristics:
   - "[[∘ activity]]"
   - "[[∘ active priority]]"
-  - "[[∘ difficulty]]"
-  - "[[∘ payoff]]"
-  - "[[∘ dead]]"
   - "[[∘ subject]]"
   - "[[∘ category]]"
+  - "[[∘ dead]]"
+  - "[[∘ payoff]]"
+  - "[[∘ difficulty]]"
 class views:
 component fields:
   - "[[∘ goal type]]"

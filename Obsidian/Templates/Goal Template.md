@@ -14,6 +14,10 @@ rating:
 evolution: Charmander
 garden:
 life stage: current
+done: false
+urgency:
+what to do:
+checkpoint: seen
 dead: false
 category:
 subject:
@@ -21,7 +25,7 @@ active priority:
 difficulty:
 payoff:
 activity:
-goal type:
+goal type: "[[Project]]"
 ---
 
 <%*

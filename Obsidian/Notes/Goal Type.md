@@ -1,6 +1,7 @@
 ---
 tags:
   - component
+  - class
 symbol: lucide:code-2
 is a:
 characteristics:

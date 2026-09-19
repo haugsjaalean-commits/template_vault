@@ -1,13 +1,13 @@
 ---
 tags:
-  - component
+  - class
 symbol: lucide:monitor
 is a:
 characteristics:
 class views:
 component fields:
 type of:
-  - "[[Programming]]"
+  - "[[Code]]"
 views:
 created: 2026-09-01 15:31
 ext links:

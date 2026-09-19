@@ -1,6 +1,7 @@
 ---
 is a:
   - "[[Sub Goal]]"
+  - "[[Code]]"
 characteristics:
 class views:
 component fields:
@@ -15,10 +16,12 @@ evolution: Charmander
 garden:
 life stage: current
 date: 2026-08-31
+date and time:
 date meaning: duedate
 done: false
 urgency:
 what to do:
+tested:
 dead: false
 category:
 subject:

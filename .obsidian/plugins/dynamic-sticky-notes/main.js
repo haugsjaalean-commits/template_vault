@@ -20,9 +20,9 @@
  *   > to files.
  *
  *   So there is no `notepad:` key on a note, and this plugin never writes into
- *   the file you are reading. A sticky note carries `file:` naming what it is
- *   stuck to — none, one, or several — and everything the panel shows is read
- *   off that one property. Backlinks make the relation visible from the other
+ *   the file you are reading. A sticky note carries `attached to:` naming what
+ *   it is stuck to — none, one, or several — and everything the panel shows is
+ *   read off that one property. Backlinks make the relation visible from the other
  *   end for free, which is why nothing is written there.
  *
  * THE THREE VIEWS, from his spec
@@ -38,7 +38,7 @@
  * WHAT IT WRITES, and where
  *   New sticky notes, in the folder the settings name, from his
  *   `Sticky Note Template.md` where there is one. On an existing sticky note it
- *   writes exactly two frontmatter keys, `file:` and `color:`, through
+ *   writes exactly two frontmatter keys, `attached to:` and `color:`, through
  *   `processFrontMatter` — never a body, never another note's frontmatter. The
  *   bodies are written by Obsidian's own editor, because a card **is** one (see
  *   below), so this plugin never touches the text you type.
@@ -75,7 +75,7 @@
  *
  * WHAT IT READS OF HIS SCHEMA, AND WHAT IT DOES NOT DEPEND ON
  *   A sticky note is a note whose `is a` names the class `Sticky Note`; it is
- *   stuck to whatever its `file` property links to; its colour is in `color`.
+ *   stuck to whatever its stuck-to property links to; its colour is in `color`.
  *   All four names are settings, and all four are read straight out of the
  *   frontmatter. **`oof-objects` is not required and is never called** — this is
  *   the rule his OOF Declared Order extraction settled: `is a` is a convention
@@ -139,7 +139,15 @@ const DEFAULT_SETTINGS = {
 	/* the schema, read off his notes — see the header */
 	isAProperty: 'is a',
 	stickyClass: 'Sticky Note',
-	fileProperty: 'file',
+	/*
+	 * `attached to`, not `file`. It was `file` until he renamed the
+	 * characteristic on 2026-09-04, and the rename reached his class note, his
+	 * template, his base and his notes — through OOF Class Manager — while this
+	 * string sat in `data.json` where nothing could reach it. A stored setting
+	 * outranks a default, so changing this line alone fixes a fresh clone and
+	 * nothing else; his own install had to be set by hand.
+	 */
+	fileProperty: 'attached to',
 	colorProperty: 'color',
 
 	/* where things are */
@@ -165,7 +173,7 @@ const DEFAULT_SETTINGS = {
 	 *
 	 * **Off**, and it is the one setting here that ships off, because his own
 	 * sentence is ambiguous in a way that matters: "not linked to by any other
-	 * note" is about links *coming in*, and a sticky note's `file:` is a link
+	 * note" is about links *coming in*, and a sticky note's `attached to:` is a link
 	 * *going out* — so the literal rule would collect an empty attached note,
 	 * while the design ("a sticky note is stuck to something") says being
 	 * attached is being wanted. Both readings are defensible, which is exactly
@@ -1554,7 +1562,7 @@ class StickySettingsTab extends PluginSettingTab {
 		text('Class property', 'The property naming a note\'s class.', 'isAProperty', 'is a');
 		text('Sticky note class', 'The class a sticky note is an instance of.', 'stickyClass', 'Sticky Note');
 		text('Stuck-to property', 'The property on a sticky note linking to what it is stuck to.',
-			'fileProperty', 'file');
+			'fileProperty', 'attached to');
 		text('Colour property', 'Where the colour name is kept.', 'colorProperty', 'color');
 	}
 }
@@ -1851,7 +1859,7 @@ module.exports = class DynamicStickyNotesPlugin extends Plugin {
 		return file;
 	}
 
-	/* Adding or removing one link in the `file` property. */
+	/* Adding or removing one link in the stuck-to property. */
 	async setStuck(sticky, target, stick) {
 		const s = this.settings;
 		await this.app.fileManager.processFrontMatter(sticky, (fm) => {

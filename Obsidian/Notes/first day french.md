@@ -15,8 +15,8 @@ evolution: Charmander
 garden:
 life stage: current
 class date:
-class number: "1"
-cours: "[[Littérature et imaginaire]]"
+class number: 1
+class: "[[Littérature et imaginaire]]"
 ---
 
 

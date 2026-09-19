@@ -2,7 +2,8 @@
   "newFileLocation": "folder",
   "newFileFolderPath": "Obsidian/Notes",
   "attachmentFolderPath": "Attachments",
-  "showLineNumber": true,
+  "showLineNumber": false,
   "alwaysUpdateLinks": true,
-  "readableLineLength": true
+  "readableLineLength": true,
+  "showUnsupportedFiles": true
 }

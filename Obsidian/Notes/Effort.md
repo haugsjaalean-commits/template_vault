@@ -1,6 +1,7 @@
 ---
 tags:
   - component
+  - class
 symbol: lucide:flame
 is a:
 characteristics:

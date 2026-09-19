@@ -6,6 +6,7 @@ property type: list
 is base characteristic: false
 possible values:
   - "[[Meaning]]"
+accepts none: true
 ---
 
 | Location  | Starting value | None replacement | Value must contain | Value must be |

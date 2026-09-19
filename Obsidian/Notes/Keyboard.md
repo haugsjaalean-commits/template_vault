@@ -7,7 +7,7 @@ characteristics:
 class views:
 component fields:
 type of:
-  - "[[Object]]"
+  - "[[Typing Machine]]"
 views:
 created: 2026-08-30 18:39
 ext links:

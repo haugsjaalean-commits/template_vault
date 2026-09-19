@@ -4,7 +4,7 @@ tags:
 symbol: lucide:notebook-pen
 is a:
 characteristics:
-  - "[[∘ cours]]"
+  - "[[∘ class]]"
   - "[[∘ class date]]"
   - "[[∘ class number]]"
 class views:

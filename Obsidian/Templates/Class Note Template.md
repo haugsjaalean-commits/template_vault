@@ -16,7 +16,7 @@ garden:
 life stage: current
 class date:
 class number:
-cours:
+class:
 ---
 
 <%*

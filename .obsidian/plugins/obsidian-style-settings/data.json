@@ -1,0 +1,5 @@
+{
+  "entry-point@@color-scheme-selector": "color-scheme-default",
+  "entry-point@@floating-sides": false,
+  "entry-point@@separate-color-scheme": false
+}

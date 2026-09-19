@@ -9,8 +9,9 @@ possible values:
   - mapped
   - started
   - reached
+accepts none: true
 ---
 
 | Location  | Starting value | None replacement | Value must contain | Value must be |
 | --------- | -------------- | ---------------- | ------------------ | ------------- |
-| All notes |                |                  |                    |               |
+| All notes | seen           | seen             |                    |               |

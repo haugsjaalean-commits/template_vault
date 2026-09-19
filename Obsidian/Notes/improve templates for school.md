@@ -1,6 +1,7 @@
 ---
 is a:
   - "[[Goal]]"
+  - "[[Obsidian Plugin]]"
 characteristics:
 class views:
 component fields:
@@ -17,6 +18,7 @@ life stage: current
 done: true
 urgency:
 what to do:
+tested:
 dead: false
 category:
 subject:

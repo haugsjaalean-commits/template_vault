@@ -1,13 +1,12 @@
 ---
 is a:
   - "[[Sub Goal]]"
+  - "[[Code]]"
 characteristics:
 class views:
 component fields:
 type of:
 views:
-goal subject:
-  - "[[Bug Fix]]"
 created: 2026-09-03 10:04
 ext links:
 related:
@@ -20,6 +19,7 @@ done: false
 urgency:
 what to do:
 checkpoint: reached
+tested:
 dead: false
 category:
   - fix problem

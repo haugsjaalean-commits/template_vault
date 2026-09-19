@@ -115,8 +115,23 @@ const PREVIOUS_IGNORED_DEFAULT = ['tags', 'aliases', 'cssclasses', 'cssclass',
 /* The discrepancy card is expanded like a class, under a name no class can take. */
 const DISCREPANCY_CARD = '::discrepancies';
 
+/* And the flags card beside it, under a name of the same shape. */
+const FLAG_CARD = '::flags';
+
 /* The dismissed list folds separately: kept, but not in the way. */
 const DISMISSED_SECTION = '::dismissed';
+
+/* Flags keep their own, because they are their own card. */
+const DISMISSED_FLAGS_SECTION = '::dismissed-flags';
+
+/*
+ * The six base functions that name a class inside a base's expression. Read off
+ * the text rather than off a parse tree, because Bases exports no parser — and
+ * a quoted argument to one of these is the one thing in a `.base` whose meaning
+ * is unambiguous without one.
+ */
+const CLASS_FUNCTIONS = ['isA', 'hasA', 'inheritsFrom',
+	'isADistance', 'hasADistance', 'inheritsFromDistance'];
 
 /* The actions that remove a whole file, and are shown in red because of it. */
 const TRASH_KINDS = ['trash-characteristic', 'trash-template', 'trash-base'];
@@ -141,6 +156,55 @@ const TRASH_KINDS = ['trash-characteristic', 'trash-template', 'trash-base'];
  */
 const BASE_CHARACTERISTICS = ['is a', 'characteristics', 'type of', 'views',
 	'class views', 'component fields'];
+
+/*
+ * The four tags a class may wear **on top of** `#class`, and which pipeline each
+ * one closes - his note `Difference between classes and components` as he
+ * rewrote it 2026-09-12:
+ *
+ *   > I want all classes to maintain the `#class` tag, and I want there to be
+ *   > four optional tags that classes can also have on top of `#class`. […]
+ *   > These tags can be used in unison to block different pipelines of
+ *   > information. If none of them are present (the note only has `#class`),
+ *   > then all of the pipelines are open.
+ *
+ * `closes` names the kinds of **incoming edge** the tag forbids. Each one is an
+ * edge some other note writes, which is the whole shape of this feature:
+ *
+ *   instantiate   another note's `is a` names this class
+ *   compose       another note's component field holds this class
+ *   subclass      another class's `type of` names this class
+ *
+ * A table rather than four branches, for the reason `STREAMS` is one: a fifth
+ * tag would join by adding a row, and `#abstract` is already only a row - it
+ * closes two gates and needs no code of its own, which is exactly his reason for
+ * asking for it, *"to prevent me from needing to use `#component` and `#whole`
+ * at the same time."* Any combination is legal and the union is what holds, so
+ * `#component` + `#whole` and `#abstract` are the same class with two spellings
+ * rather than a contradiction to be reported.
+ *
+ * **Nothing here is inherited, and `#Final` is the proof rather than the
+ * exception.** A tag whose whole job is to say what may be a `type of` this
+ * class is what tells you the other three say nothing about that - and it is
+ * also why `#abstract` can mean here what it means in every language that has
+ * it: this class is not instantiable and its subclasses are. A tag that
+ * travelled down `type of` would make that sentence unsayable. (v3.1.0's
+ * `#component` did travel, under his previous rule that a class and a component
+ * are separate trees; that rule is withdrawn with this note.)
+ *
+ * **Nor does any of it change what the base functions return.** A tag says what
+ * may be *written* about the class, not what may be *read* through it. `Person`
+ * tagged `#abstract` still collects its subclasses' instances through
+ * `file.isA("Person")`, or every base over an abstract class would empty itself
+ * the day it was tagged - the silent failure the stream switch was built for on
+ * 2026-09-04, which is not a thing to rebuild on purpose.
+ */
+const CLASS_GATES = [
+	{ setting: 'abstractTag', closes: ['instantiate', 'compose'] },
+	{ setting: 'componentTag', closes: ['instantiate'] },
+	{ setting: 'wholeTag', closes: ['compose'] },
+	{ setting: 'finalTag', closes: ['subclass'] },
+];
 
 /*
  * The three streams a class base can be read through - his note
@@ -271,22 +335,32 @@ const DEFAULT_SETTINGS = {
 	ignoredProperties: ['tags', 'aliases', 'cssclasses', 'cssclass', 'publish',
 		'permalink', 'cover image'],
 	/*
-	 * The two tags a class note wears, exactly one of them — his note
-	 * `Difference between classes and components`, 2026-09-05: *"a new tag be
-	 * added, `#component`, and that this tag be used for all components."*
+	 * The tag every class note wears, and the four optional ones that close a
+	 * pipeline into it - his note, 2026-09-12. `CLASS_GATES` carries what each
+	 * one does and why; this is only where their spellings live.
 	 *
-	 * A component is a class in every respect but one: it is never instantiated,
-	 * so it has no template. Both tags therefore make a note a class note, and
-	 * which one it wears is **derived, not read** — the same rule as
-	 * `#characteristic` / `#componentfield` a day earlier, for the same reason.
-	 * A class is a component because a component field permits it; the tag
-	 * reports that. Read the other way round it would be a second declaration,
-	 * free to disagree with the field that declares it.
+	 *   #abstract   neither instantiated nor composed
+	 *   #component  composed, never instantiated
+	 *   #whole      instantiated, never composed
+	 *   #Final      never subclassed
 	 *
-	 * Emptying either turns that half of the enforcement off.
+	 * **`#class` is the only one of the five the plugin ever writes.** The other
+	 * four are his to put on and take off, which is the whole of what the
+	 * previous version of this feature cost to learn: he asked for a tag in order
+	 * to *write* one, and a derived tag is a different feature wearing the word.
+	 * So Update adds `#class` where it is missing and never touches the rest -
+	 * there is no such thing as a stray class tag any more.
+	 *
+	 * `#Final` keeps his capital. Tags are matched case-insensitively (`hasTag`),
+	 * which is Obsidian's own model, so `#final` works too.
+	 *
+	 * Emptying one turns that tag off.
 	 */
 	classTag: 'class',
+	abstractTag: 'abstract',
 	componentTag: 'component',
+	wholeTag: 'whole',
+	finalTag: 'Final',
 	/*
 	 * The tags on a characteristic note, which are the whole of what distinguishes
 	 * the two kinds — his sentence, 2026-09-04: *"at the base component fields and
@@ -1050,6 +1124,135 @@ function mentionsWord(text, word) {
 	if (!clean) return false;
 	const escaped = clean.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 	return new RegExp('(^|[^\\w-])' + escaped + '($|[^\\w-])', 'i').test(String(text));
+}
+
+/*
+ * ----- reading a base's text for the names it depends on --------------------
+ *
+ * Bases exports no parser, so what is read is only what can be read without
+ * one. That is a constraint on what may be *claimed*, and both readers below
+ * are written to under-report rather than to guess: a name this misses is a
+ * flag he does not get, and a name this invents is a flag about a base that is
+ * perfectly fine — and the second is much the worse of the two, because it is
+ * the thing that teaches him to stop reading the card.
+ */
+
+/* The class named by a quoted argument to one of the six base functions. */
+function classNamesIn(text) {
+	const found = [];
+	for (const fn of CLASS_FUNCTIONS) {
+		const re = new RegExp(fn + '\\(\\s*(["\'])([^"\']*)\\1', 'g');
+		let match;
+		while ((match = re.exec(String(text))) !== null) {
+			const name = String(match[2]).trim();
+			if (name && found.indexOf(name) === -1) found.push(name);
+		}
+	}
+	return found;
+}
+
+/*
+ * The note properties a base reads.
+ *
+ * Two spellings, and the difference between them is the whole of the care here.
+ * `note["cover image"]` is unambiguous wherever it appears, so it is taken from
+ * anywhere in the file. `note.cover image` is **not**: Obsidian writes property
+ * ids with the spaces in (`columnSize: { note.is a: 208 }`, `image: note.cover
+ * image`), so after the dot the name runs to the end of whatever contains it —
+ * which inside an expression is indistinguishable from `note.cover` followed by
+ * something else.
+ *
+ * So a dotted name is only read where the **whole** string is one: a YAML key,
+ * or a value with no operator, quote or bracket anywhere in it. That is every
+ * structural position Bases has — `order`, `groupBy.property`, `sort[].property`,
+ * `columnSize`, `image`, the keys under `properties` — and no expression at all.
+ * Measured over his 115 bases, the dotted spelling appears five times and every
+ * one of them is structural.
+ */
+function basePropertiesIn(text) {
+	const found = [];
+
+	/* A name already known to be one, whatever is in it. */
+	const addExact = (name) => {
+		const clean = String(name).trim();
+		if (clean && found.indexOf(clean) === -1) found.push(clean);
+	};
+
+	/*
+	 * A property **id**, put through Obsidian's own rule for what a prefix means
+	 * (`pQ` in its source): `file.` and `formula.` name things that are not a
+	 * note's properties and are none of this plugin's business, a bare `file` is
+	 * `file.file` rather than a property called *file*, and anything else bare is
+	 * a note property.
+	 */
+	const addId = (id) => {
+		const raw = String(id).trim().replace(/^["']|["']$/g, '').trim();
+		if (!raw || raw === 'file') return;
+		if (raw.indexOf('file.') === 0 || raw.indexOf('formula.') === 0) return;
+		/*
+		 * Anything an expression has and a property id does not. The positions
+		 * below hold ids, but a base is allowed to name a *formula* `image`, and
+		 * then the line that looks like a property id holds an expression. One
+		 * character of punctuation is enough to tell them apart, and inventing a
+		 * property called `cover + "x"` is the failure worth avoiding.
+		 */
+		if (/["'()[\]{}=!<>+*/,|&]/.test(raw)) return;
+		addExact(raw.indexOf('note.') === 0 ? raw.slice(5) : raw);
+	};
+
+	/* `note["x"]` and `note['x']`, wherever they are written. */
+	const bracket = /note\[\s*(["'])([^"']*)\1\s*\]/g;
+	let match;
+	while ((match = bracket.exec(String(text))) !== null) addExact(match[2]);
+
+	/*
+	 * And the structural positions, which hold an id and never an expression:
+	 * `order`, `groupBy.property`, `sort[].property`, a card view's `image`, and
+	 * the keys of `columnSize`. Read by line rather than by parsing the YAML,
+	 * because these are the positions Obsidian itself writes and their shape is
+	 * fixed — and because a `.base` that will not parse is exactly the one a
+	 * dead name is most likely to be sitting in.
+	 *
+	 * A **dotted** id may contain spaces (`note.cover image`, `note.is a: 208`),
+	 * so it is only read where the whole of something is one. Inside an
+	 * expression there is no telling `note.cover image` from `note.cover`
+	 * followed by something else, and there the bracketed spelling is what
+	 * Obsidian writes anyway.
+	 */
+	let block = null;
+	for (const line of String(text).split('\n')) {
+		if (!line.trim()) continue;
+		const indent = line.length - line.replace(/^\s+/, '').length;
+		const trimmed = line.trim();
+
+		if (block && indent <= block.indent) block = null;
+
+		if (block && block.key === 'order') {
+			const entry = /^-\s+(.+)$/.exec(trimmed);
+			if (entry) { addId(entry[1]); continue; }
+			block = null;
+		} else if (block) {
+			const entry = /^(.*?):\s*\S/.exec(trimmed);
+			if (entry) { addId(entry[1]); continue; }
+			block = null;
+		}
+
+		const opens = /^(order|columnSize):\s*$/.exec(trimmed);
+		if (opens) { block = { key: opens[1], indent: indent }; continue; }
+
+		const pair = /^(?:-\s+)?(property|image):\s*(\S.*)$/.exec(trimmed);
+		if (pair) { addId(pair[2]); continue; }
+
+		/* A line that is nothing but a `note.` id: a key, or a lone value. */
+		const key = /^(?:-\s+)?(.*?):\s*(.*)$/.exec(trimmed);
+		const bare = trimmed.replace(/^-\s+/, '');
+		for (const candidate of (key ? [key[1], key[2]] : [bare])) {
+			const one = String(candidate).trim();
+			if (one.slice(0, 5) === 'note.') addId(one);
+		}
+	}
+
+	return found;
 }
 
 /* A note's body, without the frontmatter block the plugin reads separately. */
@@ -1817,6 +2020,34 @@ function normaliseSymbol(value) {
 	}
 	return firstGrapheme(text);
 }
+
+/*
+ * `accepts none` on a characteristic note — whether an instance may leave the
+ * property empty. His ask, 2026-09-12 (`Necessary fields.md`):
+ *
+ *   *"I propose the addition of a new Boolean in the characteristic templates.
+ *   It would be called `accepts none`. It will be on by default, and it decides
+ *   whether or not the characteristic accepts `None` as a value. Otherwise, an
+ *   unsolvable discrepancy will be created telling the user to fill in the value
+ *   in the instance of the class."*
+ *
+ * **A frontmatter key rather than a sixth column**, which is worth saying out
+ * loud given that `default value:` was retired for being a key where a column
+ * said the same thing. Nothing in the table says this: the three standing
+ * columns each *write* something into an empty value, and this one deliberately
+ * writes nothing — what to put there is his, which is the whole reason it is
+ * reported instead. So it is a new claim, not a second spelling of an existing
+ * one, and it sits beside `is base characteristic` where a boolean about the
+ * characteristic itself already lives.
+ *
+ * **It cannot be said per class**, and that is the one thing to keep an eye on:
+ * a characteristic declared on `Person` and inherited by `Artist` is necessary
+ * for both or for neither. If that turns out to be too blunt, the answer is a
+ * sixth column and this key is retired into it, the way `default value:` was —
+ * not a second place to say it.
+ */
+const ACCEPTS_NONE_KEY = 'accepts none';
+
 
 /* ----- the defaults table ------------------------------------------------ */
 
@@ -2780,31 +3011,22 @@ class OofClassesPlugin extends Plugin {
 	 * The tag that says "this note is a class". Read through metadataCache's own
 	 * tag list, so `tags:` in frontmatter and `#class` in the body both count.
 	 *
-	 * **Either tag.** A component is a class — "components will work the same as
-	 * classes except that they won't have templates" — so a note wearing only
-	 * `#component` is found here exactly as one wearing `#class` is. Which of the
-	 * two it should wear is `classTagFor`'s question, and it is asked once, in the
-	 * plan.
+	 * **`#component` counts as well, and only that one of the four gates.** Under
+	 * the previous rule a component wore `#component` *instead of* `#class`, and
+	 * twelve of his class notes were wearing it alone the morning this changed.
+	 * Reading only `#class` would drop all twelve out of the model - no cards, no
+	 * templates, no bases - where reading this one too finds them and lets the
+	 * plan add `#class` beside what they already say. `#abstract`, `#whole` and
+	 * `#Final` have never marked a class and are deliberately *not* here: they
+	 * are ordinary enough words that one on a note of his own would conjure a
+	 * class out of it, and a class conjured by accident is a template, a base and
+	 * six properties written into a note that is not one.
 	 */
 	hasClassTag(file) {
 		return this.classTags().some((tag) => this.hasTag(file, tag));
 	}
 
-	/*
-	 * Which tag a class note should carry: the component one where the class is a
-	 * component, the plain one otherwise.
-	 *
-	 * `components` is that set, passed in rather than read here, for the same
-	 * reason `characteristicTagFor` takes its own: the plan works on **drafts**,
-	 * so a component field typed into a card and not yet written has to count.
-	 */
-	classTagFor(name, components) {
-		return (components && components.has(name))
-			? String(this.settings.componentTag || '')
-			: String(this.settings.classTag || '');
-	}
-
-	/* Both of them, so the wrong one can be taken off. */
+	/* The tags that make a note a class note - see `hasClassTag` for the second. */
 	classTags() {
 		return [this.settings.classTag, this.settings.componentTag]
 			.map((tag) => String(tag || '').replace(/^#/, ''))
@@ -2815,6 +3037,11 @@ class OofClassesPlugin extends Plugin {
 	 * The same question for any tag. Read through metadataCache's own tag list, so
 	 * `tags:` in frontmatter and `#class` in the body both count — one note may
 	 * say it either way and mean the same thing.
+	 *
+	 * **Case-insensitively**, because that is Obsidian's own model: `#Final` and
+	 * `#final` are one entry in the tag pane and one thing to search for. He
+	 * wrote `#Final` with a capital and `#component` without, in one list, so a
+	 * case-sensitive read here would quietly turn his capital into a typo.
 	 */
 	hasTag(file, tag) {
 		if (!tag || !file) return false;
@@ -2822,14 +3049,16 @@ class OofClassesPlugin extends Plugin {
 		const cache = this.app.metadataCache.getFileCache(file);
 		if (!cache) return false;
 
-		const wanted = '#' + String(tag).replace(/^#/, '');
+		const wanted = String(tag).replace(/^#/, '').toLowerCase();
+		const same = (value) => String(value).replace(/^#/, '').toLowerCase() === wanted;
+
 		for (const entry of toArray(cache.tags)) {
-			if (entry && entry.tag === wanted) return true;
+			if (entry && same(entry.tag)) return true;
 		}
 
 		const frontmatter = cache.frontmatter || {};
 		for (const entry of toArray(frontmatter.tags).concat(toArray(frontmatter.tag))) {
-			if (typeof entry === 'string' && '#' + entry.replace(/^#/, '') === wanted) return true;
+			if (typeof entry === 'string' && same(entry)) return true;
 		}
 		return false;
 	}
@@ -2871,204 +3100,227 @@ class OofClassesPlugin extends Plugin {
 	}
 
 	/*
-	 * Which classes are **components** — the classes that are composed into other
-	 * notes rather than instantiated. His note `Difference between classes and
-	 * components`, 2026-09-05: *"a new tag be added, `#component`, and that this
-	 * tag be used for all components."*
+	 * Which pipelines each class closes - the whole of the model behind his four
+	 * tags. `CLASS_GATES` carries the table and the reasoning; this reads it off
+	 * the notes.
 	 *
-	 * **The tag is the declaration.** A class is a component because its note says
-	 * so, and for no other reason. That is the plain reading of his sentence, and
-	 * it is also the only version he can *see*: the answer is written on the note
-	 * he is looking at, in one word, and changing it changes the answer.
-	 *
-	 * **This is a correction of what I built first.** v3.0.0 derived it instead —
-	 * from the `possible values` of the characteristics some class lists under
-	 * `component fields` — and wrote the tag as a *report* of that, the way
-	 * `#componentfield` reports which of a class's two lists a characteristic sits
-	 * in. The argument was that the vault already said it and a hand-written tag
-	 * would be a second declaration free to disagree. Two things are wrong with
-	 * that, and he found both within the hour:
-	 *
-	 *   1. **the input was invisible.** `#componentfield` is derived from a row on
-	 *      the class card, one line, in front of you. This was derived from the
-	 *      frontmatter of a characteristic note one indirection away, plus a
-	 *      transitive closure — *"I don't understand how the program decides what
-	 *      is a component and what is a class."* A derivation nobody can run in
-	 *      their head is not a derivation, it is a verdict.
-	 *   2. **he had already used the tag as an input.** He put `#component` on
-	 *      `Calendar Event` by hand and nothing happened, because no component
-	 *      field points at it — the plan was in fact going to take the tag back off
-	 *      and write `#class` over it.
-	 *
-	 * So: read, never derived.
-	 *
-	 * **It travels down `type of`**, because his fourth rule leaves no choice —
-	 * *"it is impossible for a class to be a type of a component and vice versa"* —
-	 * and a subclass of a component is the thing that actually gets written into a
-	 * component field. Update writes the tag onto those too, so *"used for all
-	 * components"* holds literally and a search for `#component` finds the whole
-	 * tree. That is one hop of inheritance off a value you can read, which is the
-	 * same shape as `symbol:` and is small enough to hold in your head.
-	 *
-	 * The other direction cannot be settled here and is not guessed at: a class
-	 * tagged `#component` whose parent is a plain class is the one violation left,
-	 * and `structuralDiscrepancies` reports it while `componentDisputes` keeps
-	 * everything from acting on it.
+	 * **The tags are declarations: read, never derived, never inherited.** That
+	 * first half is what v3.0.0 got wrong and v3.1.0 corrected — a tag he asks for
+	 * is a thing he writes, and deriving it leaves him no way to say the thing he
+	 * asked to be able to say. The second half is new here and is his: a class
+	 * blocks a pipeline *into itself*, and what its subclasses allow is their own
+	 * business. `#abstract` is unusable under any other reading, since the point
+	 * of an abstract class is that the concrete ones below it are made.
 	 *
 	 * Pure over its argument, with no cache: the picture and the plan build their
-	 * own `drafts` and both call this, so there is one answer rather than two.
+	 * own `drafts` and both call this, so there is one answer rather than two —
+	 * which is the bug `buildPlan`'s second picture produced on 2026-09-04 and is
+	 * not worth producing twice.
 	 *
-	 * Returns a Map from the class name to how it got here, so everything that
-	 * turns on this can say why in words.
+	 * Returns a Map holding only the classes that close something, each with the
+	 * tags it wears and a Map from the closed gate to the tag that closed it, so
+	 * everything downstream can name the word he would edit.
 	 */
-	componentClasses(drafts) {
+	classGates(drafts) {
 		const found = new Map();
-		if (!drafts || !this.settings.componentTag) return found;
+		if (!drafts) return found;
 
-		/* Declared: the note carries the tag. Nothing else makes a root. */
 		for (const [name, draft] of drafts) {
 			if (!draft.file) continue;
-			if (this.hasTag(draft.file, this.settings.componentTag)) {
-				found.set(name, { root: name, declared: true, via: null });
+
+			const tags = [];
+			const closed = new Map();
+			for (const gate of CLASS_GATES) {
+				const tag = String(this.settings[gate.setting] || '').replace(/^#/, '');
+				if (!tag) continue;
+				if (!this.hasTag(draft.file, tag)) continue;
+				tags.push(tag);
+				/*
+				 * First tag wins the gate, so a class wearing `#abstract` and
+				 * `#component` is told about the one that says the most. The union
+				 * is what holds either way — two tags closing one gate is not a
+				 * disagreement, it is the same sentence twice.
+				 */
+				for (const which of gate.closes) {
+					if (!closed.has(which)) closed.set(which, tag);
+				}
 			}
+			if (closed.size > 0) found.set(name, { tags: tags, closed: closed });
 		}
+		return found;
+	}
 
-		if (found.size === 0) return found;
+	/* Is this one pipeline closed on this one class? */
+	gateClosed(name, which, gates) {
+		const entry = gates && gates.get(name);
+		return !!(entry && entry.closed.has(which));
+	}
 
-		/* And down through `type of`, off the drafts so unsaved edits count. */
+	/* And which tag closed it — the word he would edit to open it again. */
+	gateTag(name, which, gates) {
+		const entry = gates && gates.get(name);
+		return (entry && entry.closed.get(which)) || '';
+	}
+
+	/*
+	 * Why a pipeline is closed, in one sentence. Three of them, and they are
+	 * deliberately parallel: *nothing is made from it*, *nothing is built out of
+	 * it*, *nothing is built on it*. Each names the property the other note would
+	 * have written, because that is the line he has to change.
+	 */
+	gateReason(name, which, gates) {
+		const tag = this.gateTag(name, which, gates);
+		if (!tag) return '';
+
+		const said = '"' + name + '" is tagged #' + tag + ', so ';
+		if (which === 'instantiate') {
+			return said + 'nothing is made from it: no note should name it under `'
+				+ this.settings.isAProperty + '`.';
+		}
+		if (which === 'compose') {
+			return said + 'nothing is built out of it: no `'
+				+ this.settings.componentsProperty + '` value should name it.';
+		}
+		return said + 'nothing is built on it: no class should name it under `'
+			+ this.settings.inheritsProperty + '`.';
+	}
+
+	/*
+	 * The same questions asked of the picture, for everything that draws rather
+	 * than plans: the panel's cards, its buttons and its menus all have a name and
+	 * no `drafts` to hand.
+	 */
+	gatesNow() {
+		return this.picture().classGates || new Map();
+	}
+
+	cannotBeInstantiated(name) {
+		return this.gateClosed(name, 'instantiate', this.gatesNow());
+	}
+
+	cannotBeComposed(name) {
+		return this.gateClosed(name, 'compose', this.gatesNow());
+	}
+
+	cannotBeSubclassed(name) {
+		return this.gateClosed(name, 'subclass', this.gatesNow());
+	}
+
+	/* Every gate tag this class wears, in the table's order, for the badges. */
+	gateTagsOf(name) {
+		const entry = this.gatesNow().get(name);
+		return entry ? entry.tags.slice() : [];
+	}
+
+	/* What one badge says on hover: every gate that one tag closes. */
+	gateTagSaid(name, tag) {
+		const gates = this.gatesNow();
+		const said = [];
+		for (const which of ['instantiate', 'compose', 'subclass']) {
+			if (this.gateTag(name, which, gates) !== tag) continue;
+			said.push(this.gateReason(name, which, gates));
+		}
+		return said.join(' ');
+	}
+
+	/*
+	 * Why making an instance is refused, in the shape a Notice wants — so every
+	 * route out of the plugin (the panel's buttons, the class menu, the command
+	 * palette) refuses in the same words and names the same tag.
+	 */
+	instanceRefusal(names) {
+		const gates = this.gatesNow();
+		const said = toArray(names)
+			.filter((name) => this.gateClosed(name, 'instantiate', gates))
+			.map((name) => this.gateReason(name, 'instantiate', gates));
+		return said.join(' ');
+	}
+
+	/*
+	 * A gate in three words, for a place that has room for three: a disabled
+	 * Obsidian menu item swallows its own click, so the reason has to live in the
+	 * label, and the tag is the most useful three words there are — it is the
+	 * thing he would delete.
+	 */
+	gateShort(names, which) {
+		const gates = this.gatesNow();
+		const tags = [];
+		for (const name of toArray(names)) {
+			const tag = this.gateTag(name, which, gates);
+			if (tag && tags.indexOf('#' + tag) === -1) tags.push('#' + tag);
+		}
+		return tags.join(' + ');
+	}
+
+	/*
+	 * A class and every class below it, off the **drafts**, so the plan can ask
+	 * what a class's branch allows without a vault walk. `subclassesOf` answers
+	 * the same question off the notes for the live suggester; this one has to see
+	 * an unsaved `type of` typed into a card.
+	 */
+	draftBranch(name, drafts) {
 		const children = new Map();
-		for (const [name, draft] of drafts) {
+		for (const [child, draft] of drafts) {
 			for (const parent of (draft.values
 				&& draft.values[this.settings.inheritsProperty]) || []) {
 				if (!children.has(parent)) children.set(parent, []);
-				children.get(parent).push(name);
+				children.get(parent).push(child);
 			}
 		}
 
-		let frontier = Array.from(found.keys());
+		const seen = new Set([name]);
+		let frontier = [name];
 		let depth = 0;
 		while (frontier.length > 0 && depth < MAX_DEPTH) {
 			const next = [];
-			for (const name of frontier) {
-				for (const child of children.get(name) || []) {
-					/*
-					 * A class that says so itself keeps saying so: its own tag is a
-					 * statement, and being reached from above as well changes nothing
-					 * about it. Only a class that has *not* declared is described here
-					 * as inheriting, which is what the reason has to get right.
-					 */
-					if (found.has(child)) continue;
-					const from = found.get(name);
-					found.set(child, { root: from.root, declared: false, via: name });
+			for (const here of frontier) {
+				for (const child of children.get(here) || []) {
+					if (seen.has(child)) continue;
+					seen.add(child);
 					next.push(child);
 				}
 			}
 			frontier = next;
 			depth += 1;
 		}
-
-		return found;
+		return Array.from(seen);
 	}
 
 	/*
-	 * Why this class is a component, in one sentence. Two answers, because there
-	 * are exactly two ways to be one and they are not the same fact: one is
-	 * something the note says, the other is something it inherits.
-	 */
-	componentReason(name, components) {
-		const entry = components && components.get(name);
-		if (!entry) return '';
-
-		const tag = '#' + String(this.settings.componentTag || 'component');
-		if (entry.declared) {
-			return name + ' is tagged ' + tag + ', so it is filled into a component '
-				+ 'field rather than instantiated.';
-		}
-		return name + ' is a ' + this.settings.inheritsProperty + ' ' + entry.via
-			+ ', and ' + entry.root + ' is tagged ' + tag + ' — and a '
-			+ this.settings.inheritsProperty + ' a component is a component.';
-	}
-
-	/*
-	 * Classes whose kind is in dispute: a component that is *also* a
-	 * `type of` a plain class. His fourth rule — *"it is impossible for a class
-	 * to be a type of a component and vice versa"* — is true downward by
-	 * construction, so this is the only shape it can be broken in, and it is
-	 * reached from the component's side because that is the side that knows.
+	 * Which streams a base generated for this class should read.
 	 *
-	 * **Nothing acts on one of these.** The plan leaves the class's tag and its
-	 * template exactly as they are, and `structuralDiscrepancies` reports it
-	 * instead. That is the plugin's oldest discipline applied to a derivation
-	 * rather than to a value: where the model contradicts itself the answer is
-	 * his, and trashing a template on the strength of a derivation the plugin is
-	 * simultaneously calling broken is the worst of both — he resolves it the
-	 * other way and the file has already gone.
+	 * One sentence: **`is a`, unless nothing can be `is a` it — then `has a`.**
 	 *
-	 * One helper for both readers, so the plan and the discrepancy list cannot
-	 * come to disagree about which classes are in dispute.
+	 * The ordinary answer holds for every class he has not tagged, and for every
+	 * `#whole` and `#Final` one too, since both of those are instantiated. It also
+	 * holds for an **abstract** class with a concrete subclass, which is the case
+	 * worth stating: `file.isA()` climbs `type of`, so `Person Base` is full of
+	 * Teachers the day `Person` is tagged `#abstract`, and that is the whole
+	 * reason abstract classes are worth having.
+	 *
+	 * `has a` is a **fallback, not a second stream added alongside**. Being
+	 * composable is the default — every untagged class is — so or-ing it in
+	 * wherever it were true would quietly turn most of these bases into a
+	 * different question. It is written only where the ordinary reading would open
+	 * empty and stay empty with no error, which is the silent failure the stream
+	 * switch was added for on 2026-09-04 and the one thing this is here to
+	 * prevent.
+	 *
+	 * A branch that is sealed both ways gets the ordinary reading and an honestly
+	 * empty base, rather than a reading of a stream nothing travels.
+	 *
+	 * Returns null for the ordinary reading, which is what `baseContentFor`
+	 * already means by no reading at all — so a base for an untagged class comes
+	 * out byte-identical to one written before any of this existed.
 	 */
-	componentDisputes(drafts, components) {
-		const found = new Map();
-		if (!drafts || !components) return found;
+	generatedBaseReading(name, drafts, gates) {
+		if (!this.gateClosed(name, 'instantiate', gates)) return null;
 
-		for (const [name, entry] of components) {
-			if (!entry) continue;
-			const draft = drafts.get(name);
-			if (!draft) continue;
-			const strangers = (draft.values
-				&& draft.values[this.settings.inheritsProperty] || [])
-				.filter((parent) => drafts.has(parent) && !components.has(parent));
-			if (strangers.length > 0) found.set(name, strangers);
-		}
-		return found;
-	}
+		const branch = this.draftBranch(name, drafts);
+		if (branch.some((below) => !this.gateClosed(below, 'instantiate', gates))) return null;
+		if (branch.every((below) => this.gateClosed(below, 'compose', gates))) return null;
 
-	/*
-	 * The same question asked of the picture, for everything that draws rather
-	 * than plans: the panel's cards, its buttons and its menus all have a name and
-	 * no `drafts` to hand.
-	 */
-	isComponent(name) {
-		const picture = this.picture();
-		return !!(picture.componentClasses && picture.componentClasses.has(name));
-	}
-
-	/*
-	 * And whether its kind is in dispute rather than settled. The panel needs the
-	 * two apart: it will not *make* an instance of a class whose kind it cannot
-	 * state, but it will not hide a template the plan has deliberately kept.
-	 */
-	isDisputedComponent(name) {
-		const picture = this.picture();
-		return !!(picture.componentDisputes && picture.componentDisputes.has(name));
-	}
-
-	/*
-	 * Why an instance of this class is refused, in the shape a Notice wants. One
-	 * sentence in two versions, so every route out of the plugin — the panel's
-	 * buttons, the menu, the command palette — refuses in the same words, and a
-	 * class whose kind is unsettled is never told it has no template when its
-	 * template is on disk.
-	 */
-	componentRefusal(names) {
-		const list = toArray(names).filter((name) => this.isComponent(name));
-		if (list.length === 0) return '';
-
-		const disputed = list.filter((name) => this.isDisputedComponent(name));
-		if (disputed.length > 0) {
-			return andList(disputed) + ' is a component by one parent and a class by '
-				+ 'another, so its kind is unsettled. Settle that first — the '
-				+ 'discrepancy list names the parents.';
-		}
-		/*
-		 * The property is named in backticks rather than read as a verb: with
-		 * `is a` as its name, "nothing is is a it" is what the obvious sentence
-		 * produces.
-		 */
-		return andList(list) + ' ' + (list.length === 1 ? 'is a component' : 'are components')
-			+ ': filled into a component field rather than instantiated, so no note '
-			+ 'should name ' + (list.length === 1 ? 'it' : 'them') + ' under `'
-			+ this.settings.isAProperty + '`.';
+		return { streams: ['has a'], exact: false, excluded: {} };
 	}
 
 	/*
@@ -4205,6 +4457,17 @@ class OofClassesPlugin extends Plugin {
 	}
 
 	/*
+	 * Whether an empty value is an acceptable one for this characteristic.
+	 *
+	 * A key with no characteristic note behind it says yes: this plugin has never
+	 * made a claim about a property nothing defines, and a necessary field is a
+	 * claim. The note is where the answer is written, so no note is no answer.
+	 */
+	acceptsNone(characteristic) {
+		return !characteristic || characteristic.acceptsNone !== false;
+	}
+
+	/*
 	 * A characteristic is a note in the characteristics folder. Its frontmatter
 	 * says what it means and what shape its value takes.
 	 */
@@ -4221,6 +4484,24 @@ class OofClassesPlugin extends Plugin {
 				propertyType: fm['property type'] || '',
 				/* `is base characteristic` — what puts it in the base group. */
 				isBase: fm['is base characteristic'] === true,
+				/*
+				 * `accepts none` — whether an instance may leave this property empty.
+				 * See ACCEPTS_NONE_KEY, and pass 4a-bis, which is what enforces it.
+				 *
+				 * **Absent reads as true**, which is what *on by default* has to mean for
+				 * a key that did not exist until today: every characteristic note in the
+				 * vault was written without it, and none of them was claiming its field is
+				 * necessary. Only `false` closes it, as a boolean or as the word — YAML
+				 * hands a flag back either way, exactly as `is base characteristic` above.
+				 *
+				 * Presence is kept separately from the value, for the reason a class keeps
+				 * `present` for the base characteristics: an absent key and one saying
+				 * `true` behave identically, and only one of the two can be seen in the
+				 * note and flipped there. Pass 1d writes the missing one in.
+				 */
+				acceptsNone: !(fm[ACCEPTS_NONE_KEY] === false
+					|| String(fm[ACCEPTS_NONE_KEY]).trim().toLowerCase() === 'false'),
+				acceptsNonePresent: ACCEPTS_NONE_KEY in fm,
 				/*
 				 * An explicit constraint, when he has given one. Empty means
 				 * "any value of the right shape" rather than "no values".
@@ -6629,12 +6910,12 @@ class OofClassesPlugin extends Plugin {
 		}
 
 		/*
-		 * And which *classes* are components — read off the `#component` tag. On the
+		 * And which pipelines each class closes — read off his four tags. On the
 		 * picture rather than recomputed by each reader, for the reason
 		 * `componentFields` is here: two answers to one question is how the answers
 		 * drift.
 		 */
-		const componentClasses = this.componentClasses(drafts);
+		const classGates = this.classGates(drafts);
 
 		return {
 			notes: notes,
@@ -6642,12 +6923,7 @@ class OofClassesPlugin extends Plugin {
 			classes: classes,
 			instances: instances,
 			componentFields: componentFields,
-			componentClasses: componentClasses,
-			/*
-			 * The classes whose kind is an open question. On the picture beside the
-			 * set it comes from, so the panel and the plan read one answer.
-			 */
-			componentDisputes: this.componentDisputes(drafts, componentClasses),
+			classGates: classGates,
 			drafts: drafts,
 			edits: this.drafts,
 		};
@@ -7684,6 +7960,14 @@ class OofClassesPlugin extends Plugin {
 				 */
 				if (constraint.component) {
 					for (const name of this.subclassesOf(constraint.name)) {
+						/*
+						 * Except the ones that refuse to be composed — `#whole` or
+						 * `#abstract`. A suggester that offers a value the discrepancy
+						 * list will report is a suggester teaching the mistake, and this
+						 * is the one list here that is closed and small enough to be
+						 * exactly right.
+						 */
+						if (this.cannotBeComposed(name)) continue;
 						offer('[[' + name + ']]');
 					}
 					continue;
@@ -10838,18 +11122,13 @@ class OofClassesPlugin extends Plugin {
 		 */
 		const componentFields = this.componentFieldNames(drafts);
 		/*
-		 * And which classes are components, off the `#component` tag. Computed here
+		 * And which pipelines each class closes, off his four tags. Computed here
 		 * from this pass's own `drafts` rather than read off the picture:
 		 * `buildPlan` builds its own model, and a set that exists on one and not the
 		 * other is exactly the defect that let every component value through as a
 		 * conflict on 2026-09-04.
 		 */
-		const components = this.componentClasses(drafts);
-		/*
-		 * And the ones whose kind is in dispute, which this pass and the template
-		 * pass both stand aside for — see `componentDisputes`.
-		 */
-		const disputed = this.componentDisputes(drafts, components);
+		const gates = this.classGates(drafts);
 		for (const [className, draft] of drafts) {
 			for (const characteristic of (draft.characteristics || [])
 				.concat(draft.componentFields || [])) {
@@ -11342,6 +11621,66 @@ class OofClassesPlugin extends Plugin {
 		}
 
 		/*
+		 * 1d. `accepts none` on every characteristic note.
+		 *
+		 * The key is written in, as `true`, wherever it is missing — which on the day
+		 * this shipped is every characteristic note in the vault. **A default that is
+		 * only a default is one he cannot flip**: absent and `true` behave identically
+		 * in pass 4a-bis, so leaving the key out would mean the one way to say *this
+		 * field is necessary* is to remember the exact spelling and type it into
+		 * frontmatter by hand. Seeding it is the same argument that puts the defaults
+		 * table on every characteristic note: the place a claim is made has to be
+		 * visible in the note that makes it.
+		 *
+		 * **Written once and then never again.** Presence is what is tested, not the
+		 * value, so setting it to `false` is not something the next Update undoes —
+		 * which is the difference between seeding a declaration and owning it.
+		 *
+		 * No setting of its own. *Every characteristic note carries the table* is a
+		 * setting because it writes into a note's **body**, which someone may
+		 * reasonably never want; this is frontmatter on a characteristic note, which
+		 * is territory this plugin already writes — `property type`, the two tags,
+		 * `is base characteristic`. One question, one toggle, and this is not a
+		 * second question.
+		 *
+		 * Amending an action already aimed at the file rather than adding a second:
+		 * two writes to one note in one plan would each build their diff against the
+		 * same *before*, so the second would show a change the first had already made.
+		 * Runs after 1b and 1c for the reason 1c does — a note on its way to the trash
+		 * is not described on the way there.
+		 */
+		const describing = new Map();
+		for (const action of actions) {
+			if (action.kind !== 'describe-characteristic' || !action.file) continue;
+			if (!describing.has(action.file.path)) describing.set(action.file.path, action);
+		}
+
+		for (const [name, characteristic] of characteristics) {
+			if (!characteristic.file || trashing.has(characteristic.file.path)) continue;
+			if (characteristic.acceptsNonePresent) continue;
+
+			const line = ACCEPTS_NONE_KEY + ' — written as true, which is what it already '
+				+ 'means while it is missing. Set it to false and every note carrying '
+				+ name + ' has to fill it in.';
+
+			const existing = describing.get(characteristic.file.path);
+			if (existing) {
+				existing.setAcceptsNone = true;
+				existing.label += ', ' + ACCEPTS_NONE_KEY;
+				existing.detail = toArray(existing.detail).concat([line]);
+				continue;
+			}
+
+			actions.push({
+				kind: 'describe-characteristic',
+				label: 'Describe ' + name + ' — ' + ACCEPTS_NONE_KEY,
+				file: characteristic.file,
+				setAcceptsNone: true,
+				detail: [line],
+			});
+		}
+
+		/*
 		 * Keys nothing declares. Two questions are asked of them below, so both
 		 * answers are worked out once, here, before any pass that consults them:
 		 *
@@ -11408,7 +11747,7 @@ class OofClassesPlugin extends Plugin {
 		 * set to. Before the templates are written, so a misnamed one is put right
 		 * rather than duplicated by the pass that generates the missing one.
 		 */
-		for (const action of this.misnamedTemplateActions(objects, components)) {
+		for (const action of this.misnamedTemplateActions(objects, gates)) {
 			if (action.insolvable) conflicts.push(action);
 			else actions.push(action);
 		}
@@ -11445,12 +11784,16 @@ class OofClassesPlugin extends Plugin {
 					.filter((property) => wanted[property].length > 0)
 					.map((property) => property + ': ' + wanted[property].join(', '));
 
-				const wantedTag = this.classTagFor(name, components);
+				/*
+				 * `#class`, and only that. A class drafted in the panel has no note
+				 * yet, so there is nothing wearing a gate tag to preserve — and the
+				 * plugin never puts one on: the four are his.
+				 */
+				const wantedTag = String(this.settings.classTag || '').replace(/^#/, '');
 
 				actions.push({
 					kind: 'create-class',
-					label: 'Create ' + (components.has(name) ? 'component' : 'class')
-						+ ' note "' + name + '"',
+					label: 'Create class note "' + name + '"',
 					path: this.settings.notesFolder + '/' + name + '.md',
 					name: name,
 					values: wanted,
@@ -11459,9 +11802,7 @@ class OofClassesPlugin extends Plugin {
 					detail: [
 						'Named as a class, but no note exists for it yet.',
 						'Tagged #' + wantedTag + '.',
-					].concat(components.has(name)
-						? [this.componentReason(name, components)]
-						: []).concat(declared.length > 0
+					].concat(declared.length > 0
 						? declared
 						: ['Created with the base characteristics, all empty.']),
 				});
@@ -11501,6 +11842,8 @@ class OofClassesPlugin extends Plugin {
 					file: object.file,
 					property: property,
 					value: object.frontmatter[property],
+					/* Nothing declares it any more, so there is nothing to contradict. */
+					flag: true,
 					reason: 'No longer a base characteristic, but it holds a value. '
 						+ 'Left untouched.',
 				});
@@ -11561,6 +11904,9 @@ class OofClassesPlugin extends Plugin {
 					file: object.file,
 					property: key,
 					value: object.frontmatter[key],
+					/* His first example, on a class note: nothing declares it, so the
+					 * model has no opinion for the vault to be breaking. */
+					flag: true,
 					reason: 'Nothing declares this: no characteristic note defines it and '
 						+ name + ' does not carry it. It holds a value, so it is left '
 						+ 'alone — give it a characteristic note, or remove it.',
@@ -11632,29 +11978,19 @@ class OofClassesPlugin extends Plugin {
 			const misordered = !sameNameList(managedAfter, canonical) || symbolStranded;
 
 			/*
-			 * Every class says so with a tag, and which tag says which kind it is:
-			 * `#class` for one you instantiate, `#component` for one you compose
-			 * with. Exactly one of the two, never both — a note wearing both would
-			 * be saying two things about itself and neither decisively, which is
-			 * the same rule and the same shape as the characteristic notes'.
+			 * Every class says so with `#class`, and that is the only tag here the
+			 * plugin writes. His four — `#abstract`, `#component`, `#whole`,
+			 * `#Final` — sit **on top of** it and are his alone: they are added and
+			 * removed by editing the note, which is the point of asking for a tag.
 			 *
-			 * The stray is taken off in the same action rather than in one of its
-			 * own: a class that has just moved between the two kinds passes through
-			 * no state carrying both, and the search for `#class` never returns a
-			 * component even for an instant.
+			 * **So there is no stray class tag any more.** Under the previous rule
+			 * `#class` and `#component` were alternatives and the wrong one was
+			 * taken off; taking `#component` off now would delete a declaration he
+			 * made. What used to be the swap is a plain addition: a class wearing
+			 * only `#component` gains `#class` and keeps everything it said.
 			 */
-			/*
-			 * A class in dispute keeps whatever tag it has: its kind is the thing
-			 * being argued about, so claiming one in the meantime would be the
-			 * plugin taking a side in a question it has just reported as his.
-			 */
-			const inDispute = disputed.has(name);
-			const wantedTag = inDispute ? '' : this.classTagFor(name, components);
+			const wantedTag = String(this.settings.classTag || '').replace(/^#/, '');
 			const needsTag = !!wantedTag && !this.hasTag(object.file, wantedTag);
-			const strayTags = wantedTag
-				? this.classTags().filter(
-					(tag) => tag !== wantedTag && this.hasTag(object.file, tag))
-				: [];
 
 			/*
 			 * The symbol is an edit like any other, so it travels in the plan rather
@@ -11677,7 +12013,6 @@ class OofClassesPlugin extends Plugin {
 				&& symbolWanted !== symbolNow;
 
 			if (write.length > 0 || dropped.length > 0 || misordered || needsTag
-				|| strayTags.length > 0
 				|| shedEmpty.length > 0 || gained.length > 0 || symbolChanged) {
 				const described = write.map(
 					(property) => (missing.includes(property) ? property + ' (missing)' : property));
@@ -11725,16 +12060,12 @@ class OofClassesPlugin extends Plugin {
 
 				if (needsTag) {
 					described.push('#' + wantedTag);
-					detail.push('Tagged #' + wantedTag + ' — this note is a '
-						+ (components.has(name) ? 'component' : 'class') + ', and says so.'
-						+ (components.has(name)
-							? ' ' + this.componentReason(name, components) : ''));
-				}
-				if (strayTags.length > 0) {
-					described.push(strayTags.map((tag) => '-#' + tag).join(', '));
-					detail.push(andList(strayTags.map((tag) => '#' + tag))
-						+ ' is removed: a class note carries one of #'
-						+ this.classTags().join(' and #') + ', never both.');
+					detail.push('Tagged #' + wantedTag + ' — this note is a class, and '
+						+ 'says so.' + (gates.has(name)
+							? ' Its ' + andList(gates.get(name).tags.map((tag) => '#' + tag))
+								+ ' stays: a gate tag says what may be done with the class, '
+								+ 'not whether it is one.'
+							: ''));
 				}
 
 				if (symbolChanged) {
@@ -11789,7 +12120,6 @@ class OofClassesPlugin extends Plugin {
 					add: gained,
 					missing: missing,
 					addTag: needsTag ? wantedTag : null,
-					removeTags: strayTags,
 					/* Also when the symbol is arriving — see `symbolArriving`. */
 					order: (misordered || (symbolChanged && symbolWanted && symbolArriving))
 						? canonical : null,
@@ -11805,28 +12135,28 @@ class OofClassesPlugin extends Plugin {
 			const file = this.app.vault.getFileByPath(path);
 
 			/*
-			 * **A component has no template**, which is the whole of what his note
-			 * asks for: *"Components will work the same as classes except that they
-			 * won't have templates, which effectively means that they cannot be
-			 * instantiated."* No template is the mechanism, not a side effect — it
-			 * is what removes the button, what the `+ New` menu has nothing to make
-			 * a note from, and what leaves `is a: "[[Project]]"` with no way to
-			 * arise except by hand.
+			 * **A class that cannot be instantiated has no template** — `#component`
+			 * or `#abstract`, and his sentence from the first version of this note
+			 * still says which way the causation runs: *"they won't have templates,
+			 * which effectively means that they cannot be instantiated."* No
+			 * template is the mechanism, not a side effect. It is what removes the
+			 * button, what leaves the `+ New → which subclass` menu in Bases Table
+			 * Kanban nothing to make a note from — on its existing `if (template)`
+			 * filter, with no knowledge of any of this in that plugin — and what
+			 * leaves `is a: "[[Project]]"` with no way to arise except by hand.
+			 *
+			 * `#whole` and `#Final` keep their templates: a `#whole` class is
+			 * instantiated and only refuses to be composed, and a `#Final` one is
+			 * instantiated like any other and only refuses to be built on.
 			 *
 			 * One that already exists is trashed, and only one **we** generated:
 			 * the same `is a` test `orphanActions` uses, so a template of his own
 			 * that happens to sit under that name is left exactly where it is. It
-			 * goes to the Obsidian trash, so a component that stops being one gets
-			 * its template written again and the old one is still recoverable in
-			 * the meantime.
+			 * goes to the Obsidian trash, so a class that stops being a component
+			 * gets its template written again and the old one is still recoverable
+			 * in the meantime.
 			 */
-			if (components.has(name)) {
-				/*
-				 * Its kind is in dispute, so its template is not the plugin's to
-				 * destroy — he may settle it the other way, and a trashed file is a
-				 * worse answer to that than a stale one.
-				 */
-				if (disputed.has(name)) continue;
+			if (this.gateClosed(name, 'instantiate', gates)) {
 				if (!(file instanceof TFile)) continue;
 
 				const frontmatter = this.frontmatterOf(file) || {};
@@ -11838,8 +12168,8 @@ class OofClassesPlugin extends Plugin {
 						file: file,
 						property: this.settings.isAProperty,
 						value: frontmatter[this.settings.isAProperty],
-						reason: name + ' is a component, so it has no template — but this '
-							+ 'file does not say `' + this.settings.isAProperty + ': "[['
+						reason: name + ' cannot be instantiated, so it has no template — but '
+							+ 'this file does not say `' + this.settings.isAProperty + ': "[['
 							+ name + ']]"`, so it was not generated here. Left untouched.',
 					});
 					continue;
@@ -11847,14 +12177,15 @@ class OofClassesPlugin extends Plugin {
 
 				actions.push({
 					kind: 'trash-template',
-					label: 'Trash the template for "' + name + '" — it is a component',
+					label: 'Trash the template for "' + name + '" — #'
+						+ this.gateTag(name, 'instantiate', gates),
 					file: file,
 					path: path,
 					detail: [
-						this.componentReason(name, components),
-						'A component is never instantiated, so it has no template. Without '
-							+ 'one there is nothing to make a note from, which is what makes '
-							+ 'that true rather than merely discouraged.',
+						this.gateReason(name, 'instantiate', gates),
+						'A class that is never instantiated has no template. Without one '
+							+ 'there is nothing to make a note from, which is what makes that '
+							+ 'true rather than merely discouraged.',
 						'It goes to the Obsidian trash, so it can be brought back.',
 					],
 				});
@@ -11960,6 +12291,8 @@ class OofClassesPlugin extends Plugin {
 					file: file,
 					property: key,
 					value: current[key],
+					/* The same, on a template. */
+					flag: true,
 					reason: 'Not a characteristic of ' + name + ', and not a Templater '
 						+ 'expression, but it holds a value. Left untouched — give it a '
 						+ 'characteristic note, or remove it.',
@@ -12074,10 +12407,11 @@ class OofClassesPlugin extends Plugin {
 			for (const name of drafts.keys()) {
 				/*
 				 * A component's template is on its way to the trash in the pass
-				 * above, and editing a file in the same Update that removes it is
-				 * two actions arguing about one file.
+				/*
+				 * A template on its way to the trash in the pass above is not edited
+				 * here as well: two actions arguing about one file.
 				 */
-				if (components.has(name)) continue;
+				if (this.gateClosed(name, 'instantiate', gates)) continue;
 				const path = this.templatePathFor(name);
 				const file = this.app.vault.getFileByPath(path);
 				if (!(file instanceof TFile)) continue;
@@ -12170,27 +12504,21 @@ class OofClassesPlugin extends Plugin {
 
 				const columns = this.baseColumnsFor(name, objects, drafts);
 				/*
-				 * **A component's base is of the other stream.** Nothing is ever `is
-				 * a` a component, so a base generated in the usual reading would open
-				 * empty and stay empty — which is exactly the silent failure the
-				 * stream switch was added for on 2026-09-04, arriving here as a
-				 * consequence of the same rule rather than as a surprise. What
-				 * reaches a component is `has a`: the notes that fill it into a
-				 * component field.
+				 * Which streams the base is read through — `generatedBaseReading`
+				 * carries the reasoning. The ordinary answer is `is a` and null is
+				 * how `baseContentFor` spells it, so every untagged class's base is
+				 * byte-identical to one written before any of this existed.
 				 */
-				const reading = components.has(name)
-					? { streams: ['has a'], exact: false, excluded: {} }
-					: null;
+				const reading = this.generatedBaseReading(name, drafts, gates);
+				const streams = reading ? reading.streams : ['is a'];
 				const detail = [];
-				detail.push(components.has(name)
-					? 'Table of everything that has a ' + name
-						+ ' in a component field, templates excluded.'
-					: 'Table of everything that is a ' + name
-						+ ', templates excluded.');
-				if (components.has(name)) {
-					detail.push(this.componentReason(name, components)
-						+ ' Nothing is `' + this.settings.isAProperty + '` one, so the '
-						+ 'ordinary reading would hold no rows at all.');
+				detail.push('Table of everything that '
+					+ andList(streams.map((stream) => stream + ' ' + name))
+					+ ', templates excluded.');
+				if (reading) {
+					detail.push(this.gateReason(name, 'instantiate', gates)
+						+ ' Nothing is `' + this.settings.isAProperty + '` it, or anything '
+						+ 'below it, so the ordinary reading would hold no rows at all.');
 				}
 				detail.push(columns.length > 0
 					? 'Columns: file.name, ' + columns.join(', ')
@@ -12288,6 +12616,9 @@ class OofClassesPlugin extends Plugin {
 					file: instance.file,
 					property: key,
 					value: instance.frontmatter[key],
+					/* His first example, verbatim: "a note has an attribute which isn't
+					 * found in any class". A flag, not a conflict. */
+					flag: true,
 					reason: 'Nothing declares this: ' + instance.classes.join(', ')
 						+ ' does not carry it, and no characteristic note defines it. It '
 						+ 'holds a value, so it is left alone — add it to '
@@ -12314,6 +12645,9 @@ class OofClassesPlugin extends Plugin {
 					file: instance.file,
 					property: key,
 					value: instance.frontmatter[key],
+					/* It *was* declared and is not now, which is the same state as never
+					 * having been: nothing says anything about this key today. */
+					flag: true,
 					reason: 'No longer a characteristic of ' + instance.classes.join(', ')
 						+ ', but it holds a value. Left untouched.',
 				});
@@ -12450,12 +12784,8 @@ class OofClassesPlugin extends Plugin {
 
 				const characteristic = characteristics.get(key);
 				const resolved = this.defaultFor(characteristic, className, objects, drafts);
-				if (!resolved) continue;
 
 				const current = instance.frontmatter[key];
-				const where = resolved.source === ALL_NOTES_ROW
-					? 'every note carrying ' + key
-					: 'an instance of ' + resolved.source;
 
 				/*
 				 * A value already written as a Templater expression is machinery, and
@@ -12466,9 +12796,67 @@ class OofClassesPlugin extends Plugin {
 				 */
 				if (isTemplaterExpression(current)) continue;
 
+				/* Empty with no row behind it — the three below all read as ''. */
 				const must = this.columnWriteValue(characteristic, resolved, 'must');
 				const none = this.columnWriteValue(characteristic, resolved, 'none');
 				const contains = this.columnWriteValue(characteristic, resolved, 'contains');
+
+				/*
+				 * 4a-bis. `accepts none: false` — a field that has to be filled in.
+				 *
+				 * His ask, 2026-09-12: *"a unsolvable discrepancy will be created telling
+				 * the user to fill in the value in the instance of the class."* Insolvable
+				 * is the whole point rather than a shortcoming — his own `Three types of
+				 * discrepancies` says an insolvable one *"simply means that there is a
+				 * choice that needs to be made by a human"*, and what belongs in a
+				 * necessary field is exactly that. There is nothing for the plugin to
+				 * write, so it names it and stops. Dismissible like every other one: the
+				 * same note withdraws the undismissable third kind it had proposed.
+				 *
+				 * **It is asked before the three columns and answered only when none of
+				 * them speaks**, because a column that fills an empty value has already
+				 * answered the question this asks: a *None replacement* of `false` means
+				 * `done` is never empty after an Update, so complaining that it is empty
+				 * now would be a complaint about a state the same plan is abolishing.
+				 * *Value must contain* on a non-list reports instead of filling, and that
+				 * report already says *this holds nothing* — two conflicts over one empty
+				 * value would be one value read twice.
+				 *
+				 * A *Starting value* is deliberately **not** in that list. It is what a
+				 * note is created with and nothing more; a note that exists and is empty
+				 * was either made before the row was written or emptied since, and in both
+				 * cases the field is unfilled now.
+				 *
+				 * The loop is `carriedKeys`, so a characteristic reached through a
+				 * **component field** is asked exactly as one reached through `is a` — the
+				 * 2026-09-05 lesson, arriving on time for once rather than a version late.
+				 * Templates and class notes never reach here: `scanInstances` keeps the
+				 * system folders out, which is what stops a generated template — whose
+				 * every field is empty by design — from raising one of these per class.
+				 */
+				if (isEmptyValue(current) && !this.acceptsNone(characteristic)
+					&& isEmptyValue(must) && isEmptyValue(none) && isEmptyValue(contains)) {
+					conflicts.push({
+						file: instance.file,
+						property: key,
+						value: current,
+						reason: key + ' is empty, and its characteristic note says '
+							+ ACCEPTS_NONE_KEY + ': false — so '
+							+ (className
+								? 'every instance of ' + className + ' has to say what it is.'
+								: 'every note carrying it has to say what it is.')
+							+ ' Fill it in here. Nothing is written for you: what belongs in a '
+							+ 'necessary field is the one thing the plugin cannot know. To stop '
+							+ 'being asked, either put a value in or set ' + ACCEPTS_NONE_KEY
+							+ ' back to true on ∘ ' + key + '.',
+					});
+				}
+
+				if (!resolved) continue;
+
+				const where = resolved.source === ALL_NOTES_ROW
+					? 'every note carrying ' + key
+					: 'an instance of ' + resolved.source;
 
 				/* Value must be — total, so it is asked first and answers alone. */
 				if (!isEmptyValue(must) && !isTemplaterExpression(must)) {
@@ -12920,7 +13308,7 @@ class OofClassesPlugin extends Plugin {
 	 * The name is not decoration. It is the only link between a class and its
 	 * template, so it has to be true.
 	 */
-	misnamedTemplateActions(objects, components) {
+	misnamedTemplateActions(objects, gates) {
 		const found = [];
 
 		for (const file of this.filesIn(this.settings.templatesFolder)) {
@@ -12937,11 +13325,12 @@ class OofClassesPlugin extends Plugin {
 			if (!claimed) continue;
 
 			/*
-			 * A component has no template, so there is no name for this one to be
-			 * put right to. Renaming it into the place the trash pass is about to
-			 * clear would be one Update moving a file and the next removing it.
+			 * A class that cannot be instantiated has no template, so there is no
+			 * name for this one to be put right to. Renaming it into the place the
+			 * trash pass is about to clear would be one Update moving a file and the
+			 * next removing it.
 			 */
-			if (components && components.has(claimed)) continue;
+			if (this.gateClosed(claimed, 'instantiate', gates)) continue;
 
 			const target = this.templatePathFor(claimed);
 			if (file.path === target) continue;
@@ -13285,10 +13674,41 @@ class OofClassesPlugin extends Plugin {
 	 * "wrong" means - step three works by making an edit and then letting this
 	 * pass clean up after it.
 	 *
-	 * Two severities, his words:
+	 * Three severities. The first two are his words:
 	 *
 	 *   solvable    the plugin knows the fix and will apply it
 	 *   insolvable  it needs him; the plugin only names it
+	 *   flag        it is not wrong; it is only worth knowing
+	 *
+	 * The third is his amendment, 2026-09-12: *"Flags are treated much in the
+	 * same way as discrepancies, but they are not actual conflicts in the
+	 * classes and instances… The user can deal with it if they want, but it
+	 * isn't actually a conflict in the program."*
+	 *
+	 * **The line between the two, in one sentence: a discrepancy is something
+	 * the model says that the vault does not do; a flag is something the vault
+	 * does that the model does not say.** That sentence decides every case
+	 * rather than a list of exceptions deciding them one at a time:
+	 *
+	 *   - a key nothing declares      nothing said it, so nothing is broken → flag
+	 *   - `accepts none: false`, empty  the characteristic note *said* so    → insolvable
+	 *   - a value `possible values` dropped   the characteristic said so     → insolvable
+	 *   - `is a` naming no class      `is a` is ours, and it says: a class   → insolvable
+	 *   - the old word inside a base filter   his expression, never ours     → flag
+	 *
+	 * Both of his examples fall out of it. So does the one that looks closest to
+	 * them and is not one: a stranded *value* contradicts `possible values`,
+	 * which is a declaration, where a stranded *key* contradicts nothing.
+	 *
+	 * A flag never blocks Update, which is the whole of the difference in what
+	 * happens; everything else about it — the list, the buttons, the diff, the
+	 * dismissal — is the same, because from where he is sitting it is the same
+	 * kind of thing to read.
+	 *
+	 * The **kind** of a flagged conflict is left as `conflict`, so
+	 * `discrepancyId` is unchanged and everything he had already dismissed stays
+	 * dismissed. Severity is not part of a discrepancy's identity, deliberately:
+	 * this is the same observation, filed differently.
 	 *
 	 * `buildPlan()` is left as the engine underneath rather than rewritten,
 	 * because its actions and conflicts already *are* those two sets - an action
@@ -13317,7 +13737,7 @@ class OofClassesPlugin extends Plugin {
 
 		for (const conflict of plan.conflicts) {
 			found.push({
-				severity: 'insolvable',
+				severity: conflict.flag ? 'flag' : 'insolvable',
 				kind: 'conflict',
 				property: conflict.property || '',
 				subject: conflict.file ? conflict.file.basename : '',
@@ -13332,9 +13752,14 @@ class OofClassesPlugin extends Plugin {
 		for (const structural of this.structuralDiscrepancies()) found.push(structural);
 
 		/*
-		 * Keys nothing declares, one item per key. Insolvable because the plugin
-		 * cannot know what the thing was renamed to — but it can carry the answer
-		 * once he gives it, which is what the button on this row is for.
+		 * Keys nothing declares, one item per key. A **flag**: forty-six notes
+		 * carrying `lifespan` is forty-six notes carrying a word, and no class
+		 * and no characteristic note ever said otherwise — there is nothing here
+		 * for the model to be in conflict with.
+		 *
+		 * It keeps its button all the same. Not blocking is not the same as not
+		 * being worth answering, and the answer the button takes — what the thing
+		 * was renamed to — is the one thing the plugin cannot work out for itself.
 		 */
 		const characteristics = this.scanCharacteristics();
 		const pending = toArray(this.settings.pendingPropertyRenames)
@@ -13349,7 +13774,7 @@ class OofClassesPlugin extends Plugin {
 			const suggestion = this.suggestRenameFor(entry, characteristics);
 			const held = entry.files.length - entry.empty;
 			found.push({
-				severity: 'insolvable',
+				severity: 'flag',
 				kind: 'stranded-property',
 				property: key,
 				subject: key,
@@ -13424,6 +13849,11 @@ class OofClassesPlugin extends Plugin {
 		/*
 		 * And what a rename cannot reach: the word inside a base filter, or in the
 		 * prose of a note. Named rather than rewritten — see `scanValueMentions`.
+		 *
+		 * A **flag**, and the clearest one there is: a filter is his expression
+		 * and a sentence is his prose, and the plugin has already said it owns
+		 * neither. Blocking Update on a word in a paragraph was holding the model
+		 * hostage to something outside it.
 		 */
 		for (const entry of this.pendingValueRenames()) {
 			const mentions = this.valueMentionsFor(entry);
@@ -13442,7 +13872,7 @@ class OofClassesPlugin extends Plugin {
 
 			const hits = mentions.bases.concat(mentions.notes);
 			found.push({
-				severity: 'insolvable',
+				severity: 'flag',
 				kind: 'value-mentions',
 				property: entry.characteristic,
 				subject: entry.characteristic + ' · ' + entry.from,
@@ -13465,16 +13895,179 @@ class OofClassesPlugin extends Plugin {
 			});
 		}
 
+		/* And the queries that have stopped naming anything. */
+		for (const flag of this.baseReferenceFlags(picture, characteristics)) {
+			found.push(flag);
+		}
+
 		const dismissed = this.dismissed;
 		const live = found.filter((d) => !dismissed.has(discrepancyId(d)));
+		const put = found.filter((d) => dismissed.has(discrepancyId(d)));
 
 		return {
 			all: found,
 			solvable: live.filter((d) => d.severity === 'solvable'),
 			insolvable: live.filter((d) => d.severity === 'insolvable'),
-			dismissed: found.filter((d) => dismissed.has(discrepancyId(d))),
+			flags: live.filter((d) => d.severity === 'flag'),
+			/*
+			 * Dismissed, split the same way the live ones are, because each card
+			 * folds its own away: a flag he has silenced belongs under the flags,
+			 * not in a list headed by things that were blocking Update.
+			 */
+			dismissed: put.filter((d) => d.severity !== 'flag'),
+			dismissedFlags: put.filter((d) => d.severity === 'flag'),
 			plan: plan,
 		};
+	}
+
+	/* ----- what a base still asks for ---------------------------------------
+	 *
+	 * His second example: *"when a characteristic being used in a base is changed
+	 * and the base no longer matches (because of a query that still used the old
+	 * name)."*
+	 *
+	 * A base is a query, and a query names things. Rename one of them and the
+	 * query goes on being perfectly valid and stops being **about** anything —
+	 * which is the worst shape a failure can have, because a base with no rows in
+	 * it looks exactly like a base whose class has no instances yet. Four of his
+	 * own bases were in that state for weeks and it took a measurement to find
+	 * them; this is that measurement, made standing.
+	 *
+	 * A **flag** and nothing else, for the reason the whole card exists: the
+	 * expression belongs to him. The plugin will not rewrite a filter — that is
+	 * the same fuzzy edit the value rename was built to avoid — and a generated
+	 * base already has a way back in *Reset from the class*, which is named in
+	 * the detail rather than wired to a button, because a reset costs him every
+	 * view he has built in that base.
+	 *
+	 * Synchronous, because `baseTexts` is already kept up to date for the class
+	 * cards to read a base's stream off — so this costs a pass over strings
+	 * already in memory and no new scan of its own.
+	 */
+	baseReferenceFlags(picture, characteristics) {
+		if (!this.baseTexts || this.baseTexts.size === 0) return [];
+
+		/*
+		 * What a name can answer to. A *property* answers if a characteristic note
+		 * defines it or any note in the vault carries it — carried but undeclared
+		 * is the stranded-key flag's business and not this one's, and a base
+		 * naming it still matches, which is the only question being asked here.
+		 *
+		 * **Every markdown file, not `picture.notes`.** The picture holds the
+		 * notes the class system reasons about — 342 of his 475 — so asking it
+		 * would have called `percentage grade` dead because the only notes
+		 * carrying it are ones the picture leaves out. A base does not care which
+		 * side of that line a note falls on.
+		 *
+		 * Case-insensitively, which is not merely cautious: Obsidian resolves a
+		 * property name against a note's frontmatter by falling back to a
+		 * case-folded match (`IA` in its source), so `note["TYPE OF"]` really does
+		 * find `type of` and really is not a dead reference.
+		 */
+		const answers = new Set();
+		for (const name of characteristics.keys()) {
+			answers.add(String(name).toLowerCase());
+		}
+		for (const name of BASE_CHARACTERISTICS) answers.add(name.toLowerCase());
+		for (const file of this.app.vault.getMarkdownFiles()) {
+			const frontmatter = this.frontmatterOf(file);
+			if (!frontmatter) continue;
+			for (const key of Object.keys(frontmatter)) {
+				answers.add(String(key).toLowerCase());
+			}
+		}
+
+		const classes = new Set();
+		for (const name of picture.classes.keys()) {
+			classes.add(String(name).toLowerCase());
+		}
+
+		/*
+		 * Gathered per name rather than per base, the same shape the stranded key
+		 * uses: one dead class name across five bases is one thing that happened,
+		 * and five rows saying it would be five rows to dismiss.
+		 */
+		const byName = new Map();
+		const note = (what, name, path) => {
+			const id = what + '::' + name.toLowerCase();
+			if (!byName.has(id)) byName.set(id, { what: what, name: name, paths: [] });
+			const entry = byName.get(id);
+			if (entry.paths.indexOf(path) === -1) entry.paths.push(path);
+		};
+
+		for (const [path, text] of this.baseTexts) {
+			for (const name of classNamesIn(text)) {
+				if (classes.has(name.toLowerCase())) continue;
+				note('class', name, path);
+			}
+			for (const name of basePropertiesIn(text)) {
+				if (answers.has(name.toLowerCase())) continue;
+				note('property', name, path);
+			}
+		}
+
+		const found = [];
+		for (const entry of byName.values()) {
+			const files = entry.paths
+				.map((path) => this.app.vault.getFileByPath(path))
+				.filter(Boolean);
+			const where = entry.paths.length + ' base'
+				+ (entry.paths.length === 1 ? '' : 's');
+
+			/*
+			 * The lines themselves, in the shape `value-mentions` uses — so *See the
+			 * change* shows the clause rather than a note's frontmatter, which is
+			 * what `renderCurrent` would otherwise reach for and which a `.base`
+			 * does not have at all.
+			 */
+			const mentions = files.map((file) => ({
+				file: file,
+				lines: this.mentionLines(this.baseTexts.get(file.path) || '',
+					this.baseTexts.get(file.path) || '', entry.name),
+			}));
+
+			/* Which class's base this is, where it is one the plugin generated. */
+			const owners = [];
+			for (const [name] of picture.classes) {
+				if (entry.paths.indexOf(this.basePathFor(name)) !== -1) owners.push(name);
+			}
+
+			found.push({
+				severity: 'flag',
+				kind: entry.what === 'class' ? 'base-names-no-class' : 'base-names-no-property',
+				property: entry.what === 'class' ? '' : entry.name,
+				subject: entry.name,
+				label: '"' + entry.name + '" is queried by ' + where
+					+ ', and is not a ' + (entry.what === 'class' ? 'class' : 'property')
+					+ ' any more',
+				file: files[0] || null,
+				path: entry.paths[0] || '',
+				detail: [
+					entry.what === 'class'
+						? 'No class is named "' + entry.name + '", so every query naming it '
+							+ 'matches nothing. A base like that is empty, which looks exactly '
+							+ 'like a class with no instances yet.'
+						: 'No characteristic note defines "' + entry.name + '" and no note in '
+							+ 'the vault carries it, so every clause reading it is reading '
+							+ 'nothing.',
+					'Most often the name was changed and the query was left behind. '
+						+ 'Nothing here is rewritten: a filter is an expression, and '
+						+ 'replacing a word inside one is the fuzzy edit this plugin '
+						+ 'refuses everywhere else.',
+				].concat(owners.length > 0
+					? ['This is ' + andList(owners) + '’s generated base, so *Reset '
+						+ 'from the class* rebuilds the filter — at the cost of every view '
+						+ 'you have built in it.']
+					: []).concat(entry.paths.length > 1
+					? [andList(entry.paths.slice(0, 6))]
+					: []),
+				basePaths: entry.paths,
+				mentions: mentions,
+				fix: null,
+			});
+		}
+
+		return found;
 	}
 
 	/*
@@ -13574,35 +14167,42 @@ class OofClassesPlugin extends Plugin {
 		}
 
 		/*
-		 * A note that is an instance of a component — his note, 2026-09-05: *"If
-		 * someone tries to instantiate a component, it will be a discrepancy."*
+		 * The three gates, reported. His note gives each tag as a *block*, and a
+		 * block is only a block if writing through it is said to be wrong — the
+		 * plugin removes the routes it owns (no template, no button, no
+		 * suggestion), and what is left is frontmatter he can always type by hand.
 		 *
-		 * There is nothing to fix automatically, and that is the honest answer
-		 * rather than a gap: the note either belongs to a class that is not a
-		 * component, or the class should not be one, and only he knows which. What
-		 * the plugin can do is make it hard to arrive here at all — a component has
-		 * no template, so no button makes one of these.
+		 * None of the three has an automatic fix, and that is the honest answer
+		 * rather than a gap: either the edge is wrong or the tag is, and only he
+		 * knows which. So each one names both ways out.
+		 *
+		 * One loop per gate rather than one loop over the table, because the three
+		 * read three different things — a note's `is a`, a note's component fields,
+		 * a class's `type of` — and folding them together would cost more than the
+		 * repetition does.
 		 */
-		const components = picture.componentClasses || new Map();
+		const gates = picture.classGates || new Map();
+
+		/* 1. instantiate: a note whose `is a` names a class nothing is made from. */
 		for (const note of picture.notes.values()) {
 			for (const target of note.classes) {
-				if (!components.has(target)) continue;
+				if (!this.gateClosed(target, 'instantiate', gates)) continue;
 				/* Already reported, and more usefully, as a link naming nothing. */
 				if (!picture.classes.has(target)) continue;
 				found.push({
 					severity: 'insolvable',
-					kind: 'instantiated-component',
+					kind: 'instantiate-blocked',
 					subject: note.name,
-					label: '"' + note.name + '" is a "' + target + '", which is a component',
+					label: '"' + note.name + '" is a "' + target
+						+ '", which cannot be instantiated',
 					file: note.file,
 					path: note.file.path,
 					detail: [
-						this.componentReason(target, components),
-						'A component is composed into other notes rather than instantiated, '
-							+ 'so nothing should be `' + this.settings.isAProperty + '` one.',
-						'Either point `' + this.settings.isAProperty + '` at a class that is '
-							+ 'not a component, or stop using "' + target + '" as a component '
-							+ 'field value — the tag follows whichever you choose.',
+						this.gateReason(target, 'instantiate', gates),
+						'Either point `' + this.settings.isAProperty + '` at a class that can '
+							+ 'be instantiated, or take #'
+							+ this.gateTag(target, 'instantiate', gates) + ' off "'
+							+ target + '".',
 					],
 					fix: null,
 				});
@@ -13610,45 +14210,68 @@ class OofClassesPlugin extends Plugin {
 		}
 
 		/*
-		 * A class and a parent of different kinds — his fourth rule: *"it is
-		 * impossible for a class to be a type of a component and vice versa."*
+		 * 2. compose: a component field holding a class nothing is built out of.
 		 *
-		 * Only one direction can actually occur, and saying which is the point.
-		 * Downward the rule holds by construction: a `type of` a component *is* a
-		 * component, because that is what gets written into the field. So the case
-		 * left is a component that is also a type of a plain class — the same
-		 * violation reached from the other side, and the one place the two trees
-		 * would otherwise be spliced together.
-		 *
-		 * Through `componentDisputes`, which is the same set the plan stands aside
-		 * for: what is reported here and what is left untouched there have to be
-		 * one answer, or the plugin acts on a class in the same breath it says it
-		 * cannot.
+		 * Read off the note's own frontmatter through `componentTargets`, the same
+		 * reader `carriedKeys` uses, so what the plugin *hands* the note and what it
+		 * complains about here cannot come to disagree about what a field names.
 		 */
-		for (const [name, strangers] of
-			this.componentDisputes(picture.drafts, components)) {
-			const klass = picture.classes.get(name) || {};
-			for (const parent of strangers) {
+		for (const note of picture.notes.values()) {
+			for (const field of picture.componentFields) {
+				if (!note.keys.has(field)) continue;
+				for (const target of this.componentTargets(note.frontmatter, field)) {
+					if (!this.gateClosed(target, 'compose', gates)) continue;
+					if (!picture.classes.has(target)) continue;
+					found.push({
+						severity: 'insolvable',
+						kind: 'compose-blocked',
+						subject: note.name,
+						label: '"' + note.name + '" has "' + target + '" under `' + field
+							+ '`, and "' + target + '" cannot be a component',
+						file: note.file,
+						path: note.file.path,
+						detail: [
+							this.gateReason(target, 'compose', gates),
+							'Either name a class that can be composed — anything below "'
+								+ target + '" that is not itself blocked — or take #'
+								+ this.gateTag(target, 'compose', gates) + ' off "'
+								+ target + '".',
+						],
+						fix: null,
+					});
+				}
+			}
+		}
+
+		/*
+		 * 3. subclass: a class whose `type of` names a `#Final` one.
+		 *
+		 * Off the **drafts**, so a parent typed into a card is judged before Update
+		 * writes it — which is the only moment at which saying so is any use. The
+		 * panel refuses *New subclass of* a final class for the same reason, and
+		 * this is what catches the parent written by hand.
+		 */
+		for (const [name, draft] of picture.drafts) {
+			for (const parent of (draft.values
+				&& draft.values[this.settings.inheritsProperty]) || []) {
+				if (!this.gateClosed(parent, 'subclass', gates)) continue;
+				if (!picture.classes.has(parent)) continue;
+				const klass = picture.classes.get(name) || {};
 				found.push({
 					severity: 'insolvable',
-					kind: 'component-mixed-parent',
+					kind: 'subclass-blocked',
 					subject: name,
-					label: '"' + name + '" is a component, but is a '
-						+ this.settings.inheritsProperty + ' "' + parent
-						+ '", which is not',
+					label: '"' + name + '" is a ' + this.settings.inheritsProperty + ' "'
+						+ parent + '", which cannot be subclassed',
 					file: klass.file || null,
 					path: (klass.file || {}).path || '',
 					detail: [
-						this.componentReason(name, components),
-						'"' + parent + '" is not a component: no component field permits '
-							+ 'it, and nothing above it is one either.',
-						'A class cannot be a ' + this.settings.inheritsProperty
-							+ ' a component and a component cannot be a '
-							+ this.settings.inheritsProperty + ' a class — the two are '
-							+ 'separate trees. Either drop that parent, or point a component '
-							+ 'field at "' + parent + '" so the whole branch is one kind.',
-						'Until this is settled "' + name + '" is left exactly as it is: its '
-							+ 'tag is not changed and its template is not removed.',
+						this.gateReason(parent, 'subclass', gates),
+						'Either point `' + this.settings.inheritsProperty + '` higher up, at '
+							+ 'a class that is not final, or take #'
+							+ this.gateTag(parent, 'subclass', gates) + ' off "' + parent + '".',
+						'"' + name + '" is left exactly as it is in the meantime: nothing '
+							+ 'here changes a tag or removes a file.',
 					],
 					fix: null,
 				});
@@ -13876,6 +14499,14 @@ class OofClassesPlugin extends Plugin {
 			return (fm) => {
 				if (action.setType) fm['property type'] = action.setType;
 				if (action.setBaseFlag) fm['is base characteristic'] = true;
+				/*
+				 * Only where it is missing. `false` is an answer he gave, and an Update
+				 * that wrote `true` over it would be the plugin overruling the one thing
+				 * this key exists to let him say.
+				 */
+				if (action.setAcceptsNone && !(ACCEPTS_NONE_KEY in fm)) {
+					fm[ACCEPTS_NONE_KEY] = true;
+				}
 				/* Off first, so a swap cannot pass through a state carrying both. */
 				for (const tag of toArray(action.removeTags)) this.removeTag(fm, tag);
 				if (action.addTag) {
@@ -14171,6 +14802,7 @@ class OofClassesPlugin extends Plugin {
 				made['characteristic meaning'] = null;
 				made['property type'] = action.propertyType || null;
 				made['is base characteristic'] = !!action.isBase;
+				made[ACCEPTS_NONE_KEY] = true;
 				made['possible values'] = null;
 			} else if (mutation) {
 				mutation(made);
@@ -14235,6 +14867,13 @@ class OofClassesPlugin extends Plugin {
 				+ 'characteristic meaning: \nproperty type: '
 				+ (action.propertyType || '')
 				+ '\nis base characteristic: ' + (action.isBase ? 'true' : 'false')
+				/*
+				 * Beside the other boolean, and on by default — a characteristic just
+				 * conjured out of a class's list has said nothing yet about being
+				 * necessary, and a note born demanding a value would raise one conflict
+				 * per instance the moment it appeared.
+				 */
+				+ '\n' + ACCEPTS_NONE_KEY + ': true'
 				+ '\npossible values: \n---\n\n'
 				+ defaultsTableBlock().join('\n') + '\n';
 			const made = await this.app.vault.create(action.path, content);
@@ -14953,12 +15592,12 @@ class OofClassesPlugin extends Plugin {
 			}
 
 			/*
-			 * Applying a class writes `is a`, and nothing is `is a` a component —
-			 * so the refusal belongs here as well as on the button, for every way
-			 * in that is not the button.
+			 * Applying a class writes `is a`, and a class that closes that pipeline
+			 * should have no note naming it there — so the refusal belongs here as
+			 * well as on the button, for every way in that is not the button.
 			 */
-			if (this.isComponent(className)) {
-				return { reason: this.componentRefusal([className]) };
+			if (this.cannotBeInstantiated(className)) {
+				return { reason: this.instanceRefusal([className]) };
 			}
 
 			/*
@@ -15066,13 +15705,14 @@ class OofClassesPlugin extends Plugin {
 
 	async createInstance(objectName, noteName, folder) {
 		/*
-		 * A component has no template, so this would fail anyway — but it would
-		 * fail saying "press Update first", which is advice that can never work.
+		 * A class that cannot be instantiated has no template, so this would fail
+		 * anyway — but it would fail saying "press Update first", which is advice
+		 * that can never work.
 		 * The panel's button is already refused; this is the same refusal for
 		 * every other way in.
 		 */
-		if (this.isComponent(objectName)) {
-			new Notice('OOF Class Manager: ' + this.componentRefusal([objectName]), 6000);
+		if (this.cannotBeInstantiated(objectName)) {
+			new Notice('OOF Class Manager: ' + this.instanceRefusal([objectName]), 6000);
 			return null;
 		}
 
@@ -15120,10 +15760,10 @@ class OofClassesPlugin extends Plugin {
 	async createInstanceOfMany(names, noteName, folder) {
 		/*
 		 * Every one of them, not only the first: the new note's `is a` names them
-		 * all, so one component anywhere in the list is one note that is a
-		 * component.
+		 * all, so one blocked class anywhere in the list is one line that should
+		 * not be written.
 		 */
-		const refusal = this.componentRefusal(names);
+		const refusal = this.instanceRefusal(names);
 		if (refusal) {
 			new Notice('OOF Class Manager: ' + refusal, 6000);
 			return null;
@@ -16179,6 +16819,8 @@ class ClassesView extends ItemView {
 		return parts.join(';')
 			+ '::' + found.solvable.length + '/' + found.insolvable.length
 			+ '/' + found.dismissed.length
+			/* A flag changing is a change to the panel like any other. */
+			+ '/' + found.flags.length + '/' + found.dismissedFlags.length
 			+ '::' + (active ? active.path : '')
 			/* Which of two highlighted classes the toolbar is acting on. */
 			+ '::' + String(this.toolbarClass || '')
@@ -16384,6 +17026,7 @@ class ClassesView extends ItemView {
 		/* When he is hunting for a class, the rest of the panel is noise. */
 		if (!filter) {
 			this.renderDiscrepancies(body);
+			this.renderFlags(body);
 			this.renderBaseCharacteristics(body, characteristics);
 		}
 
@@ -17254,15 +17897,98 @@ class ClassesView extends ItemView {
 		}
 	}
 
+	/*
+	 * The flags, his amendment of 2026-09-12.
+	 *
+	 * **Its own card rather than a third section of the one above**, and the
+	 * card's own name is the argument: that one is called *Discrepancies* and
+	 * these are not discrepancies — he said so in the sentence that asked for
+	 * them. A list of things that are not conflicts, sitting under a caution
+	 * triangle in a card that goes on to say how many of them are stopping
+	 * Update, reads as a conflict however carefully the row is worded.
+	 *
+	 * So: no warning colour, no caution symbol, a flag; and the count is the
+	 * whole of what the closed card says, because the closed card is what he
+	 * sees on the days when there is nothing to do about any of it.
+	 *
+	 * Closed by default, unconditionally. The discrepancy card opens itself when
+	 * something is blocking, and nothing here ever is — a card that opens to say
+	 * *and none of this matters yet* is the one that gets collapsed for good.
+	 */
+	renderFlags(container) {
+		const plugin = this.plugin;
+		const found = plugin.findDiscrepancies();
+		if (found.flags.length === 0 && found.dismissedFlags.length === 0) return;
+
+		const open = plugin.expanded.has(FLAG_CARD);
+		const card = container.createDiv({
+			cls: 'oof-object oof-panel-fixed oof-flags'
+				+ (open ? ' is-open' : ' is-closed'),
+		});
+
+		const title = this.titleRow(card);
+		title.onclick = async () => {
+			await plugin.toggleExpanded(FLAG_CARD);
+			this.render();
+		};
+
+		const twisty = title.createSpan({ cls: 'oof-twisty' });
+		if (typeof setIcon === 'function') setIcon(twisty, 'chevron-right');
+
+		const mark = title.createSpan({ cls: 'oof-flag-mark' });
+		if (typeof setIcon === 'function') setIcon(mark, 'flag');
+
+		title.createSpan({ text: 'Flags', cls: 'oof-object-name' });
+
+		if (found.flags.length > 0) {
+			title.createSpan({
+				text: String(found.flags.length),
+				cls: 'oof-badge oof-badge-flag',
+			});
+		}
+		if (found.dismissedFlags.length > 0) {
+			title.createSpan({
+				text: found.dismissedFlags.length + ' dismissed',
+				cls: 'oof-badge oof-badge-solvable',
+			});
+		}
+
+		if (!open) return;
+		const body = card.createDiv({ cls: 'oof-object-body' });
+
+		if (found.flags.length > 0) {
+			body.createEl('p', {
+				cls: 'oof-base-note',
+				text: 'Things worth knowing that are not wrong: the vault holding '
+					+ 'something the classes say nothing about. None of it stops Update, '
+					+ 'and none of it is written over. Deal with any of it if you want to.',
+			});
+			this.renderDiscrepancyList(body, found.flags, true);
+		}
+
+		if (found.dismissedFlags.length > 0) {
+			const shown = plugin.expanded.has(DISMISSED_FLAGS_SECTION);
+			const toggle = body.createEl('p', { cls: 'oof-base-note oof-dismissed-toggle' });
+			toggle.setText((shown ? '▾ ' : '▸ ') + found.dismissedFlags.length
+				+ ' dismissed — still true, no longer listed.');
+			toggle.onclick = async () => {
+				await plugin.toggleExpanded(DISMISSED_FLAGS_SECTION);
+				this.render();
+			};
+			if (shown) this.renderDiscrepancyList(body, found.dismissedFlags, true);
+		}
+	}
+
 	renderDiscrepancyList(body, discrepancies, dismissable) {
 		const plugin = this.plugin;
 		const list = body.createEl('ul', { cls: 'oof-discrepancy-list' });
 
 		for (const discrepancy of discrepancies) {
 			const item = list.createEl('li', {
-				cls: discrepancy.severity === 'insolvable'
-					? 'oof-discrepancy oof-discrepancy-insolvable'
-					: 'oof-discrepancy',
+				cls: 'oof-discrepancy'
+					+ (discrepancy.severity === 'insolvable'
+						? ' oof-discrepancy-insolvable' : '')
+					+ (discrepancy.severity === 'flag' ? ' oof-discrepancy-flag' : ''),
 			});
 
 			const head = item.createDiv({ cls: 'oof-discrepancy-head' });
@@ -17327,11 +18053,19 @@ class ClassesView extends ItemView {
 
 			if (dismissable) {
 				const isDismissed = plugin.dismissed.has(discrepancyId(discrepancy));
+				/*
+				 * A flag was never blocking anything, so saying it will stop would be
+				 * promising a change that has already happened. What dismissing one
+				 * does is take it off the list, which is the whole of it.
+				 */
+				const isFlag = discrepancy.severity === 'flag';
 				this.iconButton(head, isDismissed ? 'undo-2' : 'bell-off', {
 					label: isDismissed ? 'Bring this back' : 'Dismiss',
 					tooltip: isDismissed
-						? 'Start blocking Update on this again.'
-						: 'Leave this as it is. It stays listed, but stops blocking Update.',
+						? (isFlag ? 'List this again.' : 'Start blocking Update on this again.')
+						: (isFlag
+							? 'Leave this as it is. It stays true, and stops being listed.'
+							: 'Leave this as it is. It stays listed, but stops blocking Update.'),
 					onClick: async () => {
 						await plugin.toggleDismissed(discrepancy);
 						this.render();
@@ -18137,6 +18871,17 @@ class ClassesView extends ItemView {
 				+ '" starts the name of a characteristic, not a class.', 6000);
 			return false;
 		}
+		/*
+		 * And the parent has to allow it. `#Final` is a claim about what may name
+		 * the class under `type of`, and a subclass drafted here is exactly that
+		 * line — refused where the two guards above are, so the menu item and the
+		 * header's + cannot come to disagree about it.
+		 */
+		if (parent && plugin.cannotBeSubclassed(parent)) {
+			new Notice('OOF Class Manager: '
+				+ plugin.gateReason(parent, 'subclass', plugin.gatesNow()), 6000);
+			return false;
+		}
 
 		/*
 		 * Only the row that says anything — `type of` when this is a subclass, and
@@ -18177,35 +18922,21 @@ class ClassesView extends ItemView {
 		const baseFile = this.app.vault.getFileByPath(plugin.basePathFor(primary));
 
 		/*
-		 * A component is never instantiated, so the two things that would make an
-		 * instance of one are refused rather than pending: *New X*, and *Apply to
-		 * the open note*, which is the same act written into a note that already
-		 * exists.
+		 * A class that cannot be instantiated — `#component` or `#abstract` — has no
+		 * template, so the two things that would make an instance of one are
+		 * refused rather than pending: *New X*, and *Apply to the open note*, which
+		 * is the same act written into a note that already exists.
 		 *
 		 * Refused with the reason in words, not hidden. A button that disappears
-		 * for some classes teaches nothing; one that says *New Project — Project is
-		 * a component* teaches the distinction his note is asking to make explicit,
-		 * in the place where the mistake would have been made.
-		 *
-		 * **A class whose kind is in dispute refuses for its own reason.** The plan
-		 * stands aside for one of those — its tag is untouched and its template is
-		 * still on disk — so saying "a component" here would be the panel deciding
-		 * what the plan declined to decide. Making an instance is still refused,
-		 * because a note whose class may be a component is a discrepancy waiting to
-		 * be reported; *Open template* is not, because the file is there and the
-		 * plugin kept it on purpose.
+		 * for some classes teaches nothing; one that says *New Project —
+		 * #component* teaches the distinction his note is asking to make explicit,
+		 * in the place where the mistake would have been made — and names the tag,
+		 * which is the word he would delete to change the answer.
 		 */
-		const componentsIn = list.filter((name) => plugin.isComponent(name));
-		const disputedIn = list.filter((name) => plugin.isDisputedComponent(name));
-		const isComponent = componentsIn.indexOf(primary) !== -1;
-		const isDisputed = disputedIn.indexOf(primary) !== -1;
-		const componentSaid = disputedIn.length > 0
-			? andList(disputedIn) + ' is a component by one parent and a class by another, '
-				+ 'so its kind is unsettled — the discrepancy list says which parents'
-			: (componentsIn.length === 1
-				? andList(componentsIn) + ' is a component'
-				: andList(componentsIn) + ' are components');
-		const componentShort = disputedIn.length > 0 ? 'kind in dispute' : 'a component';
+		const blockedIn = list.filter((name) => plugin.cannotBeInstantiated(name));
+		const primaryBlocked = blockedIn.indexOf(primary) !== -1;
+		const blockedSaid = plugin.instanceRefusal(blockedIn);
+		const blockedShort = plugin.gateShort(blockedIn, 'instantiate');
 
 		const specs = [];
 		/*
@@ -18228,15 +18959,15 @@ class ClassesView extends ItemView {
 				'No note for "' + primary + '" yet — Update creates it.', 'no note yet')));
 		}
 
-		if (isComponent && !isDisputed) {
+		if (primaryBlocked) {
 			specs.push(Object.assign({
 				icon: 'layout-template',
 				group: 'open',
 				label: 'Open template',
 			}, blocked(
-				primary + ' is a component, so it has no template — a component is '
-					+ 'filled into a field rather than instantiated.',
-				'a component')));
+				plugin.gateReason(primary, 'instantiate', plugin.gatesNow())
+					+ ' A class nothing is made from has no template.',
+				plugin.gateShort([primary], 'instantiate'))));
 		} else if (many) {
 			specs.push(Object.assign({
 				icon: 'layout-template',
@@ -18303,17 +19034,15 @@ class ClassesView extends ItemView {
 		 * With several selected the note becomes all of them at once — his note:
 		 * *"will give that note all of the selected classes"*.
 		 */
-		if (componentsIn.length > 0) {
+		if (blockedIn.length > 0) {
 			specs.push(Object.assign({
 				icon: 'file-check',
 				group: 'make',
 				cls: 'oof-apply-class',
 				label: many ? 'Apply these classes to the open note' : 'Apply to the open note',
 			}, blocked(
-				componentSaid + ', and applying a class writes `'
-					+ plugin.settings.isAProperty + '` — which no note should name a '
-					+ 'component under.',
-				componentShort)));
+				blockedSaid + ' Applying a class is what writes that line.',
+				blockedShort)));
 		} else {
 			specs.push({
 				icon: 'file-check',
@@ -18344,16 +19073,14 @@ class ClassesView extends ItemView {
 		 * from the **first** one's template — a note comes from one file, and that
 		 * is the only place the body can come from.
 		 */
-		if (componentsIn.length > 0) {
+		if (blockedIn.length > 0) {
 			specs.push(Object.assign({
 				icon: 'file-plus',
 				group: 'make',
 				label: many ? 'New note' : 'New ' + primary,
 			}, blocked(
-				componentSaid + ', so a note made from it would be an instance of a '
-					+ 'component. A component is written into a field on a note that is '
-					+ 'a class.',
-				componentShort), { cls: 'oof-icon-disabled oof-new-instance' }));
+				blockedSaid + ' A new note made from it would be exactly that line.',
+				blockedShort), { cls: 'oof-icon-disabled oof-new-instance' }));
 		} else if (templateFile instanceof TFile) {
 			specs.push({
 				icon: 'file-plus',
@@ -18693,11 +19420,22 @@ class ClassesView extends ItemView {
 			}
 
 			separate();
+			/*
+			 * `#Final` closes this one: the item stays and says which tag closed it,
+			 * because a disabled Obsidian MenuItem swallows its own click and can
+			 * explain nothing of its own once pressed. The same refusal is in
+			 * `createClassNamed`, which is where both ways in meet.
+			 */
+			const finalTag = plugin.gateShort([draft.name], 'subclass');
 			add({
-				title: 'New subclass of ' + draft.name + '…',
+				title: 'New subclass of ' + draft.name + '…'
+					+ (finalTag ? ' — ' + finalTag : ''),
 				icon: 'git-branch-plus',
-				tooltip: 'A new class that is ' + plugin.settings.inheritsProperty + ' '
-					+ draft.name,
+				tooltip: finalTag
+					? plugin.gateReason(draft.name, 'subclass', plugin.gatesNow())
+					: 'A new class that is ' + plugin.settings.inheritsProperty + ' '
+						+ draft.name,
+				disabled: !!finalTag,
 				run: newSubclass,
 			});
 
@@ -18827,21 +19565,20 @@ class ClassesView extends ItemView {
 		/*
 		 * *"The difference between classes and components should be made
 		 * explicit."* This is where it is made explicit: the panel is where he
-		 * reads the classes, and the badge is the one place a component says so
-		 * before he goes looking for its template.
+		 * reads the classes, and a badge per gate tag is the one place a class says
+		 * what may be done with it before he goes looking for its template.
 		 *
-		 * A word rather than a colour, and the tooltip carries the derivation,
-		 * because a component is the only kind here the plugin decided on its own.
+		 * **The tag itself is the word on the badge**, not a paraphrase of it,
+		 * because the tag is what he wrote and what he would edit — and with four
+		 * of them a paraphrase would need learning where the tag needs none. The
+		 * tooltip carries the sentences, one per gate that tag closes, so
+		 * `#abstract` says both of its.
 		 */
-		if (plugin.isComponent(draft.name)) {
+		for (const tag of plugin.gateTagsOf(draft.name)) {
 			title.createSpan({
-				text: 'component',
-				cls: 'oof-badge oof-badge-component',
-				attr: {
-					title: plugin.componentReason(draft.name,
-						plugin.picture().componentClasses)
-						+ ' It has no template and is never instantiated.',
-				},
+				text: tag,
+				cls: 'oof-badge oof-badge-gate',
+				attr: { title: plugin.gateTagSaid(draft.name, tag) },
 			});
 		}
 
@@ -19608,8 +20345,19 @@ class UpdateModal extends Modal {
 	renderPlan(contentEl) {
 		const plan = this.plugin.buildPlan();
 
+		/*
+		 * The flagged ones are left out of this list and named as a count instead.
+		 *
+		 * This modal answers one question — what will Update write, and what will
+		 * it decline to write — and the honest heading for the second half is
+		 * *conflicts*. A flag is not one: nothing about it is being declined,
+		 * because nothing about it was ever going to be written. It is in the
+		 * panel, where it can be read without a decision waiting behind it.
+		 */
+		const conflicts = plan.conflicts.filter((one) => !one.flag);
+		const flagged = plan.conflicts.length - conflicts.length;
 
-		if (plan.actions.length === 0 && plan.conflicts.length === 0) {
+		if (plan.actions.length === 0 && conflicts.length === 0) {
 			contentEl.createEl('p', { text: 'Everything is already in step. Nothing to write.' });
 			const close = contentEl.createEl('button', { text: 'Close' });
 			close.onclick = () => this.close();
@@ -19654,10 +20402,10 @@ class UpdateModal extends Modal {
 			}
 		}
 
-		if (plan.conflicts.length > 0) {
+		if (conflicts.length > 0) {
 			contentEl.createEl('h4', { text: 'Conflicts — left for you to resolve' });
 			const list = contentEl.createEl('ul', { cls: 'oof-conflicts' });
-			for (const conflict of plan.conflicts) {
+			for (const conflict of conflicts) {
 				const item = list.createEl('li');
 				item.createSpan({ text: conflict.file.basename + ' · ' + conflict.property, cls: 'oof-conflict-name' });
 				item.createSpan({ text: conflict.reason, cls: 'oof-conflict-reason' });
@@ -19668,6 +20416,16 @@ class UpdateModal extends Modal {
 					this.close();
 				};
 			}
+		}
+
+		if (flagged > 0) {
+			contentEl.createEl('p', {
+				cls: 'oof-modal-lede',
+				text: flagged + ' more note' + (flagged === 1 ? '' : 's')
+					+ ' carr' + (flagged === 1 ? 'ies' : 'y') + ' a property the classes '
+					+ 'say nothing about. Nothing is written there either — they are '
+					+ 'flags rather than conflicts, and they are in the panel.',
+			});
 		}
 
 		const buttons = contentEl.createDiv({ cls: 'oof-modal-buttons' });

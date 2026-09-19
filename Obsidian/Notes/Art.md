@@ -6,6 +6,7 @@ is a:
 characteristics:
   - "[[∘ creator]]"
 class views:
+  - "[[Goal Base.base#dynamic goal subject]]"
 component fields:
   - "[[∘ domain]]"
 type of:

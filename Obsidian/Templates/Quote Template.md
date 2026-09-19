@@ -14,8 +14,6 @@ rating:
 evolution: Charmander
 garden:
 life stage: current
-creator:
-domain:
 ---
 
 <%*

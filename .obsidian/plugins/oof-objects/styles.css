@@ -603,15 +603,17 @@ button.oof-new-class .svg-icon {
 }
 
 /*
- * A component: a class that is filled into a field rather than instantiated.
+ * A gate tag: #abstract, #component, #whole or #Final — one badge each, carrying
+ * the tag's own word.
  *
  * Outlined rather than filled, and in the muted ink. `root` and `active` are
  * filled because they are about *this moment* — where you are, what is pinned —
  * and a filled chip on twenty of forty-six cards is the wallpaper problem the
- * reset button's red had. This one is a standing fact about the class, true
- * every time the panel is drawn, so it states itself and stops there.
+ * reset button's red had. These are standing facts about the class, true every
+ * time the panel is drawn, so they state themselves and stop there. That matters
+ * more now than it did with one badge: a class may wear two.
  */
-.oof-badge-component {
+.oof-badge-gate {
 	background: transparent;
 	color: var(--text-muted);
 	/*
@@ -1653,6 +1655,46 @@ button.oof-new-class .svg-icon {
 	display: block;
 	font-size: var(--font-ui-smaller);
 	color: var(--text-muted);
+}
+
+/* ----- flags --------------------------------------------------------------
+ *
+ * His amendment, 2026-09-12: things worth knowing that are not conflicts. The
+ * card's whole job is to be legible without being alarming, so it borrows the
+ * ordinary card border and says its number quietly. Nothing in here is ever
+ * `--text-warning`: a warning colour on a list that stops nothing is how a
+ * warning colour stops meaning anything on the list where it does.
+ */
+.oof-flags {
+	margin-bottom: 16px;
+}
+
+.oof-flag-mark {
+	display: inline-flex;
+	align-items: center;
+	color: var(--text-muted);
+	flex: 0 0 auto;
+}
+
+.oof-flag-mark .svg-icon {
+	width: 15px;
+	height: 15px;
+}
+
+.oof-badge-flag {
+	background: transparent;
+	border: 1px solid var(--background-modifier-border);
+	color: var(--text-muted);
+	font-variant-numeric: tabular-nums;
+}
+
+/*
+ * The left rail says what kind of row this is at a glance, the way the warning
+ * rail does on an insolvable one — accent rather than warning, because it is a
+ * fact about the vault and not a problem with it.
+ */
+.oof-discrepancy-flag {
+	border-left-color: var(--background-modifier-border-hover);
 }
 
 /* ----- the base reset, and its code ------------------------------------- */

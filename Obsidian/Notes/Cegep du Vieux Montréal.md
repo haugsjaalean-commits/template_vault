@@ -17,3 +17,8 @@ life stage: current
 map link:
 level: cégep
 ---
+
+
+Les étudiantes et les étudiants doivent obligatoirement compléter la formation en ligne [L'intégrité intellectuelle et les dangers du plagiat](https://cvm.libguides.com/integrite-intellectuelle).
+
+

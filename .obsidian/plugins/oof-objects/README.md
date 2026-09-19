@@ -219,56 +219,92 @@ that class, and when the open note is a class at all — putting one class under
 another is what `type of` is for, and writing `is a` between two classes is the
 mistake the two-relations design exists to prevent.
 
-## `#class` and `#component`
+## `#class`, and the four tags that close a pipeline
 
 A class carries the tag `#class`. Update adds it to any class that lacks it,
 keeping the tags you already had. The tag also counts as evidence on its own: a
 note tagged `#class` is a class even if it declares nothing yet.
 
-**A component carries `#component` instead**, and never both. A component is a
-class you *compose with* rather than instantiate: `Project` is what a Goal's
-`goal type` holds, and nothing is ever `is a: "[[Project]]"`. Both tags make a
-note a class note — a component has characteristics, parents and subclasses like
-any other — so the only differences are the ones that follow from never being
-instantiated:
+**Four more tags are optional, and each one closes a pipeline into the class.**
+Put any of them on a class note *on top of* `#class`. With none of them, every
+pipeline is open — which is every class that has not asked to be otherwise.
 
-| | class | component |
+| tag | the class is | what it forbids |
 |---|---|---|
-| template | generated | **none** — an existing one is trashed |
-| a note that `is a` it | ordinary | a **discrepancy** |
-| its generated base | `file.isA("X")` | `file.hasA("X")` |
-| in the panel | | a *component* badge |
-| *New X*, *Apply to the open note* | offered | refused, with the reason |
+| `#abstract` | neither made nor composed | `is a: "[[X]]"`, and a component field holding `X` |
+| `#component` | composed, never made | `is a: "[[X]]"` |
+| `#whole` | made, never composed | a component field holding `X` |
+| `#Final` | the end of its branch | `type of: "[[X]]"` on another class |
+
+`#abstract` is exactly `#component` and `#whole` together — it exists so you do
+not have to write both. Any combination is legal and the union is what holds, so
+two tags closing one pipeline is one sentence said twice, not a contradiction.
+
+`#Final` is matched case-insensitively, like every tag here, so `#final` works
+too.
+
+### What each one costs the class
+
+| | ordinary | `#component` / `#abstract` | `#whole` | `#Final` |
+|---|---|---|---|---|
+| template | generated | **none** — an existing one is trashed | generated | generated |
+| *New X*, *Apply to the open note* | offered | refused, naming the tag | offered | offered |
+| *New subclass of X…* | offered | offered | offered | refused, naming the tag |
+| offered by a component field | yes | yes | **no** | yes |
+| in the panel | | a badge per tag | a badge | a badge |
+
+A class that cannot be instantiated has **no template**, and that is the
+mechanism rather than a consequence: without a template there is nothing to make
+a note from, so the class drops out of every `+ New` menu in the vault without
+any of them knowing what a component is.
 
 ### How it decides
 
-**You write `#component` on the class note. That is the whole rule.**
+**You write the tag on the class note. That is the whole rule.**
 
-Nothing infers it. A class is not made a component by being named in some
-characteristic's `possible values`, by being used as a component field's value,
-or by anything else the vault happens to contain — only by its own note saying
-so. To make something a component, tag it; to stop, untag it.
+Nothing infers any of them. A class is not made a component by being named in
+some characteristic's `possible values`, by being used as a component field's
+value, or by anything else the vault happens to contain — only by its own note
+saying so. To close a pipeline, tag it; to open it again, untag it.
 
-**And it travels down `type of`.** A subclass of a component is a component,
-because a subclass is exactly what gets written into a component field, and
-because your fourth rule leaves no alternative: *it is impossible for a class to
-be a type of a component and vice versa*. Update writes `#component` onto those
-subclasses too, so the tag really is on all of them and a search for
-`#component` finds the whole tree. That is one hop of inheritance off a value
-you can read on the parent — the same shape as `symbol:`.
+**And nothing is inherited.** A tag says what may be written about *that note*,
+and a subclass answers for itself. That is what makes `#abstract` mean what it
+means everywhere else: `Person` abstract and `Teacher` concrete is only sayable
+if the tag stops at `Person`. `#Final` is the proof rather than the exception —
+a tag whose whole job is to control subclassing is what tells you the other
+three say nothing about it. (`#component` did travel down `type of` in v3.1.0,
+under the previous rule that a class and a component are separate trees. That
+rule is gone, so if you had a subtree tagged by Update, only the notes you want
+blocked need to keep the tag.)
 
-One consequence worth knowing: untagging a root does **not** untag the subtree
-Update already wrote. Those notes now say `#component` themselves, and the tag
-means what it says. Untag them too.
+### What the tags do *not* change
 
-### Where the two trees meet
+**The base functions are untouched.** `file.isA()`, `file.hasA()` and
+`file.inheritsFrom()` return exactly what they returned before. A tag is about
+what may be *written* into another note's frontmatter, not about what may be
+*read* — so an abstract `Person` still collects its subclasses' instances
+through `file.isA("Person")`, which is the whole reason abstract classes are
+worth having. Nothing in your bases changes on the day you tag a class.
 
-A class tagged `#component` that is also a `type of` a plain class is the one
-violation of your fourth rule that can actually occur — downward it holds by
-construction. It is reported as an insolvable discrepancy naming both parents,
-and **nothing acts on such a class**: its tag is not changed and its template is
-not removed, because its kind is the thing being argued about and destroying a
-file on the strength of half an answer is the worst way to be wrong.
+The one place a base does change is a **new** generated one: a class nothing can
+be `is a` — not it, and not anything below it — gets `file.hasA("X")` instead,
+because the ordinary reading would open empty and stay empty with no error. It
+is a fallback, not a second stream added alongside, and existing bases are never
+rewritten by Update; *Class base → Through component fields* is the one-click
+fix for one already on disk.
+
+### When a line breaks one
+
+Three discrepancies, one per pipeline, all insolvable and all naming both ways
+out — change the line, or take the tag off:
+
+- a note whose `is a` names a class nothing is made from;
+- a component field holding a class nothing is built out of;
+- a class whose `type of` names a `#Final` one.
+
+Nothing is written in any of these cases. The plugin removes the routes it owns
+— no template, no button, no suggestion — and reports the frontmatter you can
+always type by hand.
 
 A card above the classes lists the **base characteristics** — the properties the
 system reasons with, as opposed to the ones that merely describe a subject:
@@ -1894,13 +1930,32 @@ than being subjects of it. They still shape the picture — a characteristic's
 writes — and editing either still rebuilds it. The rebuild trigger is all three
 folders; the object set is `Notes` alone.
 
-**2. Discrepancies.** The picture is compared against what the model says should
-be true. Everything that is not is a discrepancy, and there are two kinds:
+**2. Discrepancies, and flags.** The picture is compared against what the model
+says should be true. There are three answers:
 
 - **solvable** — the plugin knows the fix and applies it on Update
 - **insolvable** — it needs you; the plugin only names it
+- **flag** — nothing is wrong; it is only worth knowing
 
-Both are listed in the panel under a ⚠ caution card, with counts.
+The first two are listed in the panel under a ⚠ caution card, with counts.
+Flags get a quiet card of their own below it.
+
+**The line between them, in one sentence: a discrepancy is something the model
+says that the vault does not do; a flag is something the vault does that the
+model does not say.** Every case follows from that rather than from a list:
+
+| | |
+|---|---|
+| a note carries `lifespan`, and nothing declares it | **flag** — nothing said anything about it, so nothing is broken |
+| a characteristic note says `accepts none: false` and the field is empty | discrepancy — the note *said* so |
+| a value `possible values` no longer allows | discrepancy — `possible values` is a declaration |
+| `is a` naming a class that does not exist | discrepancy — `is a` is the plugin's own, and it says: a class |
+| a renamed word still written inside a base filter | **flag** — the expression is yours, and nothing here rewrites one |
+| a base querying a name nothing answers to | **flag** — same reason |
+
+**A flag never blocks Update**, which is the whole of the difference in what
+happens. Everything else about one is the same — the list, the buttons, the
+diff, dismissing it — because it is the same kind of thing to read.
 
 Every entry has a **see the change** button. For a solvable one it shows the
 file's frontmatter line by line, with what will go marked `-` and what will
@@ -1924,9 +1979,10 @@ fix can create work of its own (a new characteristic note then wants a
 than once.
 
 **Update is disabled while any insolvable discrepancy stands.** Solvable ones
-never block — those are what Update is *for*. If one is insolvable and you mean
-it to stay that way, **dismiss** it: it stays listed and stays true, but stops
-blocking.
+never block — those are what Update is *for*, and neither do flags, which were
+never wrong. If one is insolvable and you mean it to stay that way, **dismiss**
+it: it stays listed and stays true, but stops blocking. Dismissing a flag only
+takes it off the list — it was not blocking anything to begin with.
 
 It is also disabled, the same faded way **Discard** is with no pending edits, when
 there is simply nothing to do — the vault already matches the panel. Hovering
@@ -2151,6 +2207,80 @@ else. The append is narrowed until it cannot lose anything:
   off and existing notes are left as they are — no table appended, no missing
   All notes row put back, no columns brought up to date; only the ones Update
   creates carry one
+
+## `accepts none` — necessary fields
+
+A characteristic note may say that its field has to be filled in.
+
+```yaml
+# ∘ domain.md
+characteristic meaning: what an artist works in
+property type: text
+is base characteristic: false
+accepts none: false
+possible values:
+```
+
+With `accepts none: false`, any note carrying `domain` and leaving it empty is
+reported — one **insolvable** discrepancy per note, naming the note and the
+property. Nothing is written: what belongs in a necessary field is the one thing
+the plugin cannot know, which is exactly why it asks rather than fills.
+
+`accepts none: true`, or the key missing altogether, is the default: an empty
+value is a fine value.
+
+### It is dismissible, like every other discrepancy
+
+Insolvable means *a person has to choose*, not *you are blocked*. A necessary
+field you have not got round to sits in the list as a standing reminder, and
+dismissing it puts it under the fold without making it untrue.
+
+### It speaks only where nothing else already does
+
+The three standing columns of the defaults table each *write* something into an
+empty value, so where one of them applies the question is already answered and
+nothing is reported:
+
+| the table says | an empty value | reported? |
+| --- | --- | --- |
+| **None replacement** | is filled with it | no |
+| **Value must be** | is replaced with it | no |
+| **Value must contain** (a list) | gains the entry | no |
+| **Value must contain** (not a list) | is reported by *that* column | no |
+| **Starting value** only | is left alone | **yes** |
+| nothing | is left alone | **yes** |
+
+A *Starting value* is spent at creation. A note that exists and is empty was
+either made before the row was written or emptied since, and either way the
+field is unfilled now.
+
+Two other things are never reported: a value that is a **Templater expression**,
+which is machinery rather than an empty value; and a **generated template**,
+whose fields are empty by design — a necessary field would otherwise cost one
+discrepancy per class, for ever.
+
+A field reached through a **component field** is asked exactly as one reached
+through `is a`. They are one walk.
+
+### Every characteristic note carries the key
+
+Update writes `accepts none: true` into any characteristic note that has none,
+so the switch is visible in the note where the claim is made rather than being a
+spelling you have to remember. It is written **once**: presence is what is
+tested, not the value, so a `false` you set is never written back over.
+
+### Why a key and not a sixth column
+
+`default value:` was retired from the frontmatter because the table's *All notes*
+row said the identical thing and could also say it per class. This is not that
+case: no column says *this must be filled in*, because every column's job is to
+write something and this one deliberately writes nothing. It sits beside
+`is base characteristic`, where a boolean about the characteristic already lives.
+
+The cost is that it cannot be said per class — a characteristic declared on
+`Person` and inherited by `Artist` is necessary for both or for neither. If that
+turns out too blunt, the answer is a sixth column with this key retired into it,
+not a second place to say the same thing.
 
 ## `possible values`
 
@@ -2528,6 +2658,50 @@ instances. **Bases → A class is its own instance** turns that on, at distance 
 > step. `file.views()` joined them 2026-09-01, `file.classBase()` 2026-09-03.
 
 
+### When a base stops naming anything
+
+Rename a characteristic, or a class, and a query that still uses the old name
+goes on being perfectly valid and stops being **about** anything. That is the
+worst shape a failure can have, because a base with no rows in it looks exactly
+like a class with no instances yet.
+
+Every `.base` in the vault is read for the names it depends on, and a name
+nothing answers to is raised as a **flag**:
+
+```
+"maturity" is queried by 19 bases, and is not a property any more
+"Location" is queried by 2 bases, and is not a class any more
+```
+
+- a **class** answers if a class of that name exists
+- a **property** answers if a characteristic note defines it, *or* any note in
+  the vault carries it — a base naming a key nothing declares still matches, and
+  that is [a different flag](#how-it-works-in-three-steps)'s business
+
+One row per name, however many bases hold it, with every path named and the
+lines themselves under **see the change**. Where the base is one this plugin
+generated, the row says so, because *Reset from the class* rebuilds the filter —
+at the cost of every view you have built in that base.
+
+**Nothing here is ever rewritten.** A filter is an expression, and replacing a
+word inside one is the fuzzy edit this plugin refuses everywhere else.
+
+What is read, and what deliberately is not:
+
+| written | read as |
+|---|---|
+| `file.isA("X")`, and the other five | the class `X` |
+| `note["cover image"]` | the property `cover image` |
+| `note.cover image` as a whole key or value (`columnSize`, `image`) | the property `cover image` |
+| `order`, `groupBy.property`, `sort[].property` | that property, bare names included |
+| `file.name`, `formula.x`, a bare `file` | nothing — not a note's properties ([Obsidian's own rule](https://help.obsidian.md/bases)) |
+| `note.x` inside an expression with an operator in it | nothing — a dotted id may contain spaces, so there is no telling `note.cover image` from `note.cover` followed by something else |
+
+Names are matched **case-insensitively**, which is not merely cautious:
+Obsidian falls back to a case-folded match when it looks a property up, so
+`note["TYPE OF"]` really does find `type of` and really is not dead.
+
+
 ## `views` and `class views` — what a note is looked at through
 
 A class names the bases — and, past a `#`, the view inside one — that its notes
@@ -2655,10 +2829,12 @@ and only frontmatter is read, never a `#characteristic` written in prose.
 ### A class a field permits is usually one you should tag
 
 The classes a component field holds are the obvious candidates for
-[`#component`](#class-and-component) — you are composing with them, which is
-what the tag means. **The plugin will not tag them for you**, because being
-*allowed* in a field is not the same claim as never being instantiated, and only
-you know which classes that is true of.
+[`#component`](#class-and-the-four-tags-that-close-a-pipeline) — you are
+composing with them, which is what the tag means. **The plugin will not tag them
+for you**, because being *allowed* in a field is not the same claim as never
+being instantiated, and only you know which classes that is true of. The
+converse is `#whole`: a class a field structurally admits but that you never
+want composed, which is the one shape that tag can be violated in.
 
 ### What is inherited, and what is not
 

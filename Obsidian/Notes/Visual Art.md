@@ -1,10 +1,16 @@
 ---
 tags:
   - component
+  - class
 symbol: lucide:code-2
 is a:
 characteristics:
   - "[[∘ visual domain]]"
+  - "[[∘ medium]]"
+  - "[[∘ line usage]]"
+  - "[[∘ color usage]]"
+  - "[[∘ rendering usage]]"
+  - "[[∘ intention]]"
 class views:
 component fields:
 type of:

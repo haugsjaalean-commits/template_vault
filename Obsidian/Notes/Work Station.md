@@ -1,13 +1,12 @@
 ---
 is a:
   - "[[Goal]]"
+  - "[[Obsidian Theme]]"
 characteristics:
 class views:
 component fields:
 type of:
 views:
-goal subject:
-  - "[[Obsidian Theme]]"
 created: 2026-08-21 13:57
 ext links:
 related:
@@ -20,6 +19,9 @@ done: false
 urgency:
 what to do:
 checkpoint: started
+tested:
+style:
+  - "[[Stenopaper]]"
 dead: false
 category:
 subject:

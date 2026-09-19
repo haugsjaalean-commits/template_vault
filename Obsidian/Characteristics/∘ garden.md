@@ -9,6 +9,7 @@ possible values:
   - sapling
   - repot
   - mature
+accepts none: true
 ---
 
 | Location  | Starting value | None replacement | Value must contain | Value must be |

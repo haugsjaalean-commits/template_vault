@@ -1,12 +1,11 @@
 ---
 is a:
-  - "[[Goal]]"
+  - "[[Concept]]"
 characteristics:
 class views:
 component fields:
 type of:
 views:
-done: false
 created: 2026-09-02 10:52
 ext links:
 related:
@@ -15,17 +14,6 @@ rating:
 evolution: Charmander
 garden:
 life stage: current
-creator:
-domain:
-dead: false
-category:
-subject:
-active priority:
-difficulty:
-payoff:
-activity: active
-goal type:
-  - "[[Concept]]"
 ---
 
 

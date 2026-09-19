@@ -15,6 +15,7 @@ evolution: Charmander
 garden:
 life stage: current
 date: 2026-08-31T00:00:00
+date and time:
 date meaning: duedate
 done: false
 urgency:

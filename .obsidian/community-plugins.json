@@ -12,8 +12,10 @@
   "obsidian-style-settings",
   "bases-drag-drop",
   "bases-declared-order",
-  "oof-objects",
   "sticky-notes",
   "dynamic-viewer",
-  "dynamic-sticky-notes"
+  "dynamic-sticky-notes",
+  "oof-objects",
+  "obsidian-excalidraw-plugin",
+  "heading-levels"
 ]

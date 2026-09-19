@@ -1,13 +1,12 @@
 ---
 is a:
   - "[[Goal]]"
+  - "[[App]]"
 characteristics:
 class views:
 component fields:
 type of:
 views:
-goal subject:
-  - "[[App]]"
 created: 2026-09-01 15:33
 ext links:
 related:
@@ -19,14 +18,15 @@ life stage: current
 done: false
 urgency:
 what to do:
-checkpoint:
+checkpoint: seen
+tested:
 dead: false
 category:
 subject:
 active priority:
 difficulty:
 payoff:
-activity:
+activity: sleeping
 goal type:
   - "[[Project]]"
 ---

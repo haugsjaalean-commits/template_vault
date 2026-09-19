@@ -4,16 +4,12 @@ tags:
 ---
 ## Branches
 
-### Specific 
 
 
 [[Structure Base.base#Base Classes]]
 
+---
 
-
-### General 
-
-[[Structure Base.base#Base Classes]]
 [[My Obsidian workflow]]
 [[README]]
 [[How to organize with the system]]
@@ -29,7 +25,6 @@ tags:
 	- [[Panel Groups]]
 - [[Everything base.base]]
 - [[Structure Base.base]]
-- [[Improvement Base.base]]
-
+- ==[[Session automne 26]]==
 
 

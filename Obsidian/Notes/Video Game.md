@@ -1,6 +1,6 @@
 ---
 tags:
-  - component
+  - class
 symbol: lucide:monitor
 is a:
 characteristics:

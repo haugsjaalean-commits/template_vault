@@ -14,6 +14,7 @@ rating:
 evolution: Charmander
 garden:
 life stage: current
+tested:
 ---
 
 [[Base Controller thought dump]]

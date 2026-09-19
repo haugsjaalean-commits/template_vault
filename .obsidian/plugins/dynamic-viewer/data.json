@@ -1,23 +1,28 @@
 {
   "folder": "Obsidian/Dynamic Views",
-  "activeView": "Obsidian/Dynamic Views/Dynamic veiws.dview",
+  "activeView": "Obsidian/Dynamic Views/Inherited views.dview",
   "state": {
-    "Obsidian/Dynamic Views/Dynamic veiws.dview": {
-      "collapsed": false,
-      "height": 371,
-      "editing": true
-    },
     "Obsidian/Dynamic Views/Base.dview": {
       "collapsed": false,
       "height": 822,
       "editing": true
+    },
+    "Obsidian/Dynamic Views/Backlinks.dview": {
+      "collapsed": false,
+      "height": 547,
+      "editing": true
+    },
+    "Obsidian/Dynamic Views/Inherited views.dview": {
+      "collapsed": false,
+      "height": 283,
+      "editing": false
     }
   },
   "order": [
-    "Obsidian/Dynamic Views/Dynamic veiws.dview",
+    "Obsidian/Dynamic Views/Inherited views.dview",
     "Obsidian/Dynamic Views/Base.dview"
   ],
-  "editPosition": "bottom",
-  "readPosition": "bottom",
+  "editPosition": "properties",
+  "readPosition": "properties",
   "editAttach": "embed"
 }

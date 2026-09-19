@@ -23,8 +23,8 @@ domain:
   - "[[Visual Art]]"
 masetery:
 medium:
-  - classic
   - digital
+  - pen and ink
 visual domain:
   - industrial design
 ---

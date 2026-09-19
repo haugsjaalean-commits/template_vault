@@ -1,12 +1,15 @@
 ---
+tags:
+  - class
+symbol: lucide:library
 is a:
-  - "[[Matière]]"
 characteristics:
 class views:
 component fields:
 type of:
+  - "[[Matière]]"
 views:
-created: 2026-08-31 11:41
+created: 2026-09-07 16:53
 ext links:
 related:
 note rating:

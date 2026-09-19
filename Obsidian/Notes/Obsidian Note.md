@@ -17,5 +17,4 @@ class views:
 component fields:
 type of:
 views:
-  - "[[Backlink Base.base]]"
 ---

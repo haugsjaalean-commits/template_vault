@@ -75,6 +75,22 @@
     "code proj": "multitext",
     "component fields": "multitext",
     "is sub goal": "checkbox",
-    "class views": "multitext"
+    "class views": "multitext",
+    "sent": "checkbox",
+    "reciever": "multitext",
+    "sender": "multitext",
+    "replying to": "multitext",
+    "style": "multitext",
+    "semester": "text",
+    "tested": "checkbox",
+    "schedule": "text",
+    "syllabus": "text",
+    "intention": "multitext",
+    "rendering usage": "number",
+    "color usage": "number",
+    "line usage": "number",
+    "date and time": "datetime",
+    "week number": "number",
+    "réservé au SAIDE": "checkbox"
   }
 }
