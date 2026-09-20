@@ -14,6 +14,8 @@ rating:
 evolution: Charmander
 garden:
 life stage: current
+schedule:
+school:
 ---
 
 <%*

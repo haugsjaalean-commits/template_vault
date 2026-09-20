@@ -123,14 +123,10 @@
     "Freewrite": "lucide:keyboard",
     "Schedule": "lucide:code-2",
     "Exam": "lucide:calendar-year",
-    "Work": "lucide:code-2"
+    "Work": "lucide:code-2",
+    "Bookstore": "lucide:map-pin"
   },
-  "expanded": [
-    "::dismissed",
-    "::discrepancies",
-    "Work",
-    "Thought"
-  ],
+  "expanded": [],
   "dismissed": [
     "conflict::Obsidian Note",
     "conflict::Base Formulas Plugin",
@@ -777,7 +773,8 @@
     "stranded-property::excalidraw-plugin::excalidraw-plugin::Excalidraw/Drawing 2026-09-09 12.11.08.excalidraw.md",
     "dangling-type-of::Keyboard::::Obsidian/Notes/Keyboard.md",
     "dangling-type-of::Digital Typewriter::::Obsidian/Notes/Digital Typewriter.md",
-    "conflict::Partake::meaning::Obsidian/Notes/Partake.md"
+    "conflict::Partake::meaning::Obsidian/Notes/Partake.md",
+    "dangling-is-a::Library du square::::Obsidian/Notes/Library du square.md"
   ],
   "migrations": [
     "sort-alphabetical",

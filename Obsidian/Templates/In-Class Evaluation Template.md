@@ -14,11 +14,12 @@ rating:
 evolution: Charmander
 garden:
 life stage: current
+date:
 date and time:
 date meaning:
 réservé au SAIDE:
-date:
 week number:
+class:
 ---
 
 <%*

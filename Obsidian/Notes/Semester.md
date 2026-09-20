@@ -4,6 +4,8 @@ tags:
 symbol: lucide:code-2
 is a:
 characteristics:
+  - "[[∘ schedule]]"
+  - "[[∘ school]]"
 class views:
 component fields:
 type of:

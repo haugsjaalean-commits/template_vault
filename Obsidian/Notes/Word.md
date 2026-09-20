@@ -12,6 +12,7 @@ characteristics:
   - "[[∘ friend]]"
   - "[[∘ family]]"
   - "[[∘ part of speach]]"
+  - "[[∘ found in]]"
 class views:
 component fields:
 type of:

@@ -1,6 +1,146 @@
 {
   "recentFiles": [
     {
+      "basename": "reading notes on La vie devant soi",
+      "path": "Obsidian/Notes/reading notes on La vie devant soi.md"
+    },
+    {
+      "basename": "Augmented Themes",
+      "path": "Obsidian/Notes/Augmented Themes.md"
+    },
+    {
+      "basename": "Ruisseleur",
+      "path": "Obsidian/Notes/Ruisseleur.md"
+    },
+    {
+      "basename": "Cahier de lecture",
+      "path": "Obsidian/Notes/Cahier de lecture.md"
+    },
+    {
+      "basename": "La vie devant soi",
+      "path": "Obsidian/Notes/La vie devant soi.md"
+    },
+    {
+      "basename": "Obsidian Plugin",
+      "path": "Obsidian/Notes/Obsidian Plugin.md"
+    },
+    {
+      "basename": "O",
+      "path": "O.md"
+    },
+    {
+      "basename": "Rhizomeur's visual interface",
+      "path": "Obsidian/Notes/Rhizomeur's visual interface.md"
+    },
+    {
+      "basename": "Kempatheme",
+      "path": "Obsidian/Notes/Kempatheme.md"
+    },
+    {
+      "basename": "Rhizomeur",
+      "path": "Obsidian/Notes/Rhizomeur.md"
+    },
+    {
+      "basename": "Bullet point size mutation",
+      "path": "Obsidian/Notes/Bullet point size mutation.md"
+    },
+    {
+      "basename": "Practice Word",
+      "path": "Obsidian/Notes/Practice Word.md"
+    },
+    {
+      "basename": "Font Panel",
+      "path": "Obsidian/Notes/Font Panel.md"
+    },
+    {
+      "basename": "Caret Style",
+      "path": "Obsidian/Notes/Caret Style.md"
+    },
+    {
+      "basename": "2026-09-20",
+      "path": "Obsidian/Notes/Journal/2026-09-20.md"
+    },
+    {
+      "basename": "Littérature et imaginaire",
+      "path": "Obsidian/Notes/Littérature et imaginaire.md"
+    },
+    {
+      "basename": "Heading levels",
+      "path": "Obsidian/Notes/Heading levels.md"
+    },
+    {
+      "basename": "Make the indicators be placed consistently",
+      "path": "Obsidian/Notes/Make the indicators be placed consistently.md"
+    },
+    {
+      "basename": "move the indicator to the left to when hover",
+      "path": "Obsidian/Notes/move the indicator to the left to when hover.md"
+    },
+    {
+      "basename": "∘ found in",
+      "path": "Obsidian/Characteristics/∘ found in.md"
+    },
+    {
+      "basename": "Vocabulary",
+      "path": "Obsidian/Notes/Vocabulary.md"
+    },
+    {
+      "basename": "Literature",
+      "path": "Obsidian/Notes/Literature.md"
+    },
+    {
+      "basename": "function or formula for seeing all components",
+      "path": "Obsidian/Notes/function or formula for seeing all components.md"
+    },
+    {
+      "basename": "Session automne 26",
+      "path": "Obsidian/Notes/Session automne 26.md"
+    },
+    {
+      "basename": "2026-09-18 Friday — 09.17.32",
+      "path": "Obsidian/Notes/2026-09-18 Friday — 09.17.32.md"
+    },
+    {
+      "basename": "the file property is still being added to sticky notes for some reason",
+      "path": "Obsidian/Notes/the file property is still being added to sticky notes for some reason.md"
+    },
+    {
+      "basename": "Sticky Note Template",
+      "path": "Obsidian/Templates/Sticky Note Template.md"
+    },
+    {
+      "basename": "Rédaction en classe de la dissertation explicative finale - Rhinocéros",
+      "path": "Obsidian/Notes/Rédaction en classe de la dissertation explicative finale - Rhinocéros.md"
+    },
+    {
+      "basename": "Rhinocéros",
+      "path": "Obsidian/Notes/Rhinocéros.md"
+    },
+    {
+      "basename": "Library du square",
+      "path": "Obsidian/Notes/Library du square.md"
+    },
+    {
+      "basename": "heading levels test file",
+      "path": "Obsidian/Notes/heading levels test file.md"
+    },
+    {
+      "basename": "Property viewer",
+      "path": "Obsidian/Notes/Property viewer.md"
+    },
+    {
+      "basename": "Response 3",
+      "path": "Obsidian/Notes/Response 3.md"
+    },
+    {
+      "basename": "The handmaid's tail",
+      "path": "Obsidian/Notes/The handmaid's tail.md"
+    },
+    {
+      "basename": "The best of writers",
+      "path": "Obsidian/Notes/The best of writers.md"
+    },
+    {
       "basename": "classmate response 3",
       "path": "Obsidian/Notes/classmate response 3.md"
     },
@@ -15,14 +155,6 @@
     {
       "basename": "despotism",
       "path": "Obsidian/Notes/despotism.md"
-    },
-    {
-      "basename": "Response 3",
-      "path": "Obsidian/Notes/Response 3.md"
-    },
-    {
-      "basename": "The handmaid's tail",
-      "path": "Obsidian/Notes/The handmaid's tail.md"
     },
     {
       "basename": "2026-09-18 Friday — 15.01.14",
@@ -53,10 +185,6 @@
       "path": "Obsidian/Notes/Response 1.md"
     },
     {
-      "basename": "The best of writers",
-      "path": "Obsidian/Notes/The best of writers.md"
-    },
-    {
       "basename": "2026-08-28 Friday — 14.22.27",
       "path": "Obsidian/Notes/2026-08-28 Friday — 14.22.27.md"
     },
@@ -69,136 +197,8 @@
       "path": "Obsidian/Notes/culture anglaise plan de cours.md"
     },
     {
-      "basename": "O",
-      "path": "O.md"
-    },
-    {
       "basename": "2026-09-16 Wednesday — 08.14.28",
       "path": "Obsidian/Notes/2026-09-16 Wednesday — 08.14.28.md"
-    },
-    {
-      "basename": "Développement d'applications dans un environnement graphique",
-      "path": "Obsidian/Notes/Développement d'applications dans un environnement graphique.md"
-    },
-    {
-      "basename": "Display thing",
-      "path": "Obsidian/Notes/Display thing.md"
-    },
-    {
-      "basename": "Stream of consciousness",
-      "path": "Obsidian/Notes/Stream of consciousness.md"
-    },
-    {
-      "basename": "Margaret Atwood",
-      "path": "Obsidian/Notes/Margaret Atwood.md"
-    },
-    {
-      "basename": "2026-09-18 Friday — 09.17.32",
-      "path": "Obsidian/Notes/2026-09-18 Friday — 09.17.32.md"
-    },
-    {
-      "basename": "Quick adder",
-      "path": "Obsidian/Notes/Quick adder.md"
-    },
-    {
-      "basename": "Partake",
-      "path": "Obsidian/Notes/Partake.md"
-    },
-    {
-      "basename": "Local Graph Base",
-      "path": "Obsidian/Bases/Local Graph Base.base"
-    },
-    {
-      "basename": "Session automne 26",
-      "path": "Obsidian/Notes/Session automne 26.md"
-    },
-    {
-      "basename": "Littérature et imaginaire",
-      "path": "Obsidian/Notes/Littérature et imaginaire.md"
-    },
-    {
-      "basename": "Réserver examens au SAIDE",
-      "path": "Obsidian/Notes/Réserver examens au SAIDE.md"
-    },
-    {
-      "basename": "français 2 plan de cours",
-      "path": "Obsidian/Notes/français 2 plan de cours.md"
-    },
-    {
-      "basename": "∘ réservé au SAIDE",
-      "path": "Obsidian/Characteristics/∘ réservé au SAIDE.md"
-    },
-    {
-      "basename": "calc int plan de cours",
-      "path": "Obsidian/Notes/calc int plan de cours.md"
-    },
-    {
-      "basename": "calcule intégral",
-      "path": "Obsidian/Notes/calcule intégral.md"
-    },
-    {
-      "basename": "Examen théorique",
-      "path": "Obsidian/Notes/Examen théorique.md"
-    },
-    {
-      "basename": "I robot",
-      "path": "Obsidian/Notes/I robot.md"
-    },
-    {
-      "basename": "badminton plan de cours",
-      "path": "Obsidian/Notes/badminton plan de cours.md"
-    },
-    {
-      "basename": "prog 3 plan de cours",
-      "path": "Obsidian/Notes/prog 3 plan de cours.md"
-    },
-    {
-      "basename": "Literature",
-      "path": "Obsidian/Notes/Literature.md"
-    },
-    {
-      "basename": "∘ week number",
-      "path": "Obsidian/Characteristics/∘ week number.md"
-    },
-    {
-      "basename": "In-Class Evaluation",
-      "path": "Obsidian/Notes/In-Class Evaluation.md"
-    },
-    {
-      "basename": "Documentation of creation",
-      "path": "Obsidian/Notes/Documentation of creation.md"
-    },
-    {
-      "basename": "New age hospital",
-      "path": "Obsidian/Notes/New age hospital.md"
-    },
-    {
-      "basename": "In-Class Evaluation Base",
-      "path": "Obsidian/Bases/Class Bases/In-Class Evaluation Base.base"
-    },
-    {
-      "basename": "Downsides of my relational databases",
-      "path": "Obsidian/Notes/Downsides of my relational databases.md"
-    },
-    {
-      "basename": "Class Manager",
-      "path": "Obsidian/Notes/Class Manager.md"
-    },
-    {
-      "basename": "Dynamic Bases",
-      "path": "Obsidian/Notes/Dynamic Bases.md"
-    },
-    {
-      "basename": "When to use which base",
-      "path": "Obsidian/Notes/When to use which base.md"
-    },
-    {
-      "basename": "∘ date and time",
-      "path": "Obsidian/Characteristics/∘ date and time.md"
-    },
-    {
-      "basename": "Calendar Event",
-      "path": "Obsidian/Notes/Calendar Event.md"
     }
   ],
   "omittedPaths": [],

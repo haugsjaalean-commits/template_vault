@@ -17,6 +17,7 @@ life stage: current
 etymology:
   - Leander Haugsjaa created first used this word in 2026
 false friend:
+found in:
 friend:
 gender:
 language:

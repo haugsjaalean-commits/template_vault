@@ -1,5 +1,24 @@
 {
-  "entry-point@@color-scheme-selector": "color-scheme-default",
+  "entry-point@@color-scheme-selector": "color-scheme-custom",
   "entry-point@@floating-sides": false,
-  "entry-point@@separate-color-scheme": false
+  "entry-point@@separate-color-scheme": false,
+  "entry-point@@smooth-mode": false,
+  "entry-point@@minimal-mode": false,
+  "entry-point@@color-scheme-custom-activeline@@light": "#FEFDFB00",
+  "entry-point@@color-scheme-custom-activeline@@dark": "#00000000",
+  "blue-topaz-theme@@background-settings-workplace-background-image": true,
+  "blue-topaz-theme@@background-settings-workplace-theme-light": "background-settings-workplace-theme-light-custom-option",
+  "blue-topaz-theme@@background-settings-workplace-theme-light-custom": "url(\"https://ragnar-digital.transforms.svdcdn.com/production/images/artwork/Architecture_of_the_Plain_khwampa_11102025.png?w=3000&q=80&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1762805657&s=d06a465cb680c01c3c186484a1dc6dc8\")",
+  "blue-topaz-theme@@blur-depth": 0,
+  "blue-topaz-theme@@brightness-4-bg": 1,
+  "blue-topaz-theme@@saturate-4-bg": 2,
+  "blue-topaz-theme@@background-image-settings-switch": true,
+  "blue-topaz-theme@@toggle-nonoverlapping-bg": true,
+  "blue-topaz-theme@@background-notebook-liked-switch": true,
+  "blue-topaz-theme@@notebook-liked-markdown-page-options": "notebook-liked-markdown-page-grid-notebook-2",
+  "blue-topaz-theme@@toggle-fixed-pattern": false,
+  "blue-topaz-theme@@toggle-split-note-background": true,
+  "blue-topaz-theme@@bg-markdown-page-opacity-cp": 0.25,
+  "blue-topaz-theme@@background-image-settings-markdown-page-options": "background-image-settings-markdown-page-custom",
+  "blue-topaz-theme@@background-markdown-page-theme-light-custom": "url(\"https://pbs.twimg.com/media/HScZ8dDWcAAeU0y?format=webp&name=medium\")"
 }

@@ -6,10 +6,9 @@ is a:
 characteristics:
   - "[[∘ week number]]"
   - "[[∘ réservé au SAIDE]]"
+  - "[[∘ class]]"
 class views:
 component fields:
-  - "[[∘ date]]"
-  - 
 type of:
   - "[[Calendar Event]]"
 views:

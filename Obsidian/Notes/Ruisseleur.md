@@ -26,12 +26,15 @@ originator:
 
 This would function similarly to other digital typewriters, except it wouldn't have a screen. It wouldn't have folders either. All it would be is a place where the user can write characters. One character at a time. There is nothing more simple than this I think. The user can, of course, go back. If their fingers sense an error, they can erase it. But they have to trust their own ability to remember what their fingers did. 
 
-I can imagine different implementations. In the very simplest version I can imagine, the whole text is contained to only one line. The user is constrained within this one line. There are no other files. There are no line breaks. There are no folders. There is only characters. One long list of characters. Each word that is typed is put into a database. Each word that is typed is put into a database. Each word is associated with a date and time. The program does not use one really long text file. Instead, it stores every single unique string of characters separated by spaces in a database. Each unique string will be associated with a list of instances. Each instance is simply a date and time. For the purpose of functioning as a normal text editor, when live editing, the last n number of words are kept in a live file. But everything is stored int the database. 
+I can imagine different implementations. In the very simplest version I can imagine, the whole text is contained to only one line. The user is constrained within this one line. There are no other files. There are no line breaks. There are no folders. There is only characters. One long list of characters. Each word that is typed is put into a database. Each word that is typed is put into a database. Each word is associated with a date and time. The program does not use one really long text file. Instead, it stores every single unique string of characters separated by spaces in a database. Each unique string will be associated with a list of instances. Each instance is simply a date and time. For the purpose of functioning as a normal text editor, when live editing, the last n number of words are kept in a live file. But everything is stored in the database. 
 
 The way I see it, there is no way to go back in the text and change something already written. The only option is to delete. I consider the delete key simply as a special character. Maybe a line jump could also be a special character as well. I wonder if there could be any other special characters besides these ones. 
 
 ## The visual side of things 
 
+
+
+It would have many different modes and possibilities. I can see it now. It is so beautiful. I could cry. 
 
 
 
@@ -55,6 +58,9 @@ Streams
 Lifestreams 2
 Consciousnessstreams
 life plasma 
+Ruisseleur 
+Ruisseaux 
+Ruisseau 
 
 
 ## New ideas

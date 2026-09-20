@@ -1,6 +1,6 @@
 ---
 tags:
-  - componentfield
+  - characteristic
 characteristic meaning:
 property type: date
 is base characteristic: false

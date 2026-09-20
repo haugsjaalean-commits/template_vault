@@ -1,9 +1,0 @@
-{
-  "id": "heading-levels",
-  "name": "Heading Levels",
-  "version": "1.3.0",
-  "minAppVersion": "1.0.0",
-  "description": "Writes the level of every heading — H1, H2, … H6 — in the margin to its left, in editing and in reading mode, without touching the note.",
-  "author": "Claude (written for Leander)",
-  "isDesktopOnly": false
-}

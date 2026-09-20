@@ -91,6 +91,7 @@
     "line usage": "number",
     "date and time": "datetime",
     "week number": "number",
-    "réservé au SAIDE": "checkbox"
+    "réservé au SAIDE": "checkbox",
+    "found in": "multitext"
   }
 }

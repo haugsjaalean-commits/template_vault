@@ -20,3 +20,9 @@ garden:
 life stage: current
 ---
 
+
+
+
+
+[[Vocabulary]]
+
