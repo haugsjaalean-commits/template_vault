@@ -1,9 +1,0 @@
-{
-  "id": "augmented-themes",
-  "name": "Augmented Themes",
-  "version": "1.1.0",
-  "minAppVersion": "1.13.0",
-  "description": "Augments a theme from outside it, one theme at a time. Each theme you turn on chooses its own font, its own caret and its own heading markers, and switching themes swaps all three at once. Style Settings exposes what a theme was built to expose; this edits whatever the theme did not think to offer.",
-  "author": "Claude (written for Leander)",
-  "isDesktopOnly": true
-}
