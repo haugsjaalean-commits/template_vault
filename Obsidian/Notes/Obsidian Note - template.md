@@ -17,6 +17,4 @@ class views:
 component fields:
 type of:
 views:
-important:
-position:
 ---

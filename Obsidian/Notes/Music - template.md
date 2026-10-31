@@ -1,5 +1,4 @@
 ---
-links:
 tags:
   - class
 symbol: lucide:code-2
@@ -10,7 +9,7 @@ component fields:
 type of:
   - "[[Art Domain - template]]"
 views:
-created:
+created: 2026-10-31 18:56
 ext links:
 related:
 note rating:

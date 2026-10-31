@@ -11,7 +11,7 @@ type of:
   - "[[Effort - template]]"
   - "[[Todo - template]]"
 views:
-created:
+created: 2026-10-31 18:56
 ext links:
 related:
 note rating:

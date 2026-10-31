@@ -2,8 +2,6 @@
 tags:
   - class
 symbol: lucide:code-2
-position:
-important:
 is a:
 characteristics:
   - "[[template ∘ class number]]"
@@ -14,7 +12,7 @@ component fields:
 type of:
   - "[[Note - template]]"
 views:
-created:
+created: 2026-10-31 18:56
 ext links:
 related:
 note rating:

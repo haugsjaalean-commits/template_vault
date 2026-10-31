@@ -1,5 +1,22 @@
 {
-  "recentFiles": [],
+  "recentFiles": [
+    {
+      "basename": "O - template",
+      "path": "O - template.md"
+    },
+    {
+      "basename": "Path base - template",
+      "path": "Obsidian/Bases/Path base - template.base"
+    },
+    {
+      "basename": "README",
+      "path": "README.md"
+    },
+    {
+      "basename": "template_branch",
+      "path": "template_branch.md"
+    }
+  ],
   "omittedPaths": [],
   "omittedTags": [],
   "updateOn": "file-open",
