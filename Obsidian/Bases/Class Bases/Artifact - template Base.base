@@ -1,0 +1,18 @@
+filters:
+  and:
+    - file.isA("Artifact - template")
+    - '!file.inFolder("Obsidian/Templates")'
+views:
+  - type: table
+    name: Table
+    order:
+      - file.name
+      - tested
+      - related
+      - note rating
+      - rating
+      - created
+      - garden
+      - life stage
+      - ext links
+      - evolution

@@ -1,0 +1,9 @@
+{
+	"id": "oof-objects",
+	"name": "OOF Class Manager",
+	"version": "3.11.1",
+	"minAppVersion": "1.10.0",
+	"description": "A panel and a UML class diagram over the vault's classes: edit a class's characteristics, component fields and parents in one place, and push the consequences to the notes, templates and characteristic notes. Discrepancies are separated from flags — things worth knowing that are not conflicts. The properties view heads each group with where its rows came from, with a switch per kind for whether it opens unfurled. Four optional tags on a class note close a pipeline into it — #abstract, #component, #whole, #Final; adds file.isA(), file.hasA(), file.inheritsFrom(), file.ancestors(), file.subclasses(), file.subclassesAt(), subclassesOf(), file.instances(), instancesOf(), file.isADistance(), file.hasADistance(), file.views() and file.classBase() to bases.",
+	"author": "Claude",
+	"isDesktopOnly": false
+}

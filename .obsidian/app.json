@@ -1,0 +1,15 @@
+{
+  "alwaysUpdateLinks": true,
+  "newFileLocation": "folder",
+  "newFileFolderPath": "Obsidian/Notes",
+  "attachmentFolderPath": "Attachments/Misc",
+  "showLineNumber": false,
+  "readableLineLength": true,
+  "showInlineTitle": true,
+  "showUnsupportedFiles": true,
+  "userIgnoreFilters": [
+    "__pycache__/"
+  ],
+  "spellcheck": false,
+  "defaultViewMode": "preview"
+}

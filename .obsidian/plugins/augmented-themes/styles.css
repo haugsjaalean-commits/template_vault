@@ -1,0 +1,934 @@
+/* Augmented Themes — written by Claude for Leander.
+ *
+ * The panel's own stylesheet, carried over from Font Panel, plus the few rules
+ * the settings tab needs to show one theme's section nested inside its row.
+ *
+ * Everything here is scoped under .fp-root so the panel cannot leak into the
+ * rest of the app, and every colour is an Obsidian variable rather than a
+ * literal — a panel about typography that ignores the user's theme would be
+ * saying one thing and doing another. */
+
+/* The fonts module was a pane of its own until the panel arrived, where it
+ * owned the height and scrolled inside it. Now it is handed an element inside
+ * a tab whose body is already the scroller, so it gives both up: everything
+ * flows to its content, and only the family list keeps a scroller of its own.
+ *
+ * Giving it up is not cosmetic. As a flex column taller than its own box, its
+ * children were shrunk to fit — and the one child that can shrink to nothing
+ * is `.fp-specimen`, because `overflow: hidden` makes a flex item's automatic
+ * minimum size zero. Measured in his app: a 208px specimen inside a 2px box,
+ * with the text spilling over everything under it. */
+.fp-root {
+	display: block;
+	gap: 10px;
+	padding: 0;
+}
+
+/* ---- places ----
+ * The strip of places no font owns, above the list (2026-10-02, his note
+ * `Restructure & restructure font menue`). It is a drop target as well as a
+ * source — dropping an owned place here hands it back to the theme — so it is
+ * drawn even when it holds nothing, and lights while a place is being dragged
+ * so the way back is visible at the moment it is needed. */
+
+.fp-top { margin-bottom: 10px; }
+
+.fp-places {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 8px 10px;
+	border: 1px dashed var(--background-modifier-border);
+	border-radius: var(--radius-s);
+}
+
+.fp-places-head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 8px;
+	font-size: var(--font-ui-smaller);
+}
+
+.fp-places-title { font-weight: var(--font-semibold); }
+.fp-places-theme { color: var(--text-faint); }
+
+.fp-places-hint {
+	font-size: 11px;
+	color: var(--text-faint);
+	line-height: 1.4;
+}
+
+.fp-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+}
+
+/* A place. Accent-tinted so it reads as a thing that can be picked up, which
+ * nothing else in the list is. */
+.fp-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 3px;
+	padding: 1px 7px;
+	font-size: 11px;
+	line-height: 1.6;
+	border-radius: var(--radius-s);
+	background: hsla(var(--interactive-accent-hsl), 0.15);
+	color: var(--text-normal);
+	border: 1px solid hsla(var(--interactive-accent-hsl), 0.35);
+	cursor: grab;
+	user-select: none;
+}
+
+.fp-chip.is-static { cursor: default; }
+.fp-chip.is-dragging { opacity: 0.4; }
+
+.fp-chip-x {
+	display: inline-flex;
+	color: var(--text-faint);
+	cursor: pointer;
+}
+.fp-chip-x:hover { color: var(--text-normal); }
+.fp-chip-x svg { width: 11px; height: 11px; }
+
+/* Where a dragged place may land. */
+.fp-root.is-dragging-place .fp-places { border-color: var(--interactive-accent); }
+.fp-places.is-drop-target,
+.fp-item.is-drop-target {
+	background: hsla(var(--interactive-accent-hsl), 0.12);
+	outline: 1px solid var(--interactive-accent);
+	outline-offset: -1px;
+}
+
+/* A quiet icon button: the star, the gear, the way back. */
+.fp-icon-btn {
+	flex: 0 0 auto;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 2px;
+	width: auto;
+	height: auto;
+	background: transparent;
+	border: none;
+	box-shadow: none;
+	color: var(--text-faint);
+	cursor: pointer;
+}
+.fp-icon-btn:hover { color: var(--text-normal); background: var(--background-modifier-hover); }
+.fp-icon-btn svg { width: 14px; height: 14px; }
+
+/* A starred font's star is filled, in the accent. */
+.fp-star.is-on { color: var(--interactive-accent); }
+.fp-star.is-on svg { fill: currentColor; }
+
+/* ---- one font's settings ----
+ * A screen of its own, replacing the list: his "the previous view is no
+ * longer visible". */
+
+.fp-editor-head {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding-bottom: 8px;
+	border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.fp-editor-name {
+	flex: 1 1 auto;
+	min-width: 0;
+	font-weight: var(--font-semibold);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.fp-shared { display: flex; flex-direction: column; gap: 6px; }
+
+.fp-body {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding-right: 2px;
+}
+
+/* Nothing in the column is asked to give up height: the panel scrolls. */
+.fp-body > * { flex: 0 0 auto; }
+
+.fp-hint {
+	font-size: var(--font-ui-smaller);
+	color: var(--text-muted);
+	line-height: 1.45;
+}
+
+/* ---- diagnostics ----
+ * Three states, three weights of alarm. The warning colour is reserved for
+ * "something is installed that Obsidian cannot see", which is the failure that
+ * wasted the most time and is invisible everywhere else in the app. */
+
+.fp-note {
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-s);
+	padding: 9px 11px;
+	background: var(--background-secondary);
+}
+
+.fp-note-warn { border-color: var(--text-warning); }
+.fp-note-bad { border-color: var(--text-error); }
+
+.fp-note-title {
+	font-size: var(--font-ui-smaller);
+	font-weight: var(--font-semibold);
+	margin-bottom: 3px;
+}
+
+.fp-note-warn .fp-note-title { color: var(--text-warning); }
+.fp-note-bad .fp-note-title { color: var(--text-error); }
+
+.fp-note-more > summary {
+	font-size: 11px;
+	color: var(--text-faint);
+	cursor: pointer;
+	margin-top: 4px;
+}
+
+.fp-note-text {
+	font-size: var(--font-ui-smaller);
+	color: var(--text-muted);
+	line-height: 1.45;
+}
+
+/* ---- specimen ----
+ * Painted on --background-primary rather than the panel's own ground, because
+ * this is meant to predict what the note will look like and a font reads
+ * differently on a different surface. */
+
+.fp-specimen {
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-s);
+	overflow: hidden;
+}
+
+.fp-specimen-head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 6px 10px;
+	background: var(--background-secondary);
+	border-bottom: 1px solid var(--background-modifier-border);
+	font-size: var(--font-ui-smaller);
+	font-weight: var(--font-semibold);
+}
+
+/* The number that should end most arguments about body text. */
+.fp-ratio {
+	font-weight: var(--font-normal);
+	color: var(--text-muted);
+	font-variant-numeric: tabular-nums;
+}
+
+.fp-sample {
+	padding: 14px 12px;
+	background: var(--background-primary);
+	color: var(--text-normal);
+	line-height: var(--line-height-normal, 1.5);
+	max-height: 210px;
+	overflow-y: auto;
+	word-break: break-word;
+}
+
+.fp-specimen-foot {
+	display: flex;
+	gap: 6px;
+	padding: 6px 10px;
+	background: var(--background-secondary);
+	border-top: 1px solid var(--background-modifier-border);
+}
+
+/* ---- controls ---- */
+
+.fp-controls {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.fp-row { display: flex; flex-direction: column; gap: 4px; }
+
+.fp-row-head {
+	display: flex;
+	align-items: baseline;
+	gap: 7px;
+	font-size: var(--font-ui-smaller);
+}
+
+.fp-axis-tag {
+	font-family: var(--font-monospace);
+	font-size: 10px;
+	letter-spacing: 0.06em;
+	padding: 1px 5px;
+	border-radius: 3px;
+	background: var(--background-modifier-border);
+	color: var(--text-muted);
+}
+
+.fp-axis-name { color: var(--text-normal); flex: 1 1 auto; }
+
+.fp-axis-val {
+	font-family: var(--font-monospace);
+	font-variant-numeric: tabular-nums;
+	color: var(--text-accent);
+}
+
+.fp-row input[type="range"] { width: 100%; margin: 0; }
+
+.fp-row-range {
+	font-size: 11px;
+	color: var(--text-faint);
+	font-variant-numeric: tabular-nums;
+}
+
+/* The caps suggestion is prose, not a range readout, so it wraps. */
+.fp-suggest {
+	color: var(--text-muted);
+	line-height: 1.4;
+	font-variant-numeric: normal;
+}
+
+.fp-row-toggle .fp-row-head { margin-bottom: 0; }
+.fp-row-toggle { flex-direction: row; align-items: center; gap: 8px; flex-wrap: wrap; }
+.fp-row-toggle .fp-row-head { flex: 1 1 auto; }
+
+.fp-mini {
+	font-size: var(--font-ui-smaller);
+	padding: 3px 9px;
+	border-radius: var(--radius-s);
+	background: var(--background-modifier-border);
+	color: var(--text-muted);
+	border: none;
+	cursor: pointer;
+	box-shadow: none;
+}
+
+.fp-mini:hover { background: var(--background-modifier-hover); color: var(--text-normal); }
+
+.fp-clear { align-self: flex-start; }
+
+/* ---- font list ---- */
+
+.fp-list-wrap { display: flex; flex-direction: column; gap: 6px; }
+
+.fp-search {
+	width: 100%;
+	font-size: var(--font-ui-smaller);
+}
+
+/* The one thing that still scrolls inside the tab. Three hundred families is
+ * a picker rather than a page, and without a bound of its own it would put ten
+ * thousand pixels between the controls and the bottom of the panel. */
+.fp-list {
+	display: flex;
+	flex-direction: column;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-s);
+	max-height: 45vh;
+	overflow-y: auto;
+}
+
+.fp-item {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 6px 8px;
+	border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.fp-item:last-child { border-bottom: none; }
+.fp-item:hover { background: var(--background-modifier-hover); }
+.fp-item.is-active { background: var(--background-modifier-active-hover); }
+
+.fp-item-line {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	min-width: 0;
+}
+
+.fp-item-text {
+	flex: 1 1 auto;
+	min-width: 0;
+	display: flex;
+	align-items: baseline;
+	gap: 8px;
+}
+
+.fp-item-places { padding-left: 22px; }
+
+/* A heading over each group of the list: in use, starred, every font. */
+.fp-section {
+	padding: 6px 10px 3px;
+	font-size: 10px;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--text-faint);
+	background: var(--background-secondary);
+	border-bottom: 1px solid var(--background-modifier-border);
+}
+.fp-section:empty { display: none; }
+
+/* The name wins the width and the preview takes what is left: a list you
+ * choose from by name cannot cut the name to four letters. */
+.fp-item-name {
+	font-size: var(--font-ui-smaller);
+	color: var(--text-normal);
+	flex: 0 0 auto;
+	max-width: 62%;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* Every row is set in its own font. A list of font names in one font is a list
+ * you cannot choose from. */
+.fp-item-preview {
+	flex: 1 1 0;
+	min-width: 0;
+	font-size: 15px;
+	color: var(--text-muted);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.fp-badge {
+	flex: 0 0 auto;
+	font-size: 10px;
+	padding: 1px 5px;
+	border-radius: 3px;
+	background: var(--text-warning);
+	color: var(--background-primary);
+	font-weight: var(--font-semibold);
+}
+
+.fp-badge-missing { background: var(--text-error); }
+
+.fp-badge-var {
+	background: transparent;
+	color: var(--text-faint);
+	border: 1px solid var(--background-modifier-border);
+	font-weight: var(--font-normal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.fp-item, .fp-mini { transition: none; }
+}
+
+/* ---- erosion colour ----
+ * Sits under the erode slider. Present always, because the theme's own
+ * background is not always paintable and naming one is the way to erode
+ * anyway — see the note on that control. */
+
+.fp-erode-colour {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	margin-top: 5px;
+}
+
+.fp-erode-colour .fp-axis-name {
+	flex: 0 0 auto;
+	font-size: 11px;
+	color: var(--text-faint);
+}
+
+.fp-colour-input {
+	flex: 1 1 auto;
+	min-width: 0;
+	font-size: var(--font-ui-smaller);
+	font-family: var(--font-monospace);
+}
+
+/* Checkerboard behind the swatch, so a transparent or translucent colour is
+ * visibly transparent rather than looking like the panel's own background —
+ * which is exactly the confusion that made the dead control hard to diagnose. */
+.fp-swatch {
+	flex: 0 0 auto;
+	width: 22px;
+	height: 22px;
+	border-radius: var(--radius-s);
+	border: 1px solid var(--background-modifier-border);
+	background-image:
+		linear-gradient(45deg, var(--background-modifier-border) 25%, transparent 25%),
+		linear-gradient(-45deg, var(--background-modifier-border) 25%, transparent 25%),
+		linear-gradient(45deg, transparent 75%, var(--background-modifier-border) 75%),
+		linear-gradient(-45deg, transparent 75%, var(--background-modifier-border) 75%);
+	background-size: 8px 8px;
+	background-position: 0 0, 0 4px, 4px -4px, -4px 0;
+}
+
+/* ---- the settings tab ---- */
+
+/* A theme's section and a module's settings are nested one inside the other,
+ * and the only thing that says so is the indent and the rule down the left —
+ * Obsidian's setting rows are otherwise flat, so two levels of nesting read as
+ * one long list. The colours are variables rather than literals, like
+ * everything else here. */
+
+.at-theme-body {
+	margin: 0 0 18px 0;
+	padding-left: 16px;
+	border-left: 2px solid var(--background-modifier-border);
+}
+
+.at-module-body {
+	margin: 0 0 8px 0;
+	padding-left: 16px;
+	border-left: 2px solid var(--background-modifier-border-hover);
+}
+
+/* A row with something under it should not also have a line under itself. */
+.at-theme-body .setting-item:last-child,
+.at-module-body .setting-item:last-child {
+	border-bottom: none;
+}
+
+.at-theme-row.at-theme-on .setting-item-name {
+	font-weight: var(--font-semibold);
+}
+
+/* ======================================================= the panel's chrome =
+ *
+ * The frame the three modules are drawn inside: which theme this is about, the
+ * tab per module, and the two states a tab can be in before its controls exist
+ * (the theme is not augmented; the module is off under it).
+ *
+ * The module tabs are deliberately NOT the same rule as `.fp-tabs` above,
+ * although they look alike: those are the slots inside the fonts module, these
+ * are the modules themselves, and one row nested in the other has to be told
+ * apart at a glance. So these carry an icon and sit above a heavier rule. */
+
+.at-panel-root {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	gap: 8px;
+	padding: 0;
+}
+
+/* ---- which theme ---- */
+
+.at-panel-head {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding-bottom: 2px;
+}
+
+.at-panel-title { flex: 1 1 auto; min-width: 0; }
+
+.at-panel-theme {
+	font-size: var(--font-ui-medium);
+	font-weight: var(--font-semibold);
+	color: var(--text-normal);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.at-panel-sub {
+	font-size: var(--font-ui-smaller);
+	color: var(--text-muted);
+}
+
+.at-panel-gear {
+	flex: 0 0 auto;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 4px;
+	background: transparent;
+	border: none;
+	box-shadow: none;
+	color: var(--text-muted);
+	cursor: pointer;
+}
+
+.at-panel-gear:hover {
+	background: var(--background-modifier-hover);
+	color: var(--text-normal);
+}
+
+/* ---- light and dark, kept apart ---- */
+
+/* The theme's own question, above the module tabs because it decides which
+ * set of three there is. It declines Obsidian's standalone card in full
+ * rather than half of it: taking the inset without the paint is what cut its
+ * own text off in v1.1.1. */
+/* The card declined in full rather than half of it, exactly as the panel body
+ * declines it — taking the inset without the paint is what cut its own text
+ * off in v1.1.1, and this is a second container for the same rule to reach. */
+.at-panel-modes .setting-item {
+	display: block;
+	padding: 4px 0 8px;
+	border: none;
+	background: transparent;
+	border-radius: 0;
+}
+
+.at-panel-modes .setting-item-info { margin-right: 0; }
+.at-panel-modes .setting-item-control { justify-content: flex-start; padding-top: 4px; }
+
+.at-panel-mode-tabs {
+	display: flex;
+	gap: 4px;
+	padding-bottom: 8px;
+}
+
+.at-panel-mode {
+	flex: 1 1 0;
+	min-width: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 5px;
+	padding: 5px 6px;
+	font-size: var(--font-ui-smaller);
+	background: transparent;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-s);
+	color: var(--text-muted);
+	cursor: pointer;
+	box-shadow: none;
+}
+
+.at-panel-mode:hover { background: var(--background-modifier-hover); }
+
+.at-panel-mode.is-active {
+	background: var(--background-modifier-active-hover);
+	color: var(--text-normal);
+	border-color: var(--interactive-accent);
+}
+
+.at-panel-mode-icon { display: flex; flex: 0 0 auto; }
+.at-panel-mode-icon .svg-icon { width: 14px; height: 14px; }
+
+.at-panel-mode-name {
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+/* The scheme on the screen, marked the way a module that runs under this
+ * theme is marked one row down: the other tab edits something whose effect
+ * cannot be seen from here. */
+.at-panel-mode-dot {
+	flex: 0 0 auto;
+	width: 5px;
+	height: 5px;
+	border-radius: 50%;
+	background: var(--interactive-accent);
+}
+
+/* Said once, quietly, above the controls it is about. */
+.at-note-aside {
+	padding: 6px 8px;
+	margin-bottom: 8px;
+	border-left: 2px solid var(--interactive-accent);
+	font-size: var(--font-ui-smaller);
+	color: var(--text-muted);
+	background: var(--background-secondary);
+	border-radius: var(--radius-s);
+}
+
+/* ---- one tab per module ---- */
+
+.at-panel-tabs {
+	display: flex;
+	gap: 4px;
+	padding-bottom: 8px;
+	border-bottom: 2px solid var(--background-modifier-border);
+}
+
+.at-panel-tab {
+	flex: 1 1 0;
+	min-width: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 5px;
+	padding: 7px 6px;
+	font-size: var(--font-ui-smaller);
+	background: transparent;
+	border: 1px solid transparent;
+	border-radius: var(--radius-s);
+	color: var(--text-muted);
+	cursor: pointer;
+	box-shadow: none;
+}
+
+.at-panel-tab:hover { background: var(--background-modifier-hover); }
+
+.at-panel-tab.is-active {
+	background: var(--background-modifier-active-hover);
+	color: var(--text-normal);
+	border-color: var(--background-modifier-border);
+}
+
+.at-panel-tab-icon {
+	display: flex;
+	flex: 0 0 auto;
+}
+
+.at-panel-tab-icon .svg-icon {
+	width: 15px;
+	height: 15px;
+}
+
+/* The name gives way before the icon and the dot do: at a narrow sidebar
+ * width the icon alone still says which tab this is, where a truncated word
+ * says nothing and a wrapped one changes the height of the row. */
+.at-panel-tab-name {
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+/* A filled dot means this module runs under this theme — the same mark the
+ * slot tabs use for a slot that holds a font, saying the same thing one level
+ * up. */
+.at-panel-tab-dot {
+	flex: 0 0 auto;
+	width: 5px;
+	height: 5px;
+	border-radius: 50%;
+	background: var(--text-accent);
+}
+
+/* ---- the body ---- */
+
+.at-panel-body {
+	flex: 1 1 auto;
+	min-height: 0;
+	overflow-y: auto;
+	padding-bottom: 12px;
+}
+
+/* Obsidian 1.13 draws a standalone `.setting-item` as a filled CARD: its own
+ * background, a border and a corner radius of 12px (15 under Blue Topaz, 12
+ * under Ukiyo), with 16px of padding all round holding the text clear of the
+ * curve. Every rule below replaces that padding with one of its own, so the
+ * card has to be declined in FULL here — the paint as well as the inset.
+ * Overriding the padding alone leaves the fill and the curve exactly where
+ * they were with the text starting at x = 0, and a row's first characters
+ * then sit outside the card they are painted on: at a 15px radius and the
+ * switch's 2px of top padding, its name began 7.5px clear of its own
+ * background.
+ *
+ * A row here is not a card because the panel is one continuous list under one
+ * tab strip, beside a module body (`.fp-root`) that fills the pane edge to
+ * edge — and in a sidebar the card's 16px of side inset is room a slider
+ * needs. Obsidian's own setting rows out in the workspace say the same thing
+ * the same way (`.graph-controls .setting-item`, transparent and unpadded).
+ *
+ * This is the second time this defect has shipped — Dynamic Viewer's
+ * Definition section, 2026-09-03, his words then being that things were
+ * "almost cut off because of the rounded boxes". The rule that stops a third
+ * is not this one, it is: when the app paints something, take all of it or
+ * none of it. */
+.at-panel-body .setting-item {
+	background: transparent;
+	border: none;
+	border-radius: 0;
+}
+
+/* The module's own switch, at the top of its tab. It is a heading as much as
+ * a control, so it carries the weight of one and no top border. */
+.at-panel-body .setting-item.at-panel-switch {
+	padding: 2px 0 10px;
+	border-top: none;
+	align-items: flex-start;
+}
+
+.at-panel-body .setting-item.at-panel-switch .setting-item-name {
+	font-size: var(--font-ui-medium);
+	font-weight: var(--font-semibold);
+}
+
+.at-panel-body .setting-item.at-panel-switch .setting-item-description {
+	font-size: var(--font-ui-smaller);
+}
+
+/* A sidebar is narrow, so a setting row stacks its control under its name
+ * rather than being squeezed beside it — which is what Obsidian's own mobile
+ * width does, arrived at from the other direction. */
+.at-panel-module .setting-item,
+.at-panel-globals .setting-item {
+	flex-direction: column;
+	align-items: stretch;
+	gap: 6px;
+	padding: 10px 0;
+}
+
+.at-panel-module .setting-item-control,
+.at-panel-globals .setting-item-control {
+	justify-content: flex-start;
+	flex-wrap: wrap;
+}
+
+.at-panel-module .setting-item-control input[type="range"],
+.at-panel-globals .setting-item-control input[type="range"] {
+	width: 100%;
+}
+
+.at-panel-module .setting-item-control select,
+.at-panel-globals .setting-item-control select {
+	max-width: 100%;
+}
+
+/* A heading row inside a panel does not need the air it takes in a dialog. */
+.at-panel-body .setting-item.at-panel-aside {
+	padding: 18px 0 4px;
+	border-top: 1px solid var(--background-modifier-border);
+}
+
+/* Nothing about the fonts module's own panel changes inside this one: it is
+ * handed an element and fills it, exactly as it filled a view of its own. */
+.at-panel-module .fp-root { gap: 10px; }
+
+/* ---- the two states before any controls ---- */
+
+.at-note {
+	margin: 4px 0;
+	padding: 12px;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-m);
+	background: var(--background-secondary);
+}
+
+.at-note-title {
+	font-size: var(--font-ui-small);
+	font-weight: var(--font-semibold);
+	color: var(--text-normal);
+	margin-bottom: 4px;
+}
+
+.at-note-text {
+	font-size: var(--font-ui-smaller);
+	color: var(--text-muted);
+	line-height: 1.5;
+}
+
+.at-note-button {
+	margin-top: 10px;
+	width: 100%;
+	cursor: pointer;
+}
+
+/* ---- option groups (v1.39.0) ----
+ *
+ * A module's controls are a run of folding groups. The header is one of
+ * Obsidian's own heading rows with a chevron in front of its name, and a
+ * click anywhere on it except its control folds the group. Folding hides the
+ * body rather than removing it, so nothing is redrawn under the pointer. */
+
+.at-group-head {
+	cursor: pointer;
+	user-select: none;
+}
+
+.at-group-chevron {
+	display: inline-flex;
+	vertical-align: -2px;
+	margin-inline-end: 6px;
+	color: var(--text-faint);
+	transition: transform 120ms ease-out;
+}
+
+.at-group-chevron svg {
+	width: 14px;
+	height: 14px;
+}
+
+.at-group.is-collapsed > .at-group-head .at-group-chevron {
+	transform: rotate(-90deg);
+}
+
+.at-group.is-collapsed > .at-group-body {
+	display: none;
+}
+
+/* The body is set in from the header by a faint rule, so which group a row
+ * belongs to can be read without counting headings. */
+.at-group-body {
+	margin-inline-start: 6px;
+	padding-inline-start: 12px;
+	border-inline-start: 1px solid var(--background-modifier-border);
+}
+
+/* A group inside a group is a step quieter. */
+.at-group.is-sub > .at-group-head .setting-item-name {
+	font-size: var(--font-ui-small);
+	color: var(--text-muted);
+}
+
+/* In the panel a row stacks its control under its name; a group's header
+ * keeps its switch beside its name, because the switch IS the header. */
+.at-panel-module .setting-item.at-group-head {
+	flex-direction: row;
+	align-items: center;
+	padding: 12px 0 6px;
+}
+
+.at-panel-module .setting-item.at-group-head .setting-item-control {
+	flex: 0 0 auto;
+}
+
+/* The six level buttons, one row. */
+.heading-levels-level-row .setting-item-control button {
+	min-width: 2.6em;
+	padding-inline: 6px;
+}
+
+/* The font editor's groups, in the panel's own markup. */
+.fp-group-head {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 8px 0 4px;
+	cursor: pointer;
+	user-select: none;
+	font-size: var(--font-ui-small);
+	font-weight: var(--font-semibold);
+	color: var(--text-normal);
+}
+
+.fp-group-chevron {
+	display: inline-flex;
+	color: var(--text-faint);
+	transition: transform 120ms ease-out;
+}
+
+.fp-group-chevron svg {
+	width: 14px;
+	height: 14px;
+}
+
+.fp-group.is-collapsed > .fp-group-head .fp-group-chevron {
+	transform: rotate(-90deg);
+}
+
+.fp-group.is-collapsed > .fp-group-body {
+	display: none;
+}
+
+.fp-group-body {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	margin-inline-start: 6px;
+	padding: 4px 0 6px 12px;
+	border-inline-start: 1px solid var(--background-modifier-border);
+}

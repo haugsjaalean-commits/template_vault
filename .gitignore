@@ -33,3 +33,8 @@
 
 # Dropbox sync artifacts
 *conflicted copy*
+
+# ...and dynamic views, and Instant Spellcheck's dictionaries (the plugins need them)
+!*.dview
+!*.aff
+!*.dic

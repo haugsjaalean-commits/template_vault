@@ -1,0 +1,9 @@
+{
+	"id": "keyboard-scroll",
+	"name": "Keyboard Scroll",
+	"version": "0.1.0",
+	"minAppVersion": "1.5.0",
+	"description": "Two commands that scroll the note up and down, for keys of your choice.",
+	"author": "Claude",
+	"isDesktopOnly": false
+}

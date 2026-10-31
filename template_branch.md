@@ -1,6 +1,7 @@
 ---
 tags:
   - origin
+order: "546"
 ---
 ## Branches
 
@@ -11,7 +12,7 @@ tags:
 ---
 
 [[My Obsidian workflow]]
-[[README]]
+[[Repos/obsidian/template_vault/README]]
 [[How to organize with the system]]
 [[Thoughts]]
 [[Notes]]

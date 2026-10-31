@@ -1,0 +1,1704 @@
+{
+  "version": 1,
+  "settings": {
+    "includeFrontmatter": false,
+    "includeCodeBlocks": true,
+    "includeComments": false,
+    "includeLinkTargets": false,
+    "wordsPerMinute": 200
+  },
+  "index": {
+    "template_branch.md": {
+      "words": 37,
+      "chars": 314,
+      "mtime": 1792586315000,
+      "size": 431
+    },
+    "README.md": {
+      "words": 286,
+      "chars": 1569,
+      "mtime": 1787185024679,
+      "size": 1688
+    },
+    "Obsidian/Templates/Worldbuilding Element - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369321,
+      "size": 972
+    },
+    "Obsidian/Templates/Video - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369318,
+      "size": 949
+    },
+    "Obsidian/Templates/Work - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369320,
+      "size": 971
+    },
+    "Obsidian/Templates/Word - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369320,
+      "size": 1042
+    },
+    "Obsidian/Templates/Weekly Entry - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369319,
+      "size": 956
+    },
+    "Obsidian/Templates/Visual Artist - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369318,
+      "size": 1063
+    },
+    "Obsidian/Templates/Video Game - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369317,
+      "size": 981
+    },
+    "Obsidian/Templates/Thought - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369316,
+      "size": 951
+    },
+    "Obsidian/Templates/Typewriter - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369316,
+      "size": 980
+    },
+    "Obsidian/Templates/Typing Machine - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369317,
+      "size": 984
+    },
+    "Obsidian/Templates/Television - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369315,
+      "size": 954
+    },
+    "Obsidian/Templates/Teacher - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369314,
+      "size": 1026
+    },
+    "Obsidian/Templates/Syllabus - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369314,
+      "size": 952
+    },
+    "Obsidian/Templates/Sub Goal - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369313,
+      "size": 1133
+    },
+    "Obsidian/Templates/Story - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369312,
+      "size": 957
+    },
+    "Obsidian/Templates/Style - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369313,
+      "size": 949
+    },
+    "Obsidian/Templates/Sticky Note - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369311,
+      "size": 990
+    },
+    "Obsidian/Templates/Short film - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369310,
+      "size": 954
+    },
+    "Obsidian/Templates/Semester - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369310,
+      "size": 970
+    },
+    "Obsidian/Templates/Schedule - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369308,
+      "size": 952
+    },
+    "Obsidian/Templates/School - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369309,
+      "size": 967
+    },
+    "Obsidian/Templates/Quote - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369308,
+      "size": 949
+    },
+    "Obsidian/Templates/Problem Solving - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369307,
+      "size": 959
+    },
+    "Obsidian/Templates/Prompt - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369307,
+      "size": 997
+    },
+    "Obsidian/Templates/Practice Word - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369306,
+      "size": 1090
+    },
+    "Obsidian/Templates/Place - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369306,
+      "size": 959
+    },
+    "Obsidian/Templates/Person - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369305,
+      "size": 1015
+    },
+    "Obsidian/Templates/Period - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369305,
+      "size": 962
+    },
+    "Obsidian/Templates/Obsidian Theme - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369304,
+      "size": 973
+    },
+    "Obsidian/Templates/Obsidian Plugin - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369303,
+      "size": 967
+    },
+    "Obsidian/Templates/Obsidian Note - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369303,
+      "size": 922
+    },
+    "Obsidian/Templates/Object - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369302,
+      "size": 976
+    },
+    "Obsidian/Templates/Music - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369301,
+      "size": 949
+    },
+    "Obsidian/Templates/Note - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369301,
+      "size": 948
+    },
+    "Obsidian/Templates/Movies - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369300,
+      "size": 950
+    },
+    "Obsidian/Templates/Message - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369299,
+      "size": 998
+    },
+    "Obsidian/Templates/Meaning - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369299,
+      "size": 951
+    },
+    "Obsidian/Templates/Mathématiques discrètes - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369297,
+      "size": 969
+    },
+    "Obsidian/Templates/Matière - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369298,
+      "size": 952
+    },
+    "Obsidian/Templates/Math - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369297,
+      "size": 948
+    },
+    "Obsidian/Templates/Manga - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369296,
+      "size": 949
+    },
+    "Obsidian/Templates/LLM - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369296,
+      "size": 947
+    },
+    "Obsidian/Templates/Listening device - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369295,
+      "size": 986
+    },
+    "Obsidian/Templates/Keyboard - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369295,
+      "size": 978
+    },
+    "Obsidian/Templates/In-Class Evaluation - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369294,
+      "size": 1038
+    },
+    "Obsidian/Templates/Freewrite - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369292,
+      "size": 979
+    },
+    "Obsidian/Templates/Headphone - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369293,
+      "size": 979
+    },
+    "Obsidian/Templates/Goal - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369292,
+      "size": 1112
+    },
+    "Obsidian/Templates/Family - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369291,
+      "size": 950
+    },
+    "Obsidian/Templates/Extract - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369291,
+      "size": 951
+    },
+    "Obsidian/Templates/Example - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369290,
+      "size": 964
+    },
+    "Obsidian/Templates/Event - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369290,
+      "size": 961
+    },
+    "Obsidian/Templates/Entity - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369289,
+      "size": 950
+    },
+    "Obsidian/Templates/Earbud - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369289,
+      "size": 976
+    },
+    "Obsidian/Templates/Ear (from Nothing) - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369288,
+      "size": 988
+    },
+    "Obsidian/Templates/Dream - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369287,
+      "size": 949
+    },
+    "Obsidian/Templates/Doc - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369287,
+      "size": 958
+    },
+    "Obsidian/Templates/Digital Typewriter - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369286,
+      "size": 988
+    },
+    "Obsidian/Templates/Daily Entry - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369285,
+      "size": 955
+    },
+    "Obsidian/Templates/Creation - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369284,
+      "size": 961
+    },
+    "Obsidian/Templates/Concept - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369284,
+      "size": 964
+    },
+    "Obsidian/Templates/Company - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369283,
+      "size": 951
+    },
+    "Obsidian/Templates/Class - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369282,
+      "size": 988
+    },
+    "Obsidian/Templates/Class Note - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369282,
+      "size": 987
+    },
+    "Obsidian/Templates/Code - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369283,
+      "size": 956
+    },
+    "Obsidian/Templates/Cheat Sheet - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369281,
+      "size": 961
+    },
+    "Obsidian/Templates/Characteristic Template - template.md": {
+      "words": 98,
+      "chars": 719,
+      "mtime": 1793487369281,
+      "size": 737
+    },
+    "Obsidian/Templates/Calculous - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369279,
+      "size": 953
+    },
+    "Obsidian/Templates/Character - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369280,
+      "size": 960
+    },
+    "Obsidian/Templates/Calendar Event - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369279,
+      "size": 993
+    },
+    "Obsidian/Templates/Calc Diff - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369278,
+      "size": 953
+    },
+    "Obsidian/Templates/Calc Int - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369278,
+      "size": 952
+    },
+    "Obsidian/Templates/Bug Fix - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369277,
+      "size": 959
+    },
+    "Obsidian/Templates/Branch - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369277,
+      "size": 950
+    },
+    "Obsidian/Templates/Bookstore - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369276,
+      "size": 963
+    },
+    "Obsidian/Templates/Bookmark - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369275,
+      "size": 957
+    },
+    "Obsidian/Templates/Artist - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369274,
+      "size": 1033
+    },
+    "Obsidian/Templates/Bicycle - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369275,
+      "size": 977
+    },
+    "Obsidian/Templates/Assignment - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369274,
+      "size": 1153
+    },
+    "Obsidian/Templates/Artifact - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369273,
+      "size": 960
+    },
+    "Obsidian/Templates/Art - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369273,
+      "size": 972
+    },
+    "Obsidian/Templates/App - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369272,
+      "size": 955
+    },
+    "Obsidian/Templates/AlphaSmart - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369271,
+      "size": 980
+    },
+    "Obsidian/Templates/Air Monitor - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369270,
+      "size": 981
+    },
+    "Obsidian/Templates/AI - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369270,
+      "size": 946
+    },
+    "Obsidian/Templates/Acquaintance - template Template.md": {
+      "words": 109,
+      "chars": 700,
+      "mtime": 1793487369269,
+      "size": 1037
+    },
+    "Obsidian/Notes/Work - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369207,
+      "size": 289
+    },
+    "Obsidian/Notes/Worldbuilding Element - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369207,
+      "size": 226
+    },
+    "Obsidian/Notes/Word - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369206,
+      "size": 530
+    },
+    "Obsidian/Notes/Weekly Entry - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369205,
+      "size": 232
+    },
+    "Obsidian/Notes/Visual Artist - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369204,
+      "size": 301
+    },
+    "Obsidian/Notes/Visual Art - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369203,
+      "size": 451
+    },
+    "Obsidian/Notes/Video Game - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369202,
+      "size": 286
+    },
+    "Obsidian/Notes/Video - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369202,
+      "size": 223
+    },
+    "Obsidian/Notes/Typing Machine - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369201,
+      "size": 223
+    },
+    "Obsidian/Notes/Typewriter - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369201,
+      "size": 231
+    },
+    "Obsidian/Notes/Todo - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369200,
+      "size": 383
+    },
+    "Obsidian/Notes/Time Sensitive Todo - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369199,
+      "size": 279
+    },
+    "Obsidian/Notes/Thought - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369199,
+      "size": 226
+    },
+    "Obsidian/Notes/Television - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369198,
+      "size": 223
+    },
+    "Obsidian/Notes/Teacher - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369198,
+      "size": 266
+    },
+    "Obsidian/Notes/Style - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369196,
+      "size": 220
+    },
+    "Obsidian/Notes/Syllabus - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369197,
+      "size": 218
+    },
+    "Obsidian/Notes/Sub Goal - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369197,
+      "size": 262
+    },
+    "Obsidian/Notes/Sticky Note - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369194,
+      "size": 346
+    },
+    "Obsidian/Notes/Story - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369195,
+      "size": 283
+    },
+    "Obsidian/Notes/Short film - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369193,
+      "size": 225
+    },
+    "Obsidian/Notes/Semester - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369193,
+      "size": 460
+    },
+    "Obsidian/Notes/School - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369192,
+      "size": 255
+    },
+    "Obsidian/Notes/Schedule - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369192,
+      "size": 218
+    },
+    "Obsidian/Notes/Quote - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369191,
+      "size": 263
+    },
+    "Obsidian/Notes/Prompt - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369191,
+      "size": 226
+    },
+    "Obsidian/Notes/Project - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369190,
+      "size": 267
+    },
+    "Obsidian/Notes/Practice Word - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369189,
+      "size": 311
+    },
+    "Obsidian/Notes/Person - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369187,
+      "size": 409
+    },
+    "Obsidian/Notes/Problem Solving - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369189,
+      "size": 234
+    },
+    "Obsidian/Notes/Place - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369188,
+      "size": 251
+    },
+    "Obsidian/Notes/Obsidian Theme - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369186,
+      "size": 264
+    },
+    "Obsidian/Notes/Period - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369186,
+      "size": 282
+    },
+    "Obsidian/Notes/Obsidian Plugin - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369185,
+      "size": 223
+    },
+    "Obsidian/Notes/Obsidian Note - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369184,
+      "size": 403
+    },
+    "Obsidian/Notes/Object - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369184,
+      "size": 285
+    },
+    "Obsidian/Notes/Note - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369183,
+      "size": 197
+    },
+    "Obsidian/Notes/Music - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369183,
+      "size": 236
+    },
+    "Obsidian/Notes/Movies - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369182,
+      "size": 223
+    },
+    "Obsidian/Notes/Message - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369181,
+      "size": 430
+    },
+    "Obsidian/Notes/Meaning - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369181,
+      "size": 220
+    },
+    "Obsidian/Notes/Matière - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369180,
+      "size": 219
+    },
+    "Obsidian/Notes/Mathématiques discrètes - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369180,
+      "size": 244
+    },
+    "Obsidian/Notes/Manga - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369179,
+      "size": 229
+    },
+    "Obsidian/Notes/Math - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369179,
+      "size": 248
+    },
+    "Obsidian/Notes/LLM - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369178,
+      "size": 221
+    },
+    "Obsidian/Notes/Literature - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369177,
+      "size": 243
+    },
+    "Obsidian/Notes/Listening device - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369177,
+      "size": 233
+    },
+    "Obsidian/Notes/Keyboard - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369176,
+      "size": 255
+    },
+    "Obsidian/Notes/Journal Entry - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369176,
+      "size": 260
+    },
+    "Obsidian/Notes/In-Class Evaluation - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369175,
+      "size": 346
+    },
+    "Obsidian/Notes/Headphone - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369174,
+      "size": 239
+    },
+    "Obsidian/Notes/Goal Type - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369173,
+      "size": 232
+    },
+    "Obsidian/Notes/Goal - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369174,
+      "size": 535
+    },
+    "Obsidian/Notes/Freewrite - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369172,
+      "size": 239
+    },
+    "Obsidian/Notes/Film - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369172,
+      "size": 245
+    },
+    "Obsidian/Notes/Family - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369171,
+      "size": 218
+    },
+    "Obsidian/Notes/Extract - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369171,
+      "size": 197
+    },
+    "Obsidian/Notes/Example - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369170,
+      "size": 237
+    },
+    "Obsidian/Notes/Entity - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369169,
+      "size": 218
+    },
+    "Obsidian/Notes/Event - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369169,
+      "size": 252
+    },
+    "Obsidian/Notes/Effort - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369168,
+      "size": 275
+    },
+    "Obsidian/Notes/Earbud - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369168,
+      "size": 229
+    },
+    "Obsidian/Notes/Ear (from Nothing) - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369167,
+      "size": 226
+    },
+    "Obsidian/Notes/Dream - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369166,
+      "size": 234
+    },
+    "Obsidian/Notes/Doc - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369166,
+      "size": 254
+    },
+    "Obsidian/Notes/Daily Entry - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369164,
+      "size": 232
+    },
+    "Obsidian/Notes/Digital Typewriter - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369165,
+      "size": 261
+    },
+    "Obsidian/Notes/Creation - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369164,
+      "size": 228
+    },
+    "Obsidian/Notes/Concept - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369163,
+      "size": 231
+    },
+    "Obsidian/Notes/Company - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369163,
+      "size": 230
+    },
+    "Obsidian/Notes/Code - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369162,
+      "size": 305
+    },
+    "Obsidian/Notes/Class Note - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369161,
+      "size": 343
+    },
+    "Obsidian/Notes/Class - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369162,
+      "size": 465
+    },
+    "Obsidian/Notes/Cheat Sheet - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369160,
+      "size": 246
+    },
+    "Obsidian/Notes/Character - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369160,
+      "size": 247
+    },
+    "Obsidian/Notes/Calendar Event - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369159,
+      "size": 326
+    },
+    "Obsidian/Notes/Calculous - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369159,
+      "size": 224
+    },
+    "Obsidian/Notes/Calc Int - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369158,
+      "size": 229
+    },
+    "Obsidian/Notes/Calc Diff - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369157,
+      "size": 229
+    },
+    "Obsidian/Notes/Branch - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369156,
+      "size": 197
+    },
+    "Obsidian/Notes/Bug Fix - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369157,
+      "size": 220
+    },
+    "Obsidian/Notes/Bookstore - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369155,
+      "size": 225
+    },
+    "Obsidian/Notes/Bookmark - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369155,
+      "size": 250
+    },
+    "Obsidian/Notes/Bicycle - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369154,
+      "size": 223
+    },
+    "Obsidian/Notes/Assignment - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369153,
+      "size": 267
+    },
+    "Obsidian/Notes/Artist - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369153,
+      "size": 296
+    },
+    "Obsidian/Notes/Artifact - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369152,
+      "size": 223
+    },
+    "Obsidian/Notes/Art Domain - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369151,
+      "size": 232
+    },
+    "Obsidian/Notes/Art - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369152,
+      "size": 377
+    },
+    "Obsidian/Notes/App - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369150,
+      "size": 224
+    },
+    "Obsidian/Notes/Anime - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369150,
+      "size": 237
+    },
+    "Obsidian/Notes/AlphaSmart - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369149,
+      "size": 239
+    },
+    "Obsidian/Notes/Air Monitor - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369148,
+      "size": 227
+    },
+    "Obsidian/Notes/AI - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369148,
+      "size": 225
+    },
+    "Obsidian/Notes/Acquaintance - template.md": {
+      "words": 0,
+      "chars": 0,
+      "mtime": 1793487369147,
+      "size": 272
+    },
+    "Obsidian/Characteristics/template ∘ working towards.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369268,
+      "size": 400
+    },
+    "Obsidian/Characteristics/template ∘ working file.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369268,
+      "size": 403
+    },
+    "Obsidian/Characteristics/template ∘ what to do.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369267,
+      "size": 405
+    },
+    "Obsidian/Characteristics/template ∘ visual domain.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369266,
+      "size": 405
+    },
+    "Obsidian/Characteristics/template ∘ week number.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369267,
+      "size": 407
+    },
+    "Obsidian/Characteristics/template ∘ views.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369265,
+      "size": 404
+    },
+    "Obsidian/Characteristics/template ∘ urgency.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369265,
+      "size": 421
+    },
+    "Obsidian/Characteristics/template ∘ typing difficulty.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369264,
+      "size": 400
+    },
+    "Obsidian/Characteristics/template ∘ typing proficiency.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369264,
+      "size": 400
+    },
+    "Obsidian/Characteristics/template ∘ type of.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369263,
+      "size": 387
+    },
+    "Obsidian/Characteristics/template ∘ tested.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369263,
+      "size": 409
+    },
+    "Obsidian/Characteristics/template ∘ teacher.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369262,
+      "size": 434
+    },
+    "Obsidian/Characteristics/template ∘ syllabus.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369262,
+      "size": 435
+    },
+    "Obsidian/Characteristics/template ∘ subject.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369261,
+      "size": 405
+    },
+    "Obsidian/Characteristics/template ∘ style.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369260,
+      "size": 432
+    },
+    "Obsidian/Characteristics/template ∘ story.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369260,
+      "size": 432
+    },
+    "Obsidian/Characteristics/template ∘ start.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369256,
+      "size": 441
+    },
+    "Obsidian/Characteristics/template ∘ sent.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369256,
+      "size": 409
+    },
+    "Obsidian/Characteristics/template ∘ sender.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369255,
+      "size": 433
+    },
+    "Obsidian/Characteristics/template ∘ semester.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369255,
+      "size": 435
+    },
+    "Obsidian/Characteristics/template ∘ school.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369253,
+      "size": 403
+    },
+    "Obsidian/Characteristics/template ∘ schedule.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369253,
+      "size": 403
+    },
+    "Obsidian/Characteristics/template ∘ réservé au SAIDE.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369252,
+      "size": 409
+    },
+    "Obsidian/Characteristics/template ∘ replying to.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369252,
+      "size": 434
+    },
+    "Obsidian/Characteristics/template ∘ rendering usage.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369251,
+      "size": 421
+    },
+    "Obsidian/Characteristics/template ∘ relation to me.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369250,
+      "size": 431
+    },
+    "Obsidian/Characteristics/template ∘ related.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369250,
+      "size": 434
+    },
+    "Obsidian/Characteristics/template ∘ reciever.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369249,
+      "size": 433
+    },
+    "Obsidian/Characteristics/template ∘ rating.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369249,
+      "size": 458
+    },
+    "Obsidian/Characteristics/template ∘ platform.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369248,
+      "size": 405
+    },
+    "Obsidian/Characteristics/template ∘ percentage grade.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369247,
+      "size": 400
+    },
+    "Obsidian/Characteristics/template ∘ pinned.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369248,
+      "size": 409
+    },
+    "Obsidian/Characteristics/template ∘ payoff.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369247,
+      "size": 421
+    },
+    "Obsidian/Characteristics/template ∘ part of speach.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369246,
+      "size": 457
+    },
+    "Obsidian/Characteristics/template ∘ originator.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369246,
+      "size": 434
+    },
+    "Obsidian/Characteristics/template ∘ old.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369245,
+      "size": 409
+    },
+    "Obsidian/Characteristics/template ∘ note rating.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369244,
+      "size": 458
+    },
+    "Obsidian/Characteristics/template ∘ medium.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369244,
+      "size": 487
+    },
+    "Obsidian/Characteristics/template ∘ meaning.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369243,
+      "size": 405
+    },
+    "Obsidian/Characteristics/template ∘ masetery.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369242,
+      "size": 421
+    },
+    "Obsidian/Characteristics/template ∘ matière.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369243,
+      "size": 405
+    },
+    "Obsidian/Characteristics/template ∘ map link.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369241,
+      "size": 405
+    },
+    "Obsidian/Characteristics/template ∘ line usage.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369240,
+      "size": 421
+    },
+    "Obsidian/Characteristics/template ∘ location.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369241,
+      "size": 432
+    },
+    "Obsidian/Characteristics/template ∘ life stage.md": {
+      "words": 14,
+      "chars": 260,
+      "mtime": 1793487369239,
+      "size": 438
+    },
+    "Obsidian/Characteristics/template ∘ level.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369239,
+      "size": 447
+    },
+    "Obsidian/Characteristics/template ∘ language.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369238,
+      "size": 405
+    },
+    "Obsidian/Characteristics/template ∘ is a.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369238,
+      "size": 447
+    },
+    "Obsidian/Characteristics/template ∘ intention.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369237,
+      "size": 449
+    },
+    "Obsidian/Characteristics/template ∘ historical importance.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369237,
+      "size": 421
+    },
+    "Obsidian/Characteristics/template ∘ goal type.md": {
+      "words": 17,
+      "chars": 278,
+      "mtime": 1793487369236,
+      "size": 453
+    },
+    "Obsidian/Characteristics/template ∘ genre.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369235,
+      "size": 400
+    },
+    "Obsidian/Characteristics/template ∘ gender.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369234,
+      "size": 405
+    },
+    "Obsidian/Characteristics/template ∘ garden.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369234,
+      "size": 489
+    },
+    "Obsidian/Characteristics/template ∘ friend.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369233,
+      "size": 405
+    },
+    "Obsidian/Characteristics/template ∘ found in.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369233,
+      "size": 405
+    },
+    "Obsidian/Characteristics/template ∘ format.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369232,
+      "size": 403
+    },
+    "Obsidian/Characteristics/template ∘ for grouping.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369232,
+      "size": 405
+    },
+    "Obsidian/Characteristics/template ∘ flags.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369231,
+      "size": 474
+    },
+    "Obsidian/Characteristics/template ∘ family.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369230,
+      "size": 428
+    },
+    "Obsidian/Characteristics/template ∘ ext links.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369229,
+      "size": 405
+    },
+    "Obsidian/Characteristics/template ∘ false friend.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369230,
+      "size": 405
+    },
+    "Obsidian/Characteristics/template ∘ example for.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369229,
+      "size": 405
+    },
+    "Obsidian/Characteristics/template ∘ exam.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369228,
+      "size": 441
+    },
+    "Obsidian/Characteristics/template ∘ etymology.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369226,
+      "size": 405
+    },
+    "Obsidian/Characteristics/template ∘ evolution.md": {
+      "words": 14,
+      "chars": 260,
+      "mtime": 1793487369228,
+      "size": 470
+    },
+    "Obsidian/Characteristics/template ∘ events.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369227,
+      "size": 405
+    },
+    "Obsidian/Characteristics/template ∘ end.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369225,
+      "size": 441
+    },
+    "Obsidian/Characteristics/template ∘ done.md": {
+      "words": 15,
+      "chars": 260,
+      "mtime": 1793487369225,
+      "size": 392
+    },
+    "Obsidian/Characteristics/template ∘ domain.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369224,
+      "size": 437
+    },
+    "Obsidian/Characteristics/template ∘ date.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369221,
+      "size": 405
+    },
+    "Obsidian/Characteristics/template ∘ dimensions.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369224,
+      "size": 400
+    },
+    "Obsidian/Characteristics/template ∘ difficulty.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369223,
+      "size": 421
+    },
+    "Obsidian/Characteristics/template ∘ death day.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369223,
+      "size": 405
+    },
+    "Obsidian/Characteristics/template ∘ dead.md": {
+      "words": 15,
+      "chars": 260,
+      "mtime": 1793487369222,
+      "size": 409
+    },
+    "Obsidian/Characteristics/template ∘ date meaning.md": {
+      "words": 19,
+      "chars": 412,
+      "mtime": 1793487369221,
+      "size": 554
+    },
+    "Obsidian/Characteristics/template ∘ date and time.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369220,
+      "size": 409
+    },
+    "Obsidian/Characteristics/template ∘ creator.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369219,
+      "size": 433
+    },
+    "Obsidian/Characteristics/template ∘ created.md": {
+      "words": 19,
+      "chars": 283,
+      "mtime": 1793487369219,
+      "size": 433
+    },
+    "Obsidian/Characteristics/template ∘ component fields.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369218,
+      "size": 404
+    },
+    "Obsidian/Characteristics/template ∘ concept for.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369218,
+      "size": 405
+    },
+    "Obsidian/Characteristics/template ∘ color.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369217,
+      "size": 400
+    },
+    "Obsidian/Characteristics/template ∘ code proj.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369216,
+      "size": 431
+    },
+    "Obsidian/Characteristics/template ∘ color usage.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369217,
+      "size": 421
+    },
+    "Obsidian/Characteristics/template ∘ class views.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369215,
+      "size": 404
+    },
+    "Obsidian/Characteristics/template ∘ class.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369215,
+      "size": 427
+    },
+    "Obsidian/Characteristics/template ∘ class number.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369214,
+      "size": 407
+    },
+    "Obsidian/Characteristics/template ∘ class date.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369214,
+      "size": 403
+    },
+    "Obsidian/Characteristics/template ∘ children.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369213,
+      "size": 427
+    },
+    "Obsidian/Characteristics/template ∘ checkpoint.md": {
+      "words": 15,
+      "chars": 260,
+      "mtime": 1793487369213,
+      "size": 449
+    },
+    "Obsidian/Characteristics/template ∘ characters.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369212,
+      "size": 407
+    },
+    "Obsidian/Characteristics/template ∘ category.md": {
+      "words": 20,
+      "chars": 364,
+      "mtime": 1793487369210,
+      "size": 577
+    },
+    "Obsidian/Characteristics/template ∘ characteristics.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369212,
+      "size": 426
+    },
+    "Obsidian/Characteristics/template ∘ birth day.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369210,
+      "size": 405
+    },
+    "Obsidian/Characteristics/template ∘ attached to.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369209,
+      "size": 400
+    },
+    "Obsidian/Characteristics/template ∘ activity.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369209,
+      "size": 443
+    },
+    "Obsidian/Characteristics/template ∘ active priority.md": {
+      "words": 13,
+      "chars": 260,
+      "mtime": 1793487369208,
+      "size": 860
+    },
+    "O - template.md": {
+      "words": 35,
+      "chars": 278,
+      "mtime": 1793487369402,
+      "size": 414
+    }
+  }
+}

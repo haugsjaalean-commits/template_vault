@@ -1,0 +1,9 @@
+{
+	"id": "dynamic-sticky-notes",
+	"name": "Dynamic Sticky Notes",
+	"version": "2.5.1",
+	"minAppVersion": "1.13.0",
+	"description": "A panel of sticky notes: Follow shows the ones attached to the note you are in, Filter shows them all, Base shows your base. Attach and detach from each card, flag them, pin them to the top, drag them into order.",
+	"author": "Claude (written for Leander)",
+	"isDesktopOnly": false
+}

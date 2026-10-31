@@ -1,0 +1,70 @@
+{
+  "isAProperty": "is a",
+  "stickyClass": "Sticky Note - template",
+  "fileProperty": "attached to",
+  "colorProperty": "color",
+  "pinnedProperty": "pinned",
+  "flagsProperty": "flags",
+  "templatePath": "Obsidian/Templates/Sticky Note - template Template.md",
+  "basePath": "Obsidian/Bases/Class Bases/Sticky Note - template Base.base",
+  "folder": "Obsidian/Notes",
+  "nameFormat": "YYYY-MM-DD dddd — HH.mm.ss",
+  "columns": 1,
+  "cardHeight": 190,
+  "plusOnly": true,
+  "highlightStuck": true,
+  "cardFont": true,
+  "cardFontName": "",
+  "cardFontSize": 16,
+  "newColour": "Paper",
+  "palette": [
+    {
+      "name": "Paper",
+      "light": "#faf6ea",
+      "dark": "#2b2823"
+    },
+    {
+      "name": "Yellow",
+      "light": "#fdf1c4",
+      "dark": "#4a3f13"
+    },
+    {
+      "name": "Orange",
+      "light": "#fbe1c9",
+      "dark": "#4d3418"
+    },
+    {
+      "name": "Pink",
+      "light": "#fadbe6",
+      "dark": "#4a2030"
+    },
+    {
+      "name": "Purple",
+      "light": "#e6dcfa",
+      "dark": "#332a55"
+    },
+    {
+      "name": "Blue",
+      "light": "#d9e6fa",
+      "dark": "#1f3450"
+    },
+    {
+      "name": "Cyan",
+      "light": "#d4eff0",
+      "dark": "#143f44"
+    },
+    {
+      "name": "Green",
+      "light": "#dbf0d5",
+      "dark": "#1e4023"
+    },
+    {
+      "name": "Grey",
+      "light": "#e9e7e2",
+      "dark": "#343330"
+    }
+  ],
+  "collectGarbage": true,
+  "collectAttached": true,
+  "state": {}
+}

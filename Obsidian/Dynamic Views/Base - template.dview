@@ -1,0 +1,5 @@
+boxes:
+  - function: file.classBase()
+embed: false
+stacked: false
+hideEmpty: true

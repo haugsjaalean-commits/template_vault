@@ -1,0 +1,9 @@
+{
+	"id": "full-screen-view",
+	"name": "Full Screen View",
+	"version": "0.1.6",
+	"minAppVersion": "1.5.0",
+	"description": "One switch between every part of the interface and only the note. Right-click the blank space beside a note, or press the corner button.",
+	"author": "Leander",
+	"isDesktopOnly": true
+}

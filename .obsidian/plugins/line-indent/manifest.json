@@ -1,0 +1,9 @@
+{
+	"id": "line-indent",
+	"name": "Line Indent",
+	"version": "0.1.3",
+	"minAppVersion": "1.5.0",
+	"description": "Draws a marker at the start of a line (<<< by default) as a first-line indent, in editing and reading mode, without changing the file.",
+	"author": "Claude",
+	"isDesktopOnly": false
+}

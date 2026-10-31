@@ -1,0 +1,5 @@
+boxes:
+  - list: "[[Backlink Base - template.base]]"
+embed: false
+stacked: false
+hideEmpty: true

@@ -1,0 +1,14 @@
+{
+  "showButton": true,
+  "fillMonitor": true,
+  "hide": {
+    "linkedMentions": true,
+    "tabBar": true,
+    "viewHeader": true,
+    "inlineTitle": false,
+    "properties": true,
+    "statusBar": true,
+    "scrollbar": true,
+    "leaveButton": true
+  }
+}

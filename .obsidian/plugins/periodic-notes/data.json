@@ -1,0 +1,32 @@
+{
+  "showGettingStartedBanner": true,
+  "hasMigratedDailyNoteSettings": false,
+  "hasMigratedWeeklyNoteSettings": false,
+  "daily": {
+    "format": "",
+    "template": "Obsidian/Templates/Daily Entry - template Template.md",
+    "folder": "Obsidian/Notes",
+    "enabled": true
+  },
+  "weekly": {
+    "format": "",
+    "template": "Obsidian/Templates/Weekly Entry - template Template.md",
+    "folder": "Obsidian/Notes/Journal/Weekly",
+    "enabled": true
+  },
+  "monthly": {
+    "format": "",
+    "template": "",
+    "folder": ""
+  },
+  "quarterly": {
+    "format": "",
+    "template": "",
+    "folder": ""
+  },
+  "yearly": {
+    "format": "",
+    "template": "",
+    "folder": ""
+  }
+}

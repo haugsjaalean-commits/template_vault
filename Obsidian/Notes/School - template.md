@@ -1,0 +1,21 @@
+---
+tags:
+  - class
+symbol: lucide:school-2
+is a:
+characteristics:
+  - "[[template ∘ level]]"
+class views:
+component fields:
+type of:
+  - "[[Place - template]]"
+views:
+created:
+ext links:
+related:
+note rating:
+rating:
+evolution:
+garden:
+life stage:
+---

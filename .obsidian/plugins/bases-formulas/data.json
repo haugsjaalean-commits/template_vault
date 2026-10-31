@@ -1,0 +1,162 @@
+{
+  "settings": {
+    "autoSync": false,
+    "adoptFromBases": true,
+    "adoptViewEdits": false,
+    "manageDisplayNames": true,
+    "basesFolder": "",
+    "syncDelay": 900,
+    "localViewKeys": [
+      "columnSize",
+      "graphOptions.scale",
+      "graphOptions.close",
+      "graphOptions.collapse-filter",
+      "graphOptions.collapse-color-groups",
+      "graphOptions.collapse-display",
+      "graphOptions.collapse-forces"
+    ]
+  },
+  "formulas": [
+    {
+      "name": "word count",
+      "expression": "file.WordCount()",
+      "displayName": "word count",
+      "scope": "all",
+      "bases": []
+    },
+    {
+      "name": "link distance",
+      "expression": "file.linkDistance()",
+      "displayName": "link distance",
+      "scope": "all",
+      "bases": []
+    },
+    {
+      "name": "value",
+      "expression": "(payoff/difficulty).round(2)",
+      "displayName": "",
+      "scope": "all",
+      "bases": []
+    },
+    {
+      "name": "is a contains self",
+      "expression": "file.isA() == self",
+      "displayName": "",
+      "scope": "all",
+      "bases": []
+    },
+    {
+      "name": "is_is_a",
+      "expression": "this.file == note[\"is a\"]",
+      "displayName": "",
+      "scope": "all",
+      "bases": []
+    },
+    {
+      "name": "is_type_of",
+      "expression": "this.file == note[\"TYPE OF\"]",
+      "displayName": "",
+      "scope": "all",
+      "bases": []
+    },
+    {
+      "name": "connection type",
+      "expression": "if(formula[\"is_is_a\"], \"is a\", if(formula[\"is_type_of\"], \"type of\", \"misc\"))",
+      "displayName": "",
+      "scope": "all",
+      "bases": []
+    },
+    {
+      "name": "is is a",
+      "expression": "this.file == note[\"is a\"]",
+      "displayName": "",
+      "scope": "all",
+      "bases": []
+    },
+    {
+      "name": "is type of",
+      "expression": "this.file == note[\"TYPE OF\"]",
+      "displayName": "",
+      "scope": "all",
+      "bases": []
+    },
+    {
+      "name": "is_class_note_for_self",
+      "expression": "note[\"class\"].contains(this.file.name)",
+      "displayName": "is_class_note_for_self",
+      "scope": "all",
+      "bases": []
+    },
+    {
+      "name": "is_class_for_semester",
+      "expression": "note[\"semester\"].contains(this.file.name)",
+      "displayName": "",
+      "scope": "all",
+      "bases": []
+    },
+    {
+      "name": "file",
+      "expression": "file",
+      "displayName": "",
+      "scope": "all",
+      "bases": []
+    },
+    {
+      "name": "does it have cover image",
+      "expression": "if([cover image].length > 0, \"Has cover\", \"No cover\")",
+      "displayName": "",
+      "scope": "all",
+      "bases": []
+    },
+    {
+      "name": "avg. RRDC",
+      "expression": "\n((relevance + rating + note[\"difficulty of concept\"]) / 3).round(1)",
+      "displayName": "",
+      "scope": "all",
+      "bases": []
+    },
+    {
+      "name": "contains_legacy",
+      "expression": "file.name.lower().contains(\"legacy\")",
+      "displayName": "",
+      "scope": "all",
+      "bases": []
+    },
+    {
+      "name": "root_distance",
+      "expression": "if(file.hasTag(\"class\"), if(file.basename == \"Obsidian Note - template\", 0, file.inheritsFromDistance(\"Obsidian Note - template\")), null)",
+      "displayName": "",
+      "scope": "all",
+      "bases": []
+    },
+    {
+      "name": "ancestors",
+      "expression": "file.ancestors()",
+      "displayName": "",
+      "scope": "all",
+      "bases": []
+    },
+    {
+      "name": "sub_classes",
+      "expression": "file.subclasses()",
+      "displayName": "",
+      "scope": "all",
+      "bases": []
+    },
+    {
+      "name": "instances",
+      "expression": "file.instances(1)",
+      "displayName": "",
+      "scope": "all",
+      "bases": []
+    }
+  ],
+  "views": [],
+  "snapshots": {},
+  "viewSnapshots": {},
+  "pendingDeletes": [],
+  "pendingRenames": [],
+  "pendingColumns": [],
+  "pendingViewDeletes": [],
+  "pendingViewRenames": []
+}

@@ -1,0 +1,56 @@
+/* graph-accent-highlight.css — written by Claude, 2026-08-11 */
+/* Pins the graph's hover-highlight colours to the accent colour chosen in
+   Settings > Appearance > Accent colour — but ONLY while Baseline is the
+   active theme. Every other theme keeps its own graph colours.
+
+   How the scoping works:
+   CSS snippets are global; Obsidian adds no body class for the active theme.
+   Style Settings does: it runs document.body.classList.add(id) for each
+   class-toggle / class-select in the ACTIVE theme's @settings block. Baseline's
+   "Active file style" is allowEmpty: false with a default, so exactly one of the
+   three classes below is always on <body> while Baseline is active, whatever you
+   set it to — and none of them exist under any other theme.
+
+   Why the selector is a descendant of body:
+   Obsidian reads the graph palette by creating a throwaway
+   <div class="graph-view color-fill-highlight"> on document.body and taking its
+   computed `color` and `opacity`. The probe is a direct child of body, so
+   `body.marker .graph-view...` matches it. Do not nest these under the graph
+   pane — the probe never lives there.
+
+   Why --color-accent and not --interactive-accent:
+   --color-accent is Obsidian's own variable, built from --accent-h/s/l (the
+   picker). Baseline reassigns --interactive-accent per colour scheme (to
+   --tertiary-40, --color-base-100, fixed hexes...), which is what pulled the
+   graph highlight away from the picker in the first place.
+
+   Requires the Style Settings plugin to be enabled. If Baseline ever renames
+   these classes the snippet simply stops applying and Baseline's own colours
+   come back — nothing breaks. */
+
+body:is(.nav-item-baseline, .nav-item-subtle, .nav-item-strong) {
+	/* Heading and inline-title fonts used to live here. They moved to
+	   heading-fonts.css, which drives them from a Style Settings dropdown.
+	   Do not set them here as well — two rules of equal specificity would put
+	   the winner down to stylesheet load order. */
+
+	/* Fill of the hovered node */
+	& .graph-view.color-fill-highlight {
+		color: var(--color-accent);
+	}
+
+	/* Links touching the hovered node */
+	& .graph-view.color-line-highlight {
+		color: var(--color-accent);
+	}
+
+	/* Optional — the node of the currently open note, and the ring on a dragged
+	   node. Left off because Style Settings has these at #FFFFFF on purpose.
+	   Uncomment to bring them onto the accent too. */
+	/*
+	& .graph-view.color-fill-focused,
+	& .graph-view.color-circle {
+		color: var(--color-accent);
+	}
+	*/
+}

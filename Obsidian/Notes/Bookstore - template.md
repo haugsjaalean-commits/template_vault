@@ -1,0 +1,20 @@
+---
+tags:
+  - class
+symbol: lucide:map-pin
+is a:
+characteristics:
+class views:
+component fields:
+type of:
+  - "[[Place - template]]"
+views:
+created:
+ext links:
+related:
+note rating:
+rating:
+evolution:
+garden:
+life stage:
+---

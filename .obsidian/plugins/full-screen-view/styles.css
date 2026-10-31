@@ -1,0 +1,67 @@
+/* Full Screen View.
+   The state is on each window's own .app-container (Obsidian copies <body>
+   classes from the main window into pop-outs), so every rule asks its window's
+   body whether its app container carries it.
+   !important is deliberate here: hiding must win over any theme's display rule. */
+
+/* Always hidden in full screen. */
+body:has(.app-container.fsv-on) .workspace-ribbon,
+body:has(.app-container.fsv-on) .workspace-split.mod-left-split,
+body:has(.app-container.fsv-on) .workspace-split.mod-right-split,
+body:has(.app-container.fsv-on) .sidebar-toggle-button,
+body:has(.app-container.fsv-on) .titlebar {
+	display: none !important;
+}
+
+/* Only one note (a note's button): other tab groups and splits in the window. */
+body:has(.app-container.fsv-one) .workspace-split.mod-root .workspace-tabs:not([data-fsv-keep]),
+body:has(.app-container.fsv-one) .workspace-split.mod-root .workspace-split:not([data-fsv-keep]),
+body:has(.app-container.fsv-one) .workspace-split.mod-root .workspace-leaf-resize-handle {
+	display: none !important;
+}
+
+/* His choices, shared by every window. */
+body:has(.app-container.fsv-hide-tabBar) .workspace-split.mod-root .workspace-tab-header-container,
+body:has(.app-container.fsv-hide-viewHeader) .workspace-split.mod-root .view-header,
+body:has(.app-container.fsv-hide-inlineTitle) .workspace-split.mod-root .inline-title,
+body:has(.app-container.fsv-hide-properties) .workspace-split.mod-root .metadata-container,
+body:has(.app-container.fsv-hide-linkedMentions) .workspace-split.mod-root .embedded-backlinks,
+body:has(.app-container.fsv-hide-statusBar) .status-bar {
+	display: none !important;
+}
+
+/* The note's own scrollbar only (not tables, code blocks or linked mentions):
+   the bar goes, scrolling stays. scrollbar-width wins over the ::-webkit-scrollbar
+   styling Obsidian and themes use. */
+body:has(.app-container.fsv-hide-scrollbar) .workspace-split.mod-root .view-content > .markdown-source-view > .cm-editor > .cm-scroller,
+body:has(.app-container.fsv-hide-scrollbar) .workspace-split.mod-root .view-content > .markdown-reading-view > .markdown-preview-view {
+	scrollbar-width: none !important;
+}
+
+/* Room above and below the note, so any line can be scrolled to any height
+   on the monitor: nearly a whole window each side. The sizers are transparent,
+   so the room shows the ground, not the paper. Reading mode's own bottom
+   padding is set by Obsidian, hence the !important there. */
+body:has(.app-container.fsv-on) {
+	--fsv-room: calc(100vh - 8em);
+}
+body:has(.app-container.fsv-on) .workspace-split.mod-root .cm-sizer {
+	padding-top: var(--fsv-room);
+	padding-bottom: var(--fsv-room);
+}
+body:has(.app-container.fsv-on) .workspace-split.mod-root .markdown-preview-sizer {
+	padding-top: var(--fsv-room);
+	padding-bottom: var(--fsv-room) !important;
+}
+
+/* The button is positioned against the note's own pane. */
+.fsv-host {
+	position: relative;
+}
+
+.fsv-button {
+	position: absolute;
+	top: 8px;
+	right: 20px;
+	z-index: 20;
+}

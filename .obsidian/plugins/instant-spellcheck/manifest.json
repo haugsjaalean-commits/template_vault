@@ -1,0 +1,9 @@
+{
+	"id": "instant-spellcheck",
+	"name": "Instant Spellcheck",
+	"version": "4.25.0",
+	"minAppVersion": "1.5.0",
+	"description": "Underlines misspelled English and French words the moment they are on screen, in a colour of its own.",
+	"author": "Claude",
+	"isDesktopOnly": true
+}

@@ -1,0 +1,138 @@
+/* @settings
+
+name: Heading fonts
+id: heading-fonts
+settings:
+	-
+		id: heading-font-info
+		title: How this works
+		type: info-text
+		markdown: true
+		description: Sets the font for **H1-H6 and the inline title** while Baseline is the active theme. Each font is embedded by its own snippet - `moirai-font`, `bitcount-font`, `press-start-2p-font`, `doto-font`, `space-grotesk-font`, `sixtyfour-font` - and a font whose snippet is disabled silently falls back to the Baseline default, so keep all six enabled. Under **Blue Topaz** this dropdown does nothing: set headings from Blue Topaz's own `Header 1-6 font family` and `Inline title font` fields instead.
+	-
+		id: heading-font
+		title: Heading font
+		description: Applies to H1-H6 and the note's inline title together.
+		type: class-select
+		allowEmpty: false
+		default: hf-moirai
+		options:
+			-
+				label: Moirai One
+				value: hf-moirai
+			-
+				label: Bitcount Grid Double
+				value: hf-bitcount
+			-
+				label: Press Start 2P
+				value: hf-pressstart
+			-
+				label: Doto
+				value: hf-doto
+			-
+				label: Space Grotesk
+				value: hf-spacegrotesk
+			-
+				label: Sixtyfour
+				value: hf-sixtyfour
+			-
+				label: Baseline default (Instrument Serif)
+				value: hf-default
+
+*/
+
+/* heading-fonts.css — written by Claude, 2026-08-11 */
+/* 2026-09-14, Claude: added the Sixtyfour option (dropdown entry + block below).
+   Note while reading this file: every rule here is scoped to Baseline's
+   nav-item-* classes, so under Blue Topaz — the active theme as of today — this
+   dropdown has no effect at all. Blue Topaz carries its own per-level
+   `h1-font` … `h6-font` and `inline-title-font` Style Settings fields, and
+   those are what is currently driving Sixtyfour headings. This option exists
+   so the choice is there if Baseline comes back. */
+/* Adds a "Heading fonts" dropdown to Style Settings and applies the choice.
+
+   Why a class-select rather than six text fields:
+   one Style Settings variable maps to one CSS variable, but a heading font
+   needs seven (--h1-font ... --h6-font, plus --inline-title-font). A
+   class-select puts a single class on <body>, and each rule below sets all
+   seven at once — so the levels can never drift apart.
+
+   Why scoped to the nav-item-* classes:
+   --h1-font and --inline-title-font are Obsidian core variables, not Baseline
+   ones, so an unscoped rule would follow you into Soft Paper and every other
+   theme. Baseline's "Active file style" setting is allowEmpty: false with a
+   default, so exactly one of these three classes is on <body> whenever
+   Baseline is active, and none exist under any other theme.
+
+   Specificity note: do NOT set these same variables from Style Settings'
+   Baseline > Headings fields as well. Those inject into
+   `body.css-settings-manager`, and whichever stylesheet loads last wins —
+   which is exactly the drift that made H1-H6 disagree with the inline title.
+   Leave those fields empty and drive everything from this dropdown. */
+
+body.hf-moirai:is(.nav-item-baseline, .nav-item-subtle, .nav-item-strong) {
+	--h1-font: "Moirai One";
+	--h2-font: "Moirai One";
+	--h3-font: "Moirai One";
+	--h4-font: "Moirai One";
+	--h5-font: "Moirai One";
+	--h6-font: "Moirai One";
+	--inline-title-font: "Moirai One";
+}
+
+body.hf-bitcount:is(.nav-item-baseline, .nav-item-subtle, .nav-item-strong) {
+	--h1-font: "Bitcount Grid Double";
+	--h2-font: "Bitcount Grid Double";
+	--h3-font: "Bitcount Grid Double";
+	--h4-font: "Bitcount Grid Double";
+	--h5-font: "Bitcount Grid Double";
+	--h6-font: "Bitcount Grid Double";
+	--inline-title-font: "Bitcount Grid Double";
+}
+
+body.hf-pressstart:is(.nav-item-baseline, .nav-item-subtle, .nav-item-strong) {
+	--h1-font: "Press Start 2P";
+	--h2-font: "Press Start 2P";
+	--h3-font: "Press Start 2P";
+	--h4-font: "Press Start 2P";
+	--h5-font: "Press Start 2P";
+	--h6-font: "Press Start 2P";
+	--inline-title-font: "Press Start 2P";
+}
+
+body.hf-doto:is(.nav-item-baseline, .nav-item-subtle, .nav-item-strong) {
+	--h1-font: "Doto";
+	--h2-font: "Doto";
+	--h3-font: "Doto";
+	--h4-font: "Doto";
+	--h5-font: "Doto";
+	--h6-font: "Doto";
+	--inline-title-font: "Doto";
+}
+
+body.hf-spacegrotesk:is(.nav-item-baseline, .nav-item-subtle, .nav-item-strong) {
+	--h1-font: "Space Grotesk";
+	--h2-font: "Space Grotesk";
+	--h3-font: "Space Grotesk";
+	--h4-font: "Space Grotesk";
+	--h5-font: "Space Grotesk";
+	--h6-font: "Space Grotesk";
+	--inline-title-font: "Space Grotesk";
+}
+
+body.hf-sixtyfour:is(.nav-item-baseline, .nav-item-subtle, .nav-item-strong) {
+	--h1-font: "Sixtyfour";
+	--h2-font: "Sixtyfour";
+	--h3-font: "Sixtyfour";
+	--h4-font: "Sixtyfour";
+	--h5-font: "Sixtyfour";
+	--h6-font: "Sixtyfour";
+	--inline-title-font: "Sixtyfour";
+}
+
+/* hf-default sets nothing on purpose — with no override in play, Baseline's own
+   `var(--font-text-override), "Instrument Serif"` comes back through. */
+
+/* Adding another font later: embed it in its own snippet the way
+   moirai-font.css does, add an option here (label + hf-yourfont value), and
+   copy one of the blocks above with the new family name. */

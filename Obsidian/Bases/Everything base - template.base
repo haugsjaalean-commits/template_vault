@@ -1,0 +1,95 @@
+summaries:
+  avg: values.mean().round(2)
+  "": values.filter(value.isType("null")).length
+filters:
+  and:
+    - '!file.inFolder("Obsidian/Templates")'
+    - '!file.inFolder("Obsidian/Characteristics")'
+formulas:
+  word count: file.WordCount()
+  link distance: file.linkDistance()
+  value: (payoff/difficulty).round(2)
+  is a contains self: file.isA() == self
+  is_is_a: this.file == note["is a"]
+  is_type_of: this.file == note["TYPE OF"]
+  connection type: if(formula["is_is_a"], "is a", if(formula["is_type_of"], "type of", "misc"))
+  is is a: this.file == note["is a"]
+  is type of: this.file == note["TYPE OF"]
+  is_class_note_for_self: note["class"].contains(this.file.name)
+  is_class_for_semester: note["semester"].contains(this.file.name)
+  file: file
+  does it have cover image: if([cover image].length > 0, "Has cover", "No cover")
+  avg. RRDC: |
+
+    ((relevance + rating + note["difficulty of concept"]) / 3).round(1)
+  contains_legacy: file.name.lower().contains("legacy")
+  root_distance: if(file.hasTag("class"), if(file.basename == "Obsidian Note - template", 0, file.inheritsFromDistance("Obsidian Note - template")), null)
+  ancestors: file.ancestors()
+  sub_classes: file.subclasses()
+  instances: file.instances(1)
+properties:
+  formula.word count:
+    displayName: word count
+  formula.link distance:
+    displayName: link distance
+  formula.is_class_note_for_self:
+    displayName: is_class_note_for_self
+views:
+  - type: graph
+    name: Graph
+    groupBy:
+      property: is a
+      direction: ASC
+    order:
+      - file.name
+    sort:
+      - property: formula.word count
+        direction: ASC
+    graphOptions:
+      collapse-filter: false
+      search: ""
+      showTags: true
+      showAttachments: true
+      hideUnresolved: false
+      showOrphans: true
+      collapse-color-groups: false
+      colorGroups:
+        - query: "path:Obsidian/Templates  "
+          color:
+            a: 1
+            rgb: 14725458
+        - query: "path:Obsidian/Bases  "
+          color:
+            a: 1
+            rgb: 11657298
+        - query: "path:Obsidian/Characteristics  "
+          color:
+            a: 1
+            rgb: 5419488
+      collapse-display: false
+      showArrow: true
+      textFadeMultiplier: 0
+      nodeSizeMultiplier: 1
+      lineSizeMultiplier: 1
+      collapse-forces: true
+      centerStrength: 0.566048780487805
+      repelStrength: 20
+      linkStrength: 1
+      linkDistance: 30
+      scale: 0.027058374104118165
+      close: true
+    ringRank: proportional
+    ringSpread: 11
+  - type: table
+    name: No Claude
+    filters:
+      and:
+        - '!file.folder.contains("Claude")'
+    order:
+      - formula.word count
+      - file.name
+    sort:
+      - property: formula.word count
+        direction: DESC
+    summaries:
+      formula.word count: avg
