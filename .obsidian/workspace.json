@@ -1,20 +1,21 @@
 {
   "main": {
-    "id": "4a4e6a7da448d0fd",
+    "id": "bc495e489f496e02",
     "type": "split",
     "children": [
       {
-        "id": "23b7a84b62b90f8a",
+        "id": "d76cddc44b2f0349",
         "type": "tabs",
         "children": [
           {
-            "id": "a079b35d3954879f",
+            "id": "85d8bb0e859bbda0",
             "type": "leaf",
+            "pinned": true,
             "state": {
               "type": "markdown",
               "state": {
                 "file": "O - template.md",
-                "mode": "preview",
+                "mode": "source",
                 "source": false,
                 "backlinks": true,
                 "backlinkOpts": {
@@ -27,8 +28,19 @@
                   "unlinkedCollapsed": true
                 }
               },
+              "pinned": true,
               "icon": "lucide-file",
               "title": "O - template"
+            }
+          },
+          {
+            "id": "13186dc7bd824afb",
+            "type": "leaf",
+            "state": {
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "Graph view"
             }
           }
         ]
@@ -37,15 +49,26 @@
     "direction": "vertical"
   },
   "left": {
-    "id": "24e50b7fa5da0de1",
+    "id": "3675df04f803ac95",
     "type": "split",
     "children": [
       {
-        "id": "ae619b9b377b354d",
+        "id": "dc5b124fd3258fb7",
         "type": "tabs",
+        "dimension": 67.27799227799228,
         "children": [
           {
-            "id": "8bcf8d294293865a",
+            "id": "2a08ecd684648c3b",
+            "type": "leaf",
+            "state": {
+              "type": "recent-files",
+              "state": {},
+              "icon": "clock",
+              "title": "Recent files"
+            }
+          },
+          {
+            "id": "eca0a7359a037e5e",
             "type": "leaf",
             "state": {
               "type": "file-explorer",
@@ -60,7 +83,7 @@
             }
           },
           {
-            "id": "6f4a255cce1be803",
+            "id": "357798a5fedfa9c8",
             "type": "leaf",
             "state": {
               "type": "search",
@@ -77,7 +100,7 @@
             }
           },
           {
-            "id": "ab52c088a8f02c83",
+            "id": "51c6eed51f90314e",
             "type": "leaf",
             "state": {
               "type": "bookmarks",
@@ -90,7 +113,7 @@
             }
           },
           {
-            "id": "fc00b7ae31b02e11",
+            "id": "e5dd5a17da3c55b7",
             "type": "leaf",
             "state": {
               "type": "word-smith-menu",
@@ -100,54 +123,38 @@
             }
           }
         ]
-      }
-    ],
-    "direction": "horizontal",
-    "width": 300
-  },
-  "right": {
-    "id": "f8ebfd1adfec3e09",
-    "type": "split",
-    "children": [
+      },
       {
-        "id": "cb32f0fafaeb53b2",
+        "id": "b94b6778595732d1",
         "type": "tabs",
+        "dimension": 32.722007722007724,
         "children": [
           {
-            "id": "bec42b8adf556000",
+            "id": "b010d284b3285c01",
             "type": "leaf",
             "state": {
-              "type": "backlink",
+              "type": "calendar",
+              "state": {},
+              "icon": "calendar-with-checkmark",
+              "title": "Calendar"
+            }
+          },
+          {
+            "id": "99fceaa8d322fcfc",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
               "state": {
-                "file": "O - template.md",
-                "collapseAll": false,
-                "extraContext": false,
-                "sortOrder": "alphabetical",
+                "followCursor": false,
                 "showSearch": false,
-                "searchQuery": "",
-                "backlinkCollapsed": false,
-                "unlinkedCollapsed": true
+                "searchQuery": ""
               },
-              "icon": "links-coming-in",
-              "title": "Backlinks"
+              "icon": "lucide-list",
+              "title": "Outline"
             }
           },
           {
-            "id": "74a93d56cac3bc32",
-            "type": "leaf",
-            "state": {
-              "type": "outgoing-link",
-              "state": {
-                "file": "O - template.md",
-                "linksCollapsed": false,
-                "unlinkedCollapsed": true
-              },
-              "icon": "links-going-out",
-              "title": "Outgoing links"
-            }
-          },
-          {
-            "id": "6b4fc248dfb17d49",
+            "id": "fb52af76eb106e10",
             "type": "leaf",
             "state": {
               "type": "tag",
@@ -162,13 +169,13 @@
             }
           },
           {
-            "id": "ead4df68cd1a2cd5",
+            "id": "a7cd162999d6525e",
             "type": "leaf",
             "state": {
               "type": "all-properties",
               "state": {
                 "sortOrder": "frequency",
-                "showSearch": false,
+                "showSearch": true,
                 "searchQuery": ""
               },
               "icon": "lucide-archive",
@@ -176,62 +183,150 @@
             }
           },
           {
-            "id": "ba12e02ac6407896",
+            "id": "f53203765eea9dde",
             "type": "leaf",
             "state": {
-              "type": "outline",
+              "type": "outgoing-link",
               "state": {
                 "file": "O - template.md",
-                "followCursor": false,
-                "showSearch": false,
-                "searchQuery": ""
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
               },
-              "icon": "lucide-list",
-              "title": "Outline"
-            }
-          },
-          {
-            "id": "c2f18d8cf556b07b",
-            "type": "leaf",
-            "state": {
-              "type": "calendar",
-              "state": {},
-              "icon": "calendar-with-checkmark",
-              "title": "Calendar"
+              "icon": "links-going-out",
+              "title": "Outgoing links from O - template"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "horizontal",
-    "width": 624.5
+    "width": 338.5
+  },
+  "right": {
+    "id": "83b133fec8d2c10c",
+    "type": "split",
+    "children": [
+      {
+        "id": "579dfd413a80c5e3",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "07014c972665ec95",
+            "type": "leaf",
+            "state": {
+              "type": "bases",
+              "state": {
+                "file": "Obsidian/Bases/Local Graph Base - template.base",
+                "viewName": "Graph no Classes"
+              },
+              "icon": "lucide-git-fork",
+              "title": "Local Graph Base - template"
+            }
+          },
+          {
+            "id": "074b3385f154d18f",
+            "type": "leaf",
+            "state": {
+              "type": "dynamic-viewer",
+              "state": {},
+              "icon": "orbit",
+              "title": "Dynamic views"
+            }
+          },
+          {
+            "id": "ca7bc8892e4d3dad",
+            "type": "leaf",
+            "state": {
+              "type": "dynamic-sticky-notes",
+              "state": {},
+              "icon": "sticky-note",
+              "title": "Dynamic Sticky Notes"
+            }
+          },
+          {
+            "id": "6e20b1bc5775dc41",
+            "type": "leaf",
+            "state": {
+              "type": "oof-objects-panel",
+              "state": {},
+              "icon": "boxes",
+              "title": "Classes"
+            }
+          },
+          {
+            "id": "b02016beef95fb58",
+            "type": "leaf",
+            "state": {
+              "type": "bases-formulas-panel",
+              "state": {},
+              "icon": "sigma",
+              "title": "Formulas"
+            }
+          },
+          {
+            "id": "b053066ee55e7a87",
+            "type": "leaf",
+            "state": {
+              "type": "instant-spellcheck-panel",
+              "state": {},
+              "icon": "spell-check",
+              "title": "Corrections"
+            }
+          },
+          {
+            "id": "4a50428ea53fb40e",
+            "type": "leaf",
+            "state": {
+              "type": "word-smith-history",
+              "state": {},
+              "icon": "history",
+              "title": "History"
+            }
+          },
+          {
+            "id": "4ee6ad0ce53c30f9",
+            "type": "leaf",
+            "state": {
+              "type": "augmented-themes-panel",
+              "state": {},
+              "icon": "palette",
+              "title": "Augmented Themes — Work Station"
+            }
+          }
+        ],
+        "currentTab": 3
+      }
+    ],
+    "direction": "horizontal",
+    "width": 750.5
   },
   "left-ribbon": {
     "hiddenItems": {
-      "oof-objects:OOF Class Manager": false,
       "switcher:Open quick switcher": false,
-      "graph:Open graph view": false,
-      "canvas:Create new canvas": false,
-      "daily-notes:Open today's daily note": false,
-      "templates:Insert template": false,
-      "command-palette:Open command palette": false,
-      "bases:Create new base": false,
-      "obsidian-excalidraw-plugin:New drawing": false,
-      "templater-obsidian:Templater": false,
-      "periodic-notes:Open today": false,
-      "obsidian-kanban:Create new board": false,
-      "homepage:Open homepage": false,
       "bases-formulas:Bases Formulas": false,
       "bases-formulas:Bases Views": false,
+      "oof-objects:OOF Class Manager": false,
       "oof-objects:Class diagram": false,
       "dynamic-sticky-notes:Dynamic Sticky Notes": false,
       "dynamic-viewer:Dynamic views": false,
       "augmented-themes:Augmented Themes": false,
+      "canvas:Create new canvas": true,
+      "daily-notes:Open today's daily note": true,
+      "templates:Insert template": true,
+      "command-palette:Open command palette": true,
+      "bases:Create new base": true,
+      "graph:Open graph view": false,
+      "obsidian-excalidraw-plugin:New drawing": false,
+      "templater-obsidian:Templater": false,
+      "obsidian-kanban:Create new board": true,
+      "homepage:Open homepage": false,
       "instant-spellcheck:Open the correction panel": false,
-      "word-smith:Open the Word-Smith menu": false
+      "word-smith:Open the Word-Smith menu": false,
+      "periodic-notes:Open today": false
     }
   },
-  "active": "a079b35d3954879f",
+  "active": "6e20b1bc5775dc41",
   "lastOpenFiles": [
     "Obsidian/Bases/Path base - template.base",
     "O - template.md",
