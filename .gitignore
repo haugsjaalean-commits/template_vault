@@ -26,9 +26,9 @@
 !*.js
 !*.css
 
-# ...except the view state, which Obsidian rewrites just from looking at a
-# pane. Same reason .base and .canvas are untracked in master_vault.
-.obsidian/workspace.json
+# The desktop layout (workspace.json) IS tracked, so a clone opens with the
+# same panes and sidebars. Obsidian rewrites it whenever a pane moves, so it
+# will show up as changed often. The mobile one stays out.
 .obsidian/workspace-mobile.json
 
 # Dropbox sync artifacts
