@@ -3,5 +3,6 @@
   "theme": "moonstone",
   "enabledCssSnippets": [
     "sixtyfour-font"
-  ]
+  ],
+  "showRibbon": true
 }

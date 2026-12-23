@@ -19,13 +19,16 @@ formulas:
   file: file
   does it have cover image: if([cover image].length > 0, "Has cover", "No cover")
   avg. RRDC: |
-    
+
     ((relevance + rating + note["difficulty of concept"]) / 3).round(1)
   contains_legacy: file.name.lower().contains("legacy")
   root_distance: if(file.hasTag("class"), if(file.basename == "Obsidian Note - template", 0, file.inheritsFromDistance("Obsidian Note - template")), null)
   ancestors: file.ancestors()
   sub_classes: file.subclasses()
   instances: file.instances(1)
+  Untitled: ""
+  creaed date: date(note.created).date()
+  when created: if(note.created, date(note.created).date(), file.ctime.date())
 properties:
   formula.word count:
     displayName: word count

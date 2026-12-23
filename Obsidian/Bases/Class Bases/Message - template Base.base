@@ -24,6 +24,9 @@ formulas:
   ancestors: file.ancestors()
   sub_classes: file.subclasses()
   instances: file.instances(1)
+  Untitled: ""
+  creaed date: date(note.created).date()
+  when created: if(note.created, date(note.created).date(), file.ctime.date())
 properties:
   formula.word count:
     displayName: word count

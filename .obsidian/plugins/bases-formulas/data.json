@@ -149,6 +149,27 @@
       "displayName": "",
       "scope": "all",
       "bases": []
+    },
+    {
+      "name": "Untitled",
+      "expression": "",
+      "displayName": "",
+      "scope": "all",
+      "bases": []
+    },
+    {
+      "name": "creaed date",
+      "expression": "date(note.created).date()",
+      "displayName": "",
+      "scope": "all",
+      "bases": []
+    },
+    {
+      "name": "when created",
+      "expression": "if(note.created, date(note.created).date(), file.ctime.date())",
+      "displayName": "",
+      "scope": "all",
+      "bases": []
     }
   ],
   "views": [],
